@@ -199,6 +199,7 @@ code{font:14px/1.5 ui-monospace,monospace;background:#f3f6f7;padding:2px 5px;bor
 
 SITE = 'https://dineshdivi2.github.io'
 SECTIONS = [('articles', '/articles/', 'ArticleLog'), ('builds', '/builds/', 'BuildLog')]
+ANALYTICS_BEACON = '''<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ca09ddc89b834f16a315ee0129f34f96"}'></script>'''
 
 
 def page(title, body, canonical, description, article=False, section=None, card=None):
@@ -218,7 +219,7 @@ def page(title, body, canonical, description, article=False, section=None, card=
     brand_current = ' aria-current="page"' if section == 'home' else ''
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src https://static.cloudflareinsights.com/beacon.min.js; connect-src https://cloudflareinsights.com; base-uri 'none'">
 <title>{html.escape(full_title)}</title><meta name="description" content="{html.escape(description, quote=True)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icon-180.png" sizes="180x180"><link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="canonical" href="{canonical}"><meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:site_name" content="Dinesh">
@@ -226,7 +227,7 @@ def page(title, body, canonical, description, article=False, section=None, card=
 {social_image}<meta name="twitter:card" content="{'summary_large_image' if social_image else 'summary'}">
 <style>{CSS}</style></head><body><a class="skip" href="#content">Skip to content</a>
 <nav class="site-nav" aria-label="Site"><a class="brand" href="/"{brand_current}>Dinesh</a>{''.join(links)}</nav>
-<main id="content">{body}</main></body></html>'''
+<main id="content">{body}</main>{ANALYTICS_BEACON}</body></html>'''
 
 
 INK, MUTED = '#182f40', '#526777'
