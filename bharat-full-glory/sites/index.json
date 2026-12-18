@@ -1,0 +1,13 @@
+{
+  "default": "mahanavami-dibba",
+  "sites": [
+    {
+      "id": "mahanavami-dibba",
+      "name": "Mahanavami Dibba, Hampi"
+    },
+    {
+      "id": "belur-chennakeshava",
+      "name": "Chennakeshava temple, Belur"
+    }
+  ]
+}

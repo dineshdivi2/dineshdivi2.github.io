@@ -1,0 +1,266 @@
+{
+  "pageTitle": "Belur in Full Glory",
+  "eyebrow": "Belur · Hoysala",
+  "title": "Chennakeshava temple",
+  "subtitle": "The temple court, today and about 1870",
+  "evidence": "evidence.json",
+  "modes": [
+    {
+      "id": "today",
+      "label": "Today",
+      "caption": "Drone scan of the court without the main tower."
+    },
+    {
+      "id": "glory",
+      "label": "c. 1870",
+      "caption": "The proposed tower follows a photograph dated around 1870."
+    }
+  ],
+  "walk": {
+    "surfaces": [
+      "court-and-wall",
+      "arcade-floor",
+      "front-hall",
+      "main-temple"
+    ],
+    "obstacles": [
+      "east-street",
+      "pond-shelters",
+      "other-buildings",
+      "gate-tower",
+      "lamp-pillar",
+      "main-tower",
+      "front-hall"
+    ],
+    "groundY": 0,
+    "limit": 155
+  },
+  "stage": {
+    "frameRegion": {
+      "west": 70,
+      "east": 85,
+      "north": 65,
+      "south": 70,
+      "top": 27
+    },
+    "startBearingFromWest": 140,
+    "panLimit": 155,
+    "targetMaxY": 30,
+    "sunFrom": [54, 44, -36],
+    "looks": {
+      "glory": {
+        "hemiI": 1.58,
+        "hemiGround": "#d5bd9c",
+        "sun": "#ffeacc",
+        "sunI": 3.35
+      }
+    },
+    "openingView": {
+      "target": [
+        -2,
+        7,
+        1
+      ],
+      "width": 49,
+      "height": 36,
+      "elevation": 13
+    },
+    "scanView": {
+      "target": [
+        12,
+        2,
+        6
+      ],
+      "width": 132,
+      "height": 98,
+      "elevation": 49
+    },
+    "sunFrom": [
+      64,
+      46,
+      29
+    ]
+  },
+  "mapLink": {
+    "label": "OSM way 365150042",
+    "url": "https://www.openstreetmap.org/way/365150042"
+  },
+  "restoration": "restoration/index.js",
+  "quickViews": [
+    {
+      "key": "site",
+      "label": "Whole court",
+      "source": "court-and-wall",
+      "caption": "The court is shown around 1870. Switch to Today to see what survives."
+    },
+    {"key": "mirror", "label": "The mirror bearer", "camera": [21.94, 6.38, 3.3, 20.26, 6.84, 2.96], "source": "main-temple/bracket", "period": "glory", "caption": "A mirror in the raised left hand identifies Darpana Sundari. The figures follow modern photographs. Their placement around 1870 is uncertain."},
+    {"key": "parrot", "label": "The parrot bearer", "camera": [21.94, 6.38, 6.24, 20.26, 6.84, 5.9], "source": "main-temple/bracket", "period": "glory", "caption": "Look for the bird perched on Shuka Bhashini’s hand and the smaller attendants below. The carving interprets a modern photograph."},
+    {"key": "street", "label": "The east approach", "camera": [127, 2.15, 2.4, 72, 10.2, 1.2], "source": "east-street", "period": "glory", "caption": "Follow the roadside drains towards the gate. The street and tiled houses imagine one possible neighbourhood around 1870."},
+    {"key": "arcade", "label": "Under the wedding hall", "camera": [38.42, 2.12, 17.45, 28, 3.08, 17.49], "source": "hall-ceiling", "period": "glory", "caption": "Look up between the pillars of the Kalyana-mantapa. The hall is documented. Its lotus ceiling is an interpretation."},
+    {"key": "cistern", "label": "At the stepped tank", "camera": [45.6, 9.4, -23.4, 62, -0.45, -27.3], "source": "pond-shelters", "period": "glory", "caption": "A 1919 account describes elephants and two pavilions at the pond. Their forms and the small drain are conjectural."},
+    {
+      "key": "gate",
+      "label": "The gate tower",
+      "ids": [
+        "gate-tower"
+      ],
+      "elevation": 14,
+      "margin": 1.2,
+      "source": "gate-tower",
+      "caption": "The east gate still stands. Its seven storeys are recorded in an inscription dated 1397."
+    },
+    {
+      "key": "gatewalk",
+      "label": "Under the gate",
+      "camera": [
+        70.8,
+        1.64,
+        1.2,
+        32.9,
+        3,
+        1.1
+      ],
+      "source": "gate-tower",
+      "caption": "Look through the gate along the axis of the court."
+    },
+    {
+      "key": "pillar",
+      "label": "The lamp pillar",
+      "ids": [
+        "lamp-pillar"
+      ],
+      "elevation": 12,
+      "margin": 1.3,
+      "source": "lamp-pillar",
+      "caption": "Tripe photographed the lamp pillar in 1854. Its exact position in the court is uncertain."
+    },
+    {
+      "key": "hall",
+      "label": "The lost front hall",
+      "ids": [
+        "front-hall"
+      ],
+      "elevation": 18,
+      "margin": 1.3,
+      "source": "front-hall",
+      "caption": "The 1919 plan shows a cross-shaped hall here. We infer that it stood between the gate and the steps around 1870."
+    },
+    {
+      "key": "pilgrims",
+      "label": "People in the court",
+      "camera": [
+        24.1,
+        2.95,
+        3.45,
+        21.4,
+        2.86,
+        0.86
+      ],
+      "period": "glory",
+      "source": "people",
+      "caption": "The figures show the height of the doorway. Their gestures are imagined."
+    },
+    {
+      "key": "doors",
+      "label": "East doorway",
+      "camera": [
+        27.2,
+        3.48,
+        1.2,
+        19,
+        4.12,
+        1.08
+      ],
+      "source": "main-temple/east",
+      "caption": "Trace the carving over the doorway. The wooden panels and brass fittings are interpretations.",
+      "portrait": [
+        30.48,
+        3.6,
+        1.2,
+        19,
+        4.04,
+        1.08
+      ]
+    },
+    {
+      "key": "screen",
+      "label": "Royal court screen",
+      "camera": [
+        24.8,
+        5,
+        -1.64,
+        19.2,
+        5.15,
+        -2.23
+      ],
+      "source": "main-temple/R1",
+      "caption": "Look for the seated couple below Kesava. Narasimhachar reports a tradition identifying the king as Vishnuvardhana."
+    },
+    {
+      "key": "left",
+      "label": "The opposite screen",
+      "camera": [
+        24.8,
+        5,
+        3.8,
+        19.2,
+        5.15,
+        4.42
+      ],
+      "source": "main-temple/L1",
+      "caption": "Across the doorway, look for the seated figure above the court. Compare the posture with Kesava on the other side."
+    },
+    {
+      "key": "temple",
+      "label": "The main temple",
+      "ids": [
+        "main-temple",
+        "main-tower"
+      ],
+      "union": true,
+      "elevation": 18,
+      "margin": 1.15,
+      "source": "main-temple",
+      "caption": "Follow the turns in the platform below the carved walls."
+    },
+    {
+      "key": "eaves",
+      "label": "South eaves",
+      "camera": [
+        12,
+        4.8,
+        21,
+        8.6,
+        6.75,
+        14.3
+      ],
+      "source": "main-temple/bracket",
+      "caption": "Follow the projections beneath the eaves. The positions of individual bracket figures in 1870 remain uncertain."
+    },
+    {
+      "key": "rear",
+      "label": "Old photograph angle",
+      "camera": [
+        -43,
+        2.25,
+        -16,
+        -10.6,
+        10.7,
+        1.08
+      ],
+      "source": "main-tower",
+      "caption": "The star-shaped base and attached shrine help identify the building in the early photograph. The match is tentative."
+    },
+    {
+      "key": "tower",
+      "label": "The lost tower",
+      "ids": [
+        "main-tower"
+      ],
+      "elevation": 14,
+      "margin": 1.2,
+      "source": "main-tower",
+      "caption": "The tower had disappeared by 1919. The photograph suggests its curve but leaves its colour uncertain."
+    }
+  ]
+}

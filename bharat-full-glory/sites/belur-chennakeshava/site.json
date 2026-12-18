@@ -1,0 +1,56 @@
+{
+  "id": "belur-chennakeshava",
+  "name": "Chennakeshava temple, Belur",
+  "model": "assets/models/belur-chennakeshava.glb",
+  "frame": "Origin at the centre of the main temple, on the courtyard floor. +Y up. +X runs along the enclosure's axis towards the gate tower (about 10 degrees north of true east).",
+  "compass": {
+    "north": [
+      0.1805,
+      0,
+      -0.9836
+    ],
+    "east": [
+      0.9836,
+      0,
+      0.1805
+    ],
+    "basis": "Turned and scaled by matching the main temple's centre and the gate tower to OpenStreetMap (ways 365150042, 365145199, 365145200). The enclosure wall's north side runs 10.4 degrees north of east in OpenStreetMap (way 365145197). Traced from imagery, not surveyed."
+  },
+  "geo": {
+    "lat": 13.16291,
+    "lon": 75.86028,
+    "source": "OpenStreetMap way 365150042 centroid (approximate)"
+  },
+  "units": "metres (matched to OpenStreetMap, not surveyed)",
+  "metresPerSourceUnit": 13.573,
+  "scaleNote": "Scaled so the main temple and the gate tower are 71.8 m apart, as in OpenStreetMap. Not a survey. Check: the tank lands 5.3 m from its OpenStreetMap position.",
+  "groundY": 0.0,
+  "landmarks": {
+    "gateTower": {
+      "x": 71.7,
+      "z": 1.3,
+      "topY": 26.6
+    },
+    "mainTempleHalfX": 16.4
+  },
+  "bounds": {
+    "min": [
+      -135.07,
+      -5.32,
+      -100.27
+    ],
+    "max": [
+      107.33,
+      26.55,
+      85.41
+    ]
+  },
+  "source": {
+    "title": "Chennakeshwara Temple Complex 3D - Drone video",
+    "author": "Perspectiv (https://sketchfab.com/nagaraj.bhat)",
+    "license": "CC BY 4.0",
+    "url": "https://sketchfab.com/3d-models/chennakeshwara-temple-complex-3d-drone-video-413169b595f846e1a5fd278f8c8a551d",
+    "mirror": "https://huggingface.co/datasets/allenai/objaverse (glbs/000-086/413169b595f846e1a5fd278f8c8a551d.glb)",
+    "changes": "Materials converted to metallic-roughness; root transform re-aligned and scaled."
+  }
+}

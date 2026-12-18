@@ -1,0 +1,582 @@
+{
+  "pageTitle": "Hampi in Full Glory",
+  "eyebrow": "Hampi · Vijayanagara",
+  "title": "Mahanavami Dibba",
+  "subtitle": "The royal platform, today and c. 1520",
+  "evidence": "evidence.json",
+  "restoration": "restoration/index.js",
+  "modes": [
+    {
+      "id": "today",
+      "label": "Today",
+      "caption": "The surviving stone platform, captured by drone."
+    },
+    {
+      "id": "glory",
+      "label": "c. 1520",
+      "caption": "The morning offering at the royal pavilion."
+    },
+    {
+      "id": "festival",
+      "label": "Festival night",
+      "caption": "A condensed evening sequence from Domingo Paes’s account."
+    }
+  ],
+  "quickViews": [
+    {
+      "key": "site",
+      "label": "Whole site",
+      "source": "rebuilt-platform",
+      "caption": "The stone tiers survive. Was this the site of the House of Victory described by Domingo Paes?"
+    },
+    {"key": "royal", "label": "Royal Enclosure", "camera": [53, 125, 180, -65, -6, 38], "source": "royal-centre", "period": "glory", "caption": "Look west to the hundred-column hall and south to the waterworks. The separation between buildings is approximate."},
+    {"key": "pushkarni", "label": "Five landings", "camera": [-59, 9, 101, -76, -10, 82], "source": "royal-centre", "period": "glory", "caption": "Follow the diminishing pyramids of steps down the schist sides of the tank. The water level is illustrative."},
+    {"key": "hundred", "label": "Hundred-column hall", "camera": [-98, 9, -49, -128, -2, -6], "source": "royal-centre", "period": "glory", "caption": "A north stair leads to a grid of one hundred columns. The upper frame is one possible reconstruction."},
+    {"key": "colonnade", "label": "Under the timber grid", "camera": [-128, -2.66, -21, -128, -1.4, -7], "source": "royal-centre", "period": "glory", "caption": "Look up the central aisle. The sockets survive, but the timber brackets, joists and coffered ceiling are a design study."},
+    {"key": "west-court", "label": "The western cross street", "camera": [-101, 1, -9, -84, -5, 11], "source": "royal-centre", "period": "glory", "caption": "A proposed street links the west gate, hall stair and tanks. Gutters flank the paving. The shaded portico and street layout are conjectural."},
+    {"key": "chamber", "label": "Between the tanks", "camera": [-57, -5.8, 70, -57, -5.5, 82], "source": "royal-centre", "period": "glory", "caption": "Follow the paving through the gallery to the schist dais. The supports and open entry are proposed."},
+    {"key": "waterway", "label": "Above the water channel", "camera": [-87, 0.5, 85, -73, -6.9, 69], "source": "royal-centre", "period": "glory", "caption": "Follow the raised channel to its projecting lip and look across to the gallery between the tanks. Its roof and the supply route are interpretations."},
+    {
+      "key": "captain",
+      "label": "A seated captain",
+      "camera": [-39, -6.16, 29.25, -39, -6.54, 31.15],
+      "source": "captains",
+      "period": "glory",
+      "caption": "Paes places captains in the verandahs. Their folded legs, shoulder cloths and caps are an interpretation."
+    },
+    {
+      "key": "veranda",
+      "label": "From the verandah",
+      "camera": [
+        -32,
+        -5.8,
+        29.35,
+        -29,
+        -2,
+        -0.5
+      ],
+      "source": "captains",
+      "caption": "From the shade, seated captains could watch the ceremony across the arena."
+    },
+    {
+      "key": "arena",
+      "label": "The arena",
+      "source": "arena-enclosure",
+      "caption": "Look across the open ground toward the stepped platform. The enclosure plan is conjectural.",
+      "camera": [
+        -54,
+        5,
+        10,
+        -30,
+        -3.6,
+        0
+      ],
+      "portrait": [
+        -65,
+        15,
+        6,
+        -30,
+        -3.6,
+        0
+      ]
+    },
+    {
+      "key": "horses",
+      "label": "Eleven horses of the morning",
+      "camera": [
+        -28.15,
+        -6.2,
+        13.8,
+        -30.65,
+        -6.52,
+        10.85
+      ],
+      "period": "glory",
+      "source": "festival-horses",
+      "caption": "Paes counted eleven horses near the platform. Look for the flowers at their bridles."
+    },
+    {
+      "key": "elephants",
+      "label": "Four adorned elephants",
+      "camera": [
+        -30.4,
+        -5.97,
+        11.2,
+        -35,
+        -5.99,
+        7
+      ],
+      "period": "glory",
+      "source": "festival-elephants",
+      "caption": "Paes counted four elephants behind the horses. The velvet and gold come from his account of a later review."
+    },
+    {
+      "key": "ascent",
+      "label": "Climb the west stair",
+      "period": "glory",
+      "source": "rebuilt-platform",
+      "caption": "From the carved landing, climb to the offering and look back across the arena. Drag to stop. The summit hall is one possible reading of Paes.",
+      "camera": [-13.12, 2.416, 1.02, -34, -5.8, -0.5],
+      "route": [
+        [0, -28.95, -5.995, 3.5, -26.4, -5.4, 3.5],
+        [1.8, -28.95, -5.995, 3.5, -26.4, -5.4, 3.5],
+        [4.9, -28.84, -5.995, -0.5, -24, -2.2, -0.5],
+        [6.2, -27.65, -5.995, -0.5, -21, -0.8, -0.5],
+        [14.8, -18.1, 1.612, -0.5, -13.2, 2.68, 0.1],
+        [16.6, -16.5, 1.612, 0.92, -14, 2.7, 2.9],
+        [19.4, -14.7, 2.416, 1.02, -13.1, 2.4, -0.8],
+        [21, -13.12, 2.416, 1.02, -12, 2.18, -0.55],
+        [23, -13.12, 2.416, 1.02, -13.8, 2.18, -0.5],
+        [25, -13.12, 2.416, 1.02, -16.5, 1.15, -0.24],
+        [27, -13.12, 2.416, 1.02, -34, -5.8, -0.5]
+      ]
+    },
+    {
+      "key": "west",
+      "label": "West stair",
+      "camera": [
+        -32,
+        -5.4,
+        3,
+        -21,
+        -3,
+        0
+      ],
+      "source": "rebuilt-platform",
+      "caption": "The west stair climbs between two landings. The date of its darker facing is uncertain."
+    },
+    {
+      "key": "frieze",
+      "label": "The carved procession",
+      "camera": [
+        -28.75,
+        -5.87,
+        2.84,
+        -26.4,
+        -5.43,
+        3.06
+      ],
+      "period": "glory",
+      "source": "stair-procession",
+      "caption": "Compare the two landings. The riders and dancers are new compositions based on the court figures.",
+      "portrait": [
+        -30.5,
+        -5.03,
+        3.65,
+        -26.4,
+        -5.41,
+        3.85
+      ]
+    },
+    {
+      "key": "hall",
+      "label": "The hall",
+      "ids": [
+        "timber-pavilion"
+      ],
+      "elevation": 24,
+      "margin": 1.12,
+      "source": "timber-pavilion",
+      "caption": "Stone footings suggest a pillared hall. Its height and identification as the House of Victory are uncertain."
+    },
+    {"key": "scupper", "label": "Over the eaves", "camera": [-7, 10, -16, -7.28, 7.45, -12.8], "source": "timber-pavilion", "period": "glory", "caption": "An open copper channel carries rain beyond the eaves. Its fall, lining and position are conjectural."},
+    {
+      "key": "pillar",
+      "label": "The elephant pillar",
+      "camera": [
+        -16.45,
+        2.14,
+        4.23,
+        -14.58,
+        1.91,
+        3
+      ],
+      "portrait": [
+        -17.94,
+        2.36,
+        5.0,
+        -14.64,
+        1.85,
+        2.88
+      ],
+      "source": "elephant-pillars",
+      "caption": "Paes saw pillars shaped like elephants. The curling trunk, carving and painted details are our interpretation."
+    },
+    {
+      "key": "dais",
+      "label": "The king's dais",
+      "ids": [
+        "throne-dais",
+        "king-and-court"
+      ],
+      "elevation": 16,
+      "margin": 1.35,
+      "source": "throne-dais",
+      "caption": "The gold image sits among flowers. Paes places the king on cushions at the front of the dais during the evening ceremony."
+    },
+    {
+      "key": "offering-wide",
+      "label": "From the pavilion to the horses",
+      "camera": [
+        -26,
+        6,
+        23,
+        -23,
+        -1.9,
+        0
+      ],
+      "portrait": [
+        -53,
+        15,
+        14,
+        -24,
+        -2,
+        0
+      ],
+      "period": "glory",
+      "source": "king-and-court",
+      "caption": "At the open edge of the pavilion, the king faces eleven horses below. Four elephants stand behind the horses."
+    },
+    {
+      "key": "offering",
+      "label": "Rose offering",
+      "camera": [
+        -16.8,
+        2.08,
+        1.05,
+        -13,
+        2,
+        -0.45
+      ],
+      "period": "glory",
+      "source": "king-and-court",
+      "caption": "Paes describes three handfuls of white roses thrown towards the horses. The gesture repeats here."
+    },
+    {
+      "key": "south-study",
+      "label": "South stair relief",
+      "camera": [1.3, -6.1, 24.35, 2.15, -6.18, 20.24],
+      "portrait": [1.25, -6.1, 26.1, 2.15, -6.16, 20.24],
+      "source": "stair-procession/southStudy",
+      "period": "glory",
+      "liveOnly": true,
+      "caption": "Follow the carved rows beside the stair. The subjects come from a surviving relief. Their outlines and spacing are interpretations."
+    },
+    {
+      "key": "east",
+      "label": "East stair chamber",
+      "camera": [
+        34.5,
+        -5.7,
+        -0.6,
+        26,
+        -5.6,
+        -0.6
+      ],
+      "source": "rebuilt-platform/east",
+      "caption": "Move around the platform to see how the eastern flights meet the chamber."
+    },
+    {
+      "key": "performances",
+      "label": "Dancers at the gates",
+      "camera": [
+        -39,
+        -3.95,
+        6.1,
+        -41.5,
+        -6.18,
+        12
+      ],
+      "portrait": [
+        -38,
+        -3.7,
+        4,
+        -41.5,
+        -6.18,
+        12
+      ],
+      "period": "festival",
+      "time": 0,
+      "source": "dancing-women",
+      "caption": "Two rings of dancers perform near the gates. Their steps and gestures are imagined."
+    },
+    {
+      "key": "cars",
+      "label": "Festival cars",
+      "camera": [
+        -48,
+        6,
+        23,
+        -53,
+        -4,
+        -0.5
+      ],
+      "portrait": [
+        -45,
+        5,
+        22,
+        -54,
+        -5,
+        -0.5
+      ],
+      "period": "festival",
+      "time": 6,
+      "source": "arena-enclosure/cars",
+      "caption": "Watch the two cars enter through the west gate. Their tiered roofs and colours are imagined."
+    },
+    {
+      "key": "horse-circuits",
+      "label": "Two circuits of the arena",
+      "camera": [
+        -39,
+        11,
+        25,
+        -38.5,
+        -6,
+        -0.5
+      ],
+      "portrait": [
+        -76,
+        38,
+        -0.5,
+        -38.5,
+        -6,
+        -0.5
+      ],
+      "period": "festival",
+      "time": 16,
+      "source": "night-horse-lines",
+      "caption": "Follow the two red umbrellas at the head of the procession. The horses make two circuits before forming ranks."
+    },
+    {
+      "key": "state-horse",
+      "label": "The state horse",
+      "camera": [
+        -26.5,
+        -4.9,
+        5,
+        -31.3,
+        -5.9,
+        -0.5
+      ],
+      "portrait": [
+        -27,
+        -4.75,
+        8,
+        -31.3,
+        -5.9,
+        -0.5
+      ],
+      "period": "festival",
+      "time": 60,
+      "source": "kings-horse",
+      "caption": "An equerry stands at the bridle of the state horse. Behind the twin umbrellas the horses now face the king."
+    },
+    {
+      "key": "evening-offering",
+      "label": "The evening offering",
+      "camera": [
+        -52,
+        -4.5,
+        4,
+        -47,
+        -6,
+        4
+      ],
+      "portrait": [
+        -53,
+        -3.6,
+        4,
+        -47,
+        -6,
+        4
+      ],
+      "period": "festival",
+      "time": 64,
+      "source": "brahmans/offering",
+      "caption": "The priests carry a bowl along the back of the ranks. The women with lamps will follow."
+    },
+    {
+      "key": "lamp-circuits",
+      "label": "First circuit of the lamps",
+      "camera": [
+        -39,
+        11,
+        25,
+        -38.5,
+        -6,
+        -0.5
+      ],
+      "portrait": [
+        -76,
+        38,
+        -0.5,
+        -38.5,
+        -6,
+        -0.5
+      ],
+      "period": "festival",
+      "time": 76,
+      "source": "palace-women-procession",
+      "caption": "Doorkeepers and musicians precede the women carrying lamps. Watch the lights travel around the five ranks of horses."
+    },
+    {
+      "key": "lamps",
+      "label": "Lamp procession",
+      "camera": [
+        -36,
+        -4.88,
+        11,
+        -34,
+        -6,
+        4
+      ],
+      "period": "festival",
+      "time": 112,
+      "source": "maids-of-honour-procession",
+      "caption": "On the second circuit, look for the tall caps and the gold vessels. Each woman carries a lighted lamp.",
+      "portrait": [
+        -36,
+        -5.7,
+        12,
+        -35.5,
+        -6.5,
+        6.5
+      ]
+    },
+    {
+      "key": "third-circuit",
+      "label": "Third circuit of the lamps",
+      "camera": [
+        -39,
+        12,
+        -24,
+        -38.5,
+        -6,
+        -0.5
+      ],
+      "portrait": [
+        -76,
+        38,
+        -0.5,
+        -38.5,
+        -6,
+        -0.5
+      ],
+      "period": "festival",
+      "time": 148,
+      "source": "maids-of-honour-procession",
+      "caption": "The women complete their third circuit. They retire before the horses leave through the west gate."
+    },
+    {
+      "key": "departure",
+      "label": "Through the west gate",
+      "camera": [
+        -33,
+        5,
+        19,
+        -46,
+        -6,
+        -0.5
+      ],
+      "portrait": [
+        -24,
+        10,
+        4,
+        -46,
+        -6,
+        -0.5
+      ],
+      "period": "festival",
+      "time": 184,
+      "source": "night-horse-lines",
+      "caption": "As the women withdraw, the horses turn away from the platform and head for the gate."
+    },
+    {
+      "key": "approach",
+      "label": "Elephants approach",
+      "camera": [
+        -29,
+        -5.2,
+        3.7,
+        -34,
+        -5.84,
+        14
+      ],
+      "period": "festival",
+      "time": 199,
+      "source": "festival-elephants",
+      "caption": "The guards part and the elephants come forward from opposite sides of the arena.",
+      "portrait": [
+        -29,
+        -5.2,
+        3.7,
+        -31,
+        -5.66,
+        14
+      ]
+    }
+  ],
+  "walk": {
+    "surfaces": [
+      "rebuilt-platform",
+      "arena-enclosure",
+      "royal-centre",
+      "timber-pavilion"
+    ],
+    "obstacles": [
+      "throne-dais",
+      "elephant-pillars"
+    ],
+    "groundY": -7.6,
+    "limit": 163
+  },
+  "stage": {
+    "frameRegion": {
+      "west": 45,
+      "east": 22,
+      "north": 25,
+      "south": 25,
+      "top": 9
+    },
+    "startBearingFromWest": 32,
+    "panLimit": 163,
+    "targetMaxY": 10,
+    "openingView": {
+      "target": [
+        -8,
+        -1,
+        0
+      ],
+      "width": 46,
+      "height": 32,
+      "elevation": 15
+    },
+    "scanView": {
+      "target": [
+        -3,
+        -3,
+        0
+      ],
+      "width": 64,
+      "height": 45,
+      "elevation": 32
+    },
+    "sunFrom": [
+      54,
+      40,
+      -32
+    ],
+    "looks": {
+      "glory": {
+        "hemiI": 1.48,
+        "hemiGround": "#d9b68b",
+        "sun": "#ffdeb2"
+      }
+    }
+  },
+  "mapLink": {
+    "label": "OSM way 462664169",
+    "url": "https://www.openstreetmap.org/way/462664169"
+  }
+}

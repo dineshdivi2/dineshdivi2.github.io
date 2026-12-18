@@ -1,0 +1,1654 @@
+{
+  "confidenceLevels": {
+    "scanned": {
+      "label": "Scanned",
+      "color": "#4f8fd6",
+      "meaning": "The stone as it survives today, captured by the drone scan. Not restored."
+    },
+    "evidenced": {
+      "label": "Evidenced",
+      "color": "#2fa36b",
+      "meaning": "A source describes the feature or action. The card explains how we chose its form, location and timing."
+    },
+    "artistic": {
+      "label": "Artistic",
+      "color": "#e0962c",
+      "meaning": "Plausible for the period, but its form and placement are our invention, or the source describes it somewhere else in the palace."
+    }
+  },
+  "elements": [
+    {
+      "id": "landscape",
+      "title": "Beyond the walls",
+      "confidence": "artistic",
+      "modes": [
+        "glory",
+        "festival"
+      ],
+      "summary": "Groups of granite boulders break up the dry ground around the enclosure.",
+      "caveat": "The distant relief uses modern elevation data blended into level ground. Individual plants, rocks and nearby slopes are imagined. They do not establish the historical terrain.",
+      "sources": [
+        {
+          "label": "Mapzen via AWS Open Data, SRTM terrain data courtesy of the U.S. Geological Survey",
+          "quote": "Terrain Tiles",
+          "url": "https://registry.opendata.aws/terrain-tiles/"
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "title": "The platform today (drone scan)",
+      "confidence": "scanned",
+      "modes": [
+        "today"
+      ],
+      "summary": "The drone scan shows the tiers, stairways and carved stone of the Mahanavami Dibba. Only the reconstruction shows a hall above them.",
+      "caveat": "Matching the footprint to OpenStreetMap gives an approximate scale. The scan suggests a rise of about 7.6–7.9 m near the main stairs. Ground level varies around the base. Paes describes stone stairs but gives no measurements that would identify this platform as his House of Victory.",
+      "sources": [
+        {
+          "label": "Perspectiv drone scan, CC BY 4.0 (title as recorded in data/site.json)",
+          "quote": "Mahanavami Dibba - Hampi 3D Scan from drone",
+          "url": "https://sketchfab.com/3d-models/mahanavami-dibba-hampi-3d-scan-from-drone-9f2a30594cfc4141b8bd8ec94f6c85f5"
+        },
+        {
+          "label": "OpenStreetMap footprint used for scale and compass (35.3 x 35.9 m main body, edges within 0.5 degrees of north)",
+          "quote": "Way: Mahanavami Dibba (462664169)",
+          "url": "https://www.openstreetmap.org/way/462664169"
+        },
+        {
+          "label": "Wikipedia, 'Hampi' (citing Fritz and Michell 2016)",
+          "quote": "The largest monument in this complex has three ascending square stages leading to a large, square platform",
+          "url": "https://en.wikipedia.org/wiki/Hampi"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 23–24 of the excerpt",
+          "quote": "all open in front, and they go up to it by staircases of stone",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Surviving fabric",
+          "value": "Stone tiers and stairs remain. No hall survives on top.",
+          "basis": "observed",
+          "source": "Perspectiv · Dibba drone scan"
+        },
+        {
+          "label": "Scale",
+          "value": "The footprint on the map sets the scale. Ground height varies around the base.",
+          "basis": "inferred",
+          "source": "OpenStreetMap way 462664169"
+        }
+      ]
+    },
+    {
+      "id": "rebuilt-platform",
+      "title": "The platform and its three approaches",
+      "confidence": "evidenced",
+      "modes": [
+        "glory",
+        "festival"
+      ],
+      "summary": "Three stone tiers rise above a low base. The west stair and paired east flights reach the summit. The shorter south stair ends at the first tier.",
+      "caveat": "The Archaeological Survey of India describes several building phases. The stairs and later dark facing on the lower west side may have looked different around 1520. We levelled the court where the ground falls to the south. The west stair reliefs are our own compositions. The lower east and south faces extend about 1.52 m and 2.06 m beyond the median scan sections. The tread joints, parapet caps and path to the summit hall are proposals.",
+      "sources": [
+        {
+          "label": "Archaeological Survey of India · Hampi Circle, Royal Enclosure, structure 1",
+          "url": "https://www.asihampicircle.in/wp-content/uploads/2025/06/Royal-Enclosure-Booklet.pdf#page=3",
+          "quote": "The platform is built in granite",
+          "note": "ASI records east and west access to the summit and a south ascent stopping at the first stage. It describes later dark schist on the lower west face."
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 23–24 of the excerpt",
+          "quote": "all open in front, and they go up to it by staircases of stone",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "OpenStreetMap footprint used for scale and compass",
+          "quote": "Way: Mahanavami Dibba (462664169)",
+          "url": "https://www.openstreetmap.org/way/462664169"
+        },
+        {
+          "label": "Perspectiv drone scan, CC BY 4.0: the measured shape",
+          "quote": "Mahanavami Dibba - Hampi 3D Scan from drone",
+          "url": "https://sketchfab.com/3d-models/mahanavami-dibba-hampi-3d-scan-from-drone-9f2a30594cfc4141b8bd8ec94f6c85f5"
+        }
+      ],
+      "details": {
+        "east": {
+          "title": "Eastern ascent",
+          "summary": "Two flights lead to the top through a common chamber with reliefs.",
+          "caveat": "The ASI describes the surviving route. Its exact 1520 phase, dimensions and relief placement remain uncertain.",
+          "sources": [
+            {
+              "label": "Archaeological Survey of India · Hampi Circle, Royal Enclosure, structure 1",
+              "url": "https://www.asihampicircle.in/wp-content/uploads/2025/06/Royal-Enclosure-Booklet.pdf#page=3",
+              "quote": "The platform is built in granite",
+              "note": "ASI records east and west access to the summit and a south ascent stopping at the first stage. It describes later dark schist on the lower west face."
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "south": {
+          "title": "Southern ascent",
+          "summary": "This flight ends at the first stage. The lower plinth is treated as a course of that stage.",
+          "caveat": "The surviving approach guides the route. The ground falls away on this side, so the level court makes the foot of the stair especially uncertain.",
+          "sources": [
+            {
+              "label": "Archaeological Survey of India · Hampi Circle, Royal Enclosure, structure 1",
+              "url": "https://www.asihampicircle.in/wp-content/uploads/2025/06/Royal-Enclosure-Booklet.pdf#page=3",
+              "quote": "The platform is built in granite",
+              "note": "ASI records east and west access to the summit and a south ascent stopping at the first stage. It describes later dark schist on the lower west face."
+            }
+          ],
+          "confidence": "evidenced"
+        }
+      },
+      "properties": [
+        {
+          "label": "Stairs",
+          "value": "East and west stairs reach the top. The south stair stops at the first tier.",
+          "basis": "documented",
+          "source": "ASI · Royal Enclosure, structure 1",
+          "reason": "The surviving routes link the levels described by ASI.",
+          "alternative": "One or more approaches may have changed after 1520."
+        },
+        {
+          "label": "Building phases",
+          "value": "The later facing on the west may postdate the scene.",
+          "basis": "inferred",
+          "source": "ASI · Royal Enclosure, structure 1",
+          "reason": "The darker facing follows the visible west side for comparison with the scan.",
+          "alternative": "An earlier stage may have exposed more granite."
+        },
+        {
+          "label": "East approach",
+          "value": "The two flights have 39 steps each. The chamber dimensions are estimates.",
+          "basis": "designed",
+          "source": "platform.js · east flights",
+          "reason": "Paired flights leave a passage into the chamber.",
+          "alternative": "Different riser heights would change the count."
+        },
+        {
+          "label": "West flight",
+          "value": "The model uses 38 steps up to the summit.",
+          "basis": "designed",
+          "source": "platform.js · PLATFORM.stair"
+        },
+        {
+          "label": "South flight",
+          "value": "The 15 model steps end 2.8 m above the court. The base course is included in that rise.",
+          "basis": "designed",
+          "source": "platform.js · south flight and PLATFORM.tiers"
+        },
+        {
+          "label": "Court level",
+          "value": "The model uses a level court 7.60 m below the summit. The modern scan gives median depths of 7.66 m on the west and 9.45 m on the south.",
+          "basis": "designed",
+          "source": "HAMPI_REGISTRATION.md · face sections, 26 transects per side",
+          "reason": "One level keeps the performers in contact with the floor.",
+          "alternative": "A sloping court would follow local variations in the scan."
+        }
+      ]
+    },
+    {
+      "id": "stair-procession",
+      "title": "A procession carved in stone",
+      "confidence": "artistic",
+      "modes": [
+        "glory",
+        "festival"
+      ],
+      "summary": "The south stair wall follows the subjects in a surviving relief. The west landing, east chamber and other tiers use separate arrangements of figures from the festival.",
+      "caveat": "The figures, scale, spacing, depth and exact positions are artistic. The south wall is a selective study. Elsewhere the sequences illustrate broader themes and do not trace individual stones. The two west processions and the bands flanking the south study are illustrative. The field beside the hunter is left open because its subject is unknown.",
+      "sources": [
+        {
+          "label": "UC Berkeley ORIAS · Mahanavami Dibba, detail 9",
+          "quote": "This is another detail of the south-facing wall, alongside the staircase from the ground to the top of the first level.",
+          "url": "https://orias.berkeley.edu/mahanavami-dibba"
+        },
+        {
+          "label": "Perspectiv drone scan, CC BY 4.0: the measured shape",
+          "quote": "Mahanavami Dibba - Hampi 3D Scan from drone",
+          "url": "https://sketchfab.com/3d-models/mahanavami-dibba-hampi-3d-scan-from-drone-9f2a30594cfc4141b8bd8ec94f6c85f5",
+          "note": "The scan shows bands of carving. We did not trace individual figures."
+        },
+        {
+          "label": "Domingo Paes, festival · lines 91–93 of the excerpt",
+          "quote": "eleven horses with handsome and well-arranged trappings, and behind them are four beautiful elephants with many adornments",
+          "url": "https://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        }
+      ],
+      "properties": [
+        {
+          "label": "South stair",
+          "value": "The wall shows hunting and processions of horses, camels and elephants.",
+          "basis": "documented",
+          "source": "UC Berkeley ORIAS · Mahanavami Dibba, detail 9"
+        },
+        {
+          "label": "Panel designs",
+          "value": "The south stair study follows four subjects. Other bands reuse the festival figures.",
+          "basis": "designed",
+          "source": "reliefs.js · band designs and tools/procession.py",
+          "reason": "The surviving south wall gives a sequence of subjects for the stair study.",
+          "alternative": "Individual carvings could differ in pose, costume and order."
+        }
+      ],
+      "details": {
+        "southStudy": {
+          "title": "Four rows beside the south stair",
+          "confidence": "artistic",
+          "summary": "Read down the wall from the elephants to performers and camels, then horses and people. A hunter and two dogs appear below.",
+          "caveat": "The photograph shows the surviving carvings. Their appearance around 1520 remains uncertain. The joint positions, figures and depths are illustrative.",
+          "sources": [
+            {
+              "label": "UC Berkeley ORIAS · Mahanavami Dibba, detail 9",
+              "quote": "This is another detail of the south-facing wall, alongside the staircase from the ground to the top of the first level.",
+              "url": "https://orias.berkeley.edu/mahanavami-dibba"
+            },
+            {
+              "kind": "photograph",
+              "label": "Photograph studied: South stair relief, ORIAS details 9, 13 and 14",
+              "author": "G41rn8 · Wikimedia Commons",
+              "licence": "CC BY-SA 4.0",
+              "url": "https://orias.berkeley.edu/sites/default/files/day2-2b-turkish_dancers-with_numbers.jpg?timestamp=1685407351",
+              "note": "The four subjects and staggered stone joints informed this study. The date of this carving is unresolved."
+            }
+          ],
+          "properties": [
+            {
+              "label": "Subjects",
+              "value": "The photograph shows four rows separated by masonry joints.",
+              "basis": "observed",
+              "source": "UC Berkeley ORIAS · Mahanavami Dibba, details 9, 13 and 14"
+            },
+            {
+              "label": "Location",
+              "value": "The model places this section west of the south stair.",
+              "basis": "inferred",
+              "source": "ORIAS · detail 9, stair at right",
+              "reason": "Looking north at the south wall puts west on the left.",
+              "alternative": "The crop does not establish a precise offset from the stair."
+            },
+            {
+              "label": "Stonework",
+              "value": "Joint offsets and relief depths are designed. The outlines simplify the surviving figures.",
+              "basis": "designed",
+              "source": "reliefs.js · south stair study"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "arena-enclosure",
+      "title": "The walled arena, gate and verandahs",
+      "confidence": "evidenced",
+      "modes": [
+        "glory",
+        "festival"
+      ],
+      "summary": "Two gates frame a forecourt before the arena. Low verandahs line the long sides. Lamps mark the battlements at night.",
+      "caveat": "Sewell’s translation places a gate on the east side of the open space. We put both gates on the west, facing the platform stair. This preserves the order of entry but conflicts with the direction in the text. The walls, spectator decks and landscape are conjectural. Outside the court, nearby grades use filtered modern drone heights. The distant hills and vegetation are illustrative. Stone gate jambs and timber lintels illustrate how the clear passage might have been spanned. The open studded doors, plaster panels and projecting capitals are imagined.",
+      "sources": [
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 19–20 of the excerpt",
+          "quote": "on one side and the other are low verandahs where are seated the captains",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 226–227 of the excerpt",
+          "quote": "on all the battlements are lighted lamps",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 10–11 of the excerpt",
+          "quote": "over this gate is a tower of some height, made like the others with its verandahs",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · line 25 of the excerpt",
+          "quote": "underneath, is a terrace (CORREDOR) paved with very good flagstones",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · line 30 of the excerpt",
+          "quote": "so lofty that they could be seen over the top of the wall",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Domingo Paes, festival · lines 16–18 of the excerpt",
+          "quote": "another gate like the first",
+          "url": "https://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Domingo Paes, festival · lines 38–39 of the excerpt",
+          "quote": "Opposite the gate which is on the east side of the front of the open space",
+          "url": "https://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        }
+      ],
+      "details": {
+        "cars": {
+          "title": "Triumphal cars",
+          "summary": "Covered festival cars precede the horse parade.",
+          "caveat": "Two stand for the larger succession. Their size, colour and timing are designed.",
+          "sources": [
+            {
+              "label": "Domingo Paes, festival · lines 238–245 of the excerpt",
+              "quote": "many triumphal cars",
+              "url": "https://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+            }
+          ],
+          "confidence": "evidenced"
+        }
+      },
+      "properties": [
+        {
+          "label": "Entry",
+          "value": "Two successive gates lead into a space with low verandahs.",
+          "basis": "documented",
+          "source": "Paes · festival excerpt, lines 16–20"
+        },
+        {
+          "label": "Direction",
+          "value": "The translation mentions an east gate. Both model gates stand on the west.",
+          "basis": "disputed",
+          "source": "Paes · lines 38–39 and platform.js",
+          "reason": "The western route faces the surviving west stair and preserves the sequence of gates.",
+          "alternative": "An eastern entrance would follow the stated compass direction."
+        },
+        {
+          "label": "Bounds",
+          "value": "The model gives the enclosure walls a height of 4.2 m.",
+          "basis": "designed",
+          "source": "platform.js · ENCLOSURE"
+        }
+      ]
+    },
+    {
+      "id": "timber-pavilion",
+      "title": "One possible House of Victory",
+      "confidence": "evidenced",
+      "modes": [
+        "glory",
+        "festival"
+      ],
+      "summary": "Column footings survive on the platform. We have placed the House of Victory here, following the open front and single storey in Robert Sewell’s translation of Domingo Paes.",
+      "caveat": "Sewell’s phrase “left side of the north” suggests a northern position, though the viewpoint is unclear. Our hall stands on the east side of the arena and faces west. Paes never names the Dibba. The Archaeological Survey of India proposes seven storeys here. These accounts may concern different buildings or periods. We chose the timber roof, 43 columns and painted borders. The floorboards, braces, fastenings and gilded step edges are model choices. The keyed corbels and four open side drains with copper linings are proposed construction details. The alternative plan leaves the House of Victory unlocated.",
+      "sources": [
+        {
+          "label": "Domingo Paes, festival · lines 20–22 of the excerpt",
+          "quote": "on the left side of the north of this open space is a great one-storeyed building (TERREA)",
+          "url": "https://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 24–25 of the excerpt",
+          "quote": "around it, underneath, is a terrace (CORREDOR) paved with very good flagstones",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Sewell, A Forgotten Empire (1900), on the sack of 1565",
+          "quote": "They broke up the pavilions standing on the huge platform from which the kings used to watch the festivals",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Wikipedia, 'Hampi' (citing Fritz and Michell 2016)",
+          "quote": "that likely had a wooden mandapa above it",
+          "url": "https://en.wikipedia.org/wiki/Hampi"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: palace courtyard (not the House of Victory) · line 108 of the excerpt",
+          "quote": "courtyard with a smoothly plastered floor, and with very white walls",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: palace chamber (not the House of Victory) · lines 142–143 of the excerpt",
+          "quote": "designed in painting all the ways of life of the men who have been here",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: palace chamber (not the House of Victory) · lines 123–124 of the excerpt",
+          "quote": "with two little steps which are covered with copper gilded",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Photograph studied: \"Ceiling painting, lepakshi.JPG\", Lepakshi Virabhadra temple murals (Wikimedia Commons)",
+          "kind": "photograph",
+          "author": "రహ్మానుద్దీన్",
+          "licence": "CC BY-SA 4.0",
+          "note": "Studied for pattern geometry only (roundel and cusped-cartouche borders, white pleated fan festoons, chequer, wavy-stripe and dot-grid cloths, tall caps). Nothing is copied; every pattern is redrawn in code.",
+          "url": "https://commons.wikimedia.org/wiki/File:Ceiling_painting,_lepakshi.JPG"
+        },
+        {
+          "label": "ASI Hampi Circle · Royal Enclosure",
+          "url": "https://www.asihampicircle.in/royal-enclosure-area/",
+          "quote": "rising to a height of seven storeys"
+        },
+        {
+          "label": "Domingo Paes, festival · lines 26–27 of the excerpt",
+          "quote": "This house is called the House of Victory",
+          "url": "https://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Archaeological Survey of India · Hampi Circle, Royal Enclosure, structure 1",
+          "url": "https://www.asihampicircle.in/wp-content/uploads/2025/06/Royal-Enclosure-Booklet.pdf#page=3",
+          "note": "The surviving column footings support a pillared structure. They leave its height and identity open.",
+          "kind": "reference"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Pillared hall",
+          "value": "Column footings survive on the summit.",
+          "basis": "documented",
+          "source": "ASI · Royal Enclosure, structure 1"
+        },
+        {
+          "label": "Identity",
+          "value": "Paes names the House of Victory without identifying this platform.",
+          "basis": "inferred",
+          "source": "Paes · festival excerpt, lines 20–28",
+          "reason": "The surviving footings and stone stairs make a hall here plausible.",
+          "alternative": "The named hall may have stood elsewhere in the enclosure."
+        },
+        {
+          "label": "Storeys",
+          "value": "Paes describes one storey. ASI proposes seven here. The buildings may differ.",
+          "basis": "disputed",
+          "source": "Paes · line 21 and ASI · Royal Enclosure overview",
+          "reason": "The viewer follows Sewell’s reading of Paes for the festival scene.",
+          "alternative": "The taller interpretation may refer to a different building phase."
+        },
+        {
+          "label": "Column grid",
+          "value": "The model places 43 columns around a central aisle in a 21 × 23 m hall.",
+          "basis": "designed",
+          "source": "layout.js and architecture.js · pillarPositions",
+          "reason": "A clear aisle keeps the throne visible from the stair.",
+          "alternative": "A survey of the sockets could change the spacing and count."
+        },
+        {
+          "label": "Roof section",
+          "value": "The model uses 5.4 m supports and a roof slab 1.32 m above their heads.",
+          "basis": "designed",
+          "source": "layout.js · pillarH and architecture.js · slabTop",
+          "reason": "The beam grid provides a path from the slab to the supports.",
+          "alternative": "Other beam depths and roof heights remain possible."
+        },
+        {
+          "label": "Front opening",
+          "value": "The 7 m central opening, deeper lintel and 0.55 m parapet are estimates.",
+          "basis": "designed",
+          "source": "architecture.js · buildPavilion"
+        }
+      ]
+    },
+    {
+      "id": "elephant-pillars",
+      "title": "Pillars shaped like elephants",
+      "confidence": "evidenced",
+      "modes": [
+        "glory",
+        "festival"
+      ],
+      "summary": "Paes describes pillars shaped like elephants and other figures. Look at the foot of each column, where the carved elephant faces the open front.",
+      "caveat": "Paes leaves the material and the arrangement of the figures open. We placed elephants beneath octagonal timber shafts. The gilt leaves and painted brackets borrow from his descriptions of other palace rooms. The eyelids, shoulder folds and foreleg creases interpret living animals for a carved support.",
+      "sources": [
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 22–23 of the excerpt",
+          "quote": "This building stands on pillars shaped like elephants and with other figures",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: a palace building (not the House of Victory) · line 166 of the excerpt",
+          "quote": "are gilded so that they seem as if covered with gold",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: palace dance hall (not the House of Victory) · lines 224–225 of the excerpt",
+          "quote": "all gilt, with the reverses of the leaves in red and blue",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Motif",
+          "value": "Paes describes elephants and other figures on the supports.",
+          "basis": "documented",
+          "source": "Paes · festival excerpt, lines 22–24"
+        },
+        {
+          "label": "Arrangement",
+          "value": "Each elephant faces the open front beneath a timber shaft. The red pad and gilt moulding are an imagined joint between the two.",
+          "basis": "designed",
+          "source": "architecture.js · buildElephantPillars",
+          "reason": "The carved bases make the elephant motif visible from the stair.",
+          "alternative": "Other figures or projecting brackets could have shared the supports."
+        },
+        {
+          "label": "Finish",
+          "value": "The gilding borrows from descriptions of other palace rooms.",
+          "basis": "inferred",
+          "source": "Paes · materials excerpt, lines 164–166 and 224–225",
+          "reason": "Paes describes gilt and coloured surfaces in other palace rooms.",
+          "alternative": "These columns may have been left plain or painted differently."
+        }
+      ]
+    },
+    {
+      "id": "cloth-hangings",
+      "title": "Cloth swags, curtains and ceiling cloth",
+      "confidence": "artistic",
+      "modes": [
+        "glory",
+        "festival"
+      ],
+      "summary": "Along the eaves, white pleated fan festoons alternate with flat patterned cotton panels, as along the tops of the Lepakshi mural scenes; tied curtains hang between the side pillars and chequered lengths alternate with figured cloth above the beams. A red canopy marks the central aisle. Paes describes two companion buildings \"of the same sort\" hung with rich cloths on walls, ceiling and supports.",
+      "caveat": "That passage is about two other buildings opposite the east gate, not the House of Victory. Surfaces: the pleated white fans, black-and-ochre chequer, wavy stripe, dot grid and lattice are Lepakshi patterns redrawn in code; which cloth goes where, the separate canopy, the fan size (0.84 m), spacing and the exact colours (strengthened palette) are designed. Paes's embroidered figures are not drawn. The bowed panels and gathered headings illustrate one way of suspending the silk.",
+      "sources": [
+        {
+          "label": "Paes, c.1520 (Sewell 1900), the two companion buildings · lines 43–44 of the excerpt",
+          "quote": "This building was all hung with rich cloths, both the walls and the ceiling, as well as the supports",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), the two companion buildings · lines 44–45 of the excerpt",
+          "quote": "the cloths of the walls were adorned with figures in the manner of embroidery",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Photograph studied: \"Ceiling painting, lepakshi.JPG\", Lepakshi Virabhadra temple murals (Wikimedia Commons)",
+          "kind": "photograph",
+          "author": "రహ్మానుద్దీన్",
+          "licence": "CC BY-SA 4.0",
+          "note": "Studied for pattern geometry only (roundel and cusped-cartouche borders, white pleated fan festoons, chequer, wavy-stripe and dot-grid cloths, tall caps). Nothing is copied; every pattern is redrawn in code.",
+          "url": "https://commons.wikimedia.org/wiki/File:Ceiling_painting,_lepakshi.JPG"
+        },
+        {
+          "label": "Photograph studied: \"Ceiling painting 2, Lepakshi.JPG\", Lepakshi Virabhadra temple murals (Wikimedia Commons)",
+          "kind": "photograph",
+          "author": "రహ్మానుద్దీన్",
+          "licence": "CC BY-SA 4.0",
+          "note": "Studied for pattern geometry only (black-and-ochre chequer canopy, wavy-striped and lattice garments, dot-grid panels, tall conical caps). Nothing is copied; every pattern is redrawn in code.",
+          "url": "https://commons.wikimedia.org/wiki/File:Ceiling_painting_2,_Lepakshi.JPG"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Building",
+          "value": "Paes describes cloths in companion buildings across the open space.",
+          "basis": "documented",
+          "source": "Paes · festival excerpt, lines 38–45"
+        },
+        {
+          "label": "Placement",
+          "value": "We extended those hangings to the pavilion and chose their colours.",
+          "basis": "designed",
+          "source": "architecture.js · cloth hangings"
+        },
+        {
+          "label": "Curtain support",
+          "value": "The hangers and 11 cm drop at the centre of each strip are model choices.",
+          "basis": "designed",
+          "source": "architecture.js · textile strips"
+        }
+      ]
+    },
+    {
+      "id": "cloth-shrine-room",
+      "title": "Room of cloth (the idol's shrine)",
+      "confidence": "evidenced",
+      "modes": [
+        "glory",
+        "festival"
+      ],
+      "summary": "A closed room made of cloth inside the hall: pleated cotton walls hung like a tent from a light frame, a cloth roof and valance, and two door curtains like tent purdahs. Paes says the king had a room of cloth here where the idol had its shrine, its curtains made like the purdahs of a tent.",
+      "caveat": "Its size, shape and position (in a bay south of the nave) are designed. Surfaces: cloth and tent-like curtains are Paes at the festival; the cloths are drawn in Lepakshi patterns (lattice walls, chequer roof, dot-grid valance, wavy-stripe door curtains), whose assignment and colours are designed. Paes gives no colour. The overlapping doorway and stitched edging are design choices.",
+      "sources": [
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 61–62 of the excerpt",
+          "quote": "the king has a room (CASA) made of cloth, with its door closed, where the idol has a shrine",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · line 105 of the excerpt",
+          "quote": "of the room, which are made like the purdahs of a tent",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Photograph studied: \"Ceiling painting, lepakshi.JPG\", Lepakshi Virabhadra temple murals (Wikimedia Commons)",
+          "kind": "photograph",
+          "author": "రహ్మానుద్దీన్",
+          "licence": "CC BY-SA 4.0",
+          "note": "Studied for pattern geometry only (roundel and cusped-cartouche borders, white pleated fan festoons, chequer, wavy-stripe and dot-grid cloths, tall caps). Nothing is copied; every pattern is redrawn in code.",
+          "url": "https://commons.wikimedia.org/wiki/File:Ceiling_painting,_lepakshi.JPG"
+        },
+        {
+          "label": "Photograph studied: \"Ceiling painting 2, Lepakshi.JPG\", Lepakshi Virabhadra temple murals (Wikimedia Commons)",
+          "kind": "photograph",
+          "author": "రహ్మానుద్దీన్",
+          "licence": "CC BY-SA 4.0",
+          "note": "Studied for pattern geometry only (black-and-ochre chequer canopy, wavy-striped and lattice garments, dot-grid panels, tall conical caps). Nothing is copied; every pattern is redrawn in code.",
+          "url": "https://commons.wikimedia.org/wiki/File:Ceiling_painting_2,_Lepakshi.JPG"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Account",
+          "value": "A closed cloth room housed a shrine.",
+          "basis": "documented",
+          "source": "Paes · festival excerpt, lines 60–63"
+        },
+        {
+          "label": "Reconstruction",
+          "value": "Its position south of the aisle and its patterned walls are model choices.",
+          "basis": "designed",
+          "source": "architecture.js · buildClothShrineRoom"
+        }
+      ]
+    },
+    {
+      "id": "throne-dais",
+      "title": "The throne and the king’s seat",
+      "confidence": "evidenced",
+      "modes": [
+        "glory",
+        "festival"
+      ],
+      "summary": "The throne held a gold sacred image among roses. A jewelled head-dress and anklet stood to either side. The king sat on cushions at the front edge of the dais, facing the stairs.",
+      "caveat": "Paes describes gold lions, pearls and rubies. His translator questions the term for the silk covering. We chose the throne’s proportions, the image’s pose and the cushion colours. The bowl recalls a separate night offering behind the horses.",
+      "sources": [
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 63–64 of the excerpt",
+          "quote": "is placed a dais opposite the staircase in the middle; on which dais stands a throne of state",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 64–66 of the excerpt",
+          "quote": "it is four-sided, and flat, with a round top, and a hollow in the middle for the seat",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 67–69 of the excerpt",
+          "quote": "has lions all of gold, and in the spaces between the cloths (SOAJES) it has plates of gold with many rubies and seed-pearls",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · line 72 of the excerpt",
+          "quote": "is placed an idol, also of gold, embowered in roses and flowers",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · line 74 of the excerpt",
+          "quote": "it is upright and as high as a span",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 81–82 of the excerpt",
+          "quote": "resting on a support were some cushions where the king was seated during all these feasts",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 66–67 of the excerpt",
+          "quote": "it is all covered with silk cloths",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Account",
+          "value": "The throne stood on a dais opposite the middle stair.",
+          "basis": "documented",
+          "source": "Paes · festival excerpt, lines 62–71"
+        },
+        {
+          "label": "Reconstruction",
+          "value": "The throne proportions and cushion colours are estimates.",
+          "basis": "designed",
+          "source": "architecture.js · buildThroneDais"
+        }
+      ]
+    },
+    {
+      "id": "velvet-scaffolds",
+      "title": "Eleven velvet-topped scaffolds",
+      "confidence": "evidenced",
+      "modes": [
+        "glory",
+        "festival"
+      ],
+      "summary": "Eleven narrow, tall timber scaffolds in a row along the north side of the arena, topped with crimson and green velvet and hung with printed fine-cotton cloths. Paes counts eleven, built specially for the feast, so tall they could be seen over the wall.",
+      "caveat": "Count, timber, height relative to a wall, crimson and green velvet and very fine cotton are from Paes. Their place is a guess: Paes puts them on the 'right side of the open space'; we read that as the king's right when facing the arena (north). Size (2.2 x 2.2 m, 9 m tall), spacing and tiers are designed. Surfaces: velvet tops alternate crimson and green scaffold by scaffold (alternation and exact shades designed); the 'other handsome cloths' are drawn as the four Lepakshi cotton patterns (chequer, lattice, wavy stripe, dot grid), pattern basis Lepakshi, assignment and colours designed.",
+      "sources": [
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 29–30 of the excerpt",
+          "quote": "right side of the open space were some narrow scaffoldings, made of wood",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · line 30 of the excerpt",
+          "quote": "so lofty that they could be seen over the top of the wall",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 31–32 of the excerpt",
+          "quote": "they were covered at the top with crimson and green velvet and other handsome cloths",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · line 34 of the excerpt",
+          "quote": "but they are of very fine cotton",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · line 36 of the excerpt",
+          "quote": "there are eleven of them",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · line 32 of the excerpt",
+          "quote": "adorned from top to bottom",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Photograph studied: \"Ceiling painting, lepakshi.JPG\", Lepakshi Virabhadra temple murals (Wikimedia Commons)",
+          "kind": "photograph",
+          "author": "రహ్మానుద్దీన్",
+          "licence": "CC BY-SA 4.0",
+          "note": "Studied for pattern geometry only (roundel and cusped-cartouche borders, white pleated fan festoons, chequer, wavy-stripe and dot-grid cloths, tall caps). Nothing is copied; every pattern is redrawn in code.",
+          "url": "https://commons.wikimedia.org/wiki/File:Ceiling_painting,_lepakshi.JPG"
+        },
+        {
+          "label": "Photograph studied: \"Ceiling painting 2, Lepakshi.JPG\", Lepakshi Virabhadra temple murals (Wikimedia Commons)",
+          "kind": "photograph",
+          "author": "రహ్మానుద్దీన్",
+          "licence": "CC BY-SA 4.0",
+          "note": "Studied for pattern geometry only (black-and-ochre chequer canopy, wavy-striped and lattice garments, dot-grid panels, tall conical caps). Nothing is copied; every pattern is redrawn in code.",
+          "url": "https://commons.wikimedia.org/wiki/File:Ceiling_painting_2,_Lepakshi.JPG"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Structures",
+          "value": "Paes counted eleven timber scaffolds with crimson and green velvet.",
+          "basis": "documented",
+          "source": "Paes · festival excerpt, lines 29–37"
+        },
+        {
+          "label": "Direction",
+          "value": "The north side assumes the king’s viewpoint facing west.",
+          "basis": "inferred",
+          "source": "Paes · festival excerpt, line 29"
+        }
+      ]
+    },
+    {
+      "id": "king-and-court",
+      "title": "The king and the morning offering",
+      "confidence": "evidenced",
+      "modes": [
+        "glory",
+        "festival"
+      ],
+      "summary": "After his morning prayers the king emerged with a priest carrying white roses. Paes describes the king throwing three handfuls towards the horses. At night the king sits on cushions before the throne.",
+      "caveat": "The gesture repeats here. Paes goes on to describe offerings of perfume, a blessing of the elephants and an animal sacrifice. The morning scene shows only part of that sequence. The cap follows a description of another audience. The basket grip, shoulder cloth, facial features and distribution of white roses are interpretations.",
+      "sources": [
+        {
+          "label": "Domingo Paes, festival · lines 92–98 of the excerpt",
+          "quote": "the king, taking three handfuls of these roses, throws them to the horses",
+          "url": "https://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 181–182 of the excerpt",
+          "quote": "There the king sits, dressed in white clothes all covered with (embroidery of) golden roses and wearing his jewels",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 174–175 of the excerpt",
+          "quote": "he bids to sit with him three or four men who belong to his race",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 178–179 of the excerpt",
+          "quote": "he seats himself as far in front as the king on the other side of the dais, the rest are behind",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 184–185 of the excerpt",
+          "quote": "around him stand his pages with his betel, and his sword, and the other things which are his insignia of state",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · line 117 of the excerpt",
+          "quote": "he takes the cap from his head",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "IIACD, Lepakshi Veerabhadraswamy temple ceiling paintings (16th century)",
+          "quote": "Shika, jatamukuta, kirita or kullayi adorn the men",
+          "url": "https://www.iiacd.org/South-Indian-Murals/Lepakshi/Veerabhadraswamy-temple/Natyamandapa/Ceiling/history.html"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: the king's dress at an audience (not the House of Victory) · line 12 of the excerpt",
+          "quote": "white cloths embroidered with many roses in gold",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: the king's dress at an audience (not the House of Victory) · lines 14–15 of the excerpt",
+          "quote": "a cap of brocade in fashion like a Galician helmet",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: an audience (not the House of Victory) · lines 16–17 of the excerpt",
+          "quote": "no one ever enters where the king is unless he has bare feet",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Photograph studied: \"Ceiling painting 2, Lepakshi.JPG\", Lepakshi Virabhadra temple murals (Wikimedia Commons)",
+          "kind": "photograph",
+          "author": "రహ్మానుద్దీన్",
+          "licence": "CC BY-SA 4.0",
+          "note": "Studied for pattern geometry only (black-and-ochre chequer canopy, wavy-striped and lattice garments, dot-grid panels, tall conical caps). Nothing is copied; every pattern is redrawn in code.",
+          "url": "https://commons.wikimedia.org/wiki/File:Ceiling_painting_2,_Lepakshi.JPG"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Account",
+          "value": "The king threw three handfuls of roses towards the horses.",
+          "basis": "documented",
+          "source": "Paes · festival excerpt, lines 94–99"
+        },
+        {
+          "label": "Reconstruction",
+          "value": "The repeated gesture condenses the morning ceremony.",
+          "basis": "designed",
+          "source": "people.js · buildKingAndCourt"
+        }
+      ]
+    },
+    {
+      "id": "brahmans",
+      "title": "Brahmans with horsetail fans",
+      "confidence": "evidenced",
+      "modes": [
+        "glory",
+        "festival"
+      ],
+      "summary": "Eight Brahmans round the throne, three on the dais behind it and five on the floor round it, in white dhotis, each raising a coloured horsetail plume on a gold handle.",
+      "caveat": "Paes says 'many' (8 shown). Adult size 1.60 m is an assumption. The plume colours, white dhotis, bare torsos and their stations round the throne are designed. The fans are described for the afternoon and night; in the morning view they stand in the same places. Surfaces: horsehair plumes and gold handles are Paes at the festival; the hair texture, plume colours (white, madder, yellow, indigo) and hammered gold are designed. Bare feet (Paes, same court).",
+      "sources": [
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 185–187 of the excerpt",
+          "quote": "Many Brahmans stand round the throne on which rests the idol, fanning it with horsetail plumes, coloured, the handles of which are all overlaid with gold",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · line 188 of the excerpt",
+          "quote": "they also fan the king with them",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), morning · lines 86–87 of the excerpt",
+          "quote": "betakes himself to that room where the idol is with its Brahmans",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: an audience (not the House of Victory) · lines 16–17 of the excerpt",
+          "quote": "no one ever enters where the king is unless he has bare feet",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        }
+      ],
+      "details": {
+        "offering": {
+          "title": "Ceremony behind the horses",
+          "summary": "Once the horses stood still, a senior priest and two companions passed behind them. Paes describes a bowl of coconut, rice and flowers and a pot of water.",
+          "caveat": "The route and duration are estimated. The scene condenses the ceremony before the lamp procession.",
+          "sources": [
+            {
+              "label": "Domingo Paes, festival · lines 265–273 of the excerpt",
+              "quote": "a bowl with a cocoanut and some rice and flowers",
+              "url": "https://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+            }
+          ],
+          "confidence": "evidenced"
+        }
+      },
+      "properties": [
+        {
+          "label": "Account",
+          "value": "Many priests fanned the image with coloured plumes on gold-covered handles.",
+          "basis": "documented",
+          "source": "Paes · festival excerpt, lines 185–188"
+        },
+        {
+          "label": "Reconstruction",
+          "value": "Eight figures represent this group. Their morning stations are inferred.",
+          "basis": "designed",
+          "source": "people.js · buildBrahmans"
+        }
+      ]
+    },
+    {
+      "id": "festival-horses",
+      "title": "Eleven horses of the morning",
+      "confidence": "evidenced",
+      "modes": [
+        "glory"
+      ],
+      "summary": "Eleven horses stood near the platform with four elephants behind them. After the king’s offering, a priest placed roses and other flowers on the horses’ heads.",
+      "caveat": "The model shows the flowers in place while the king repeats his gesture, combining two moments. The gap in the line at the stair, handlers, coat colours and patterns on the trappings are interpretations. Anatomical proportions, leather straps, mane and idle movements are designed.",
+      "sources": [
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 91–92 of the excerpt",
+          "quote": "on the ground, near the platform of the house, are eleven horses with handsome and well-arranged trappings",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 94–95 of the excerpt",
+          "quote": "a basket full of white roses",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · line 102 of the excerpt",
+          "quote": "puts those roses and other flowers on the heads of all the horses",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: the review after the festival (not the House of Victory) · line 39 of the excerpt",
+          "quote": "satins and damask",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: the review after the festival (not the House of Victory) · line 36 of the excerpt",
+          "quote": "fringes of twisted silk of all colours",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Morning group",
+          "value": "Eleven horses stood near the platform with four elephants behind.",
+          "basis": "documented",
+          "source": "Paes · festival excerpt, lines 91–93"
+        },
+        {
+          "label": "Timing",
+          "value": "The model combines the king’s gesture with a later flower offering.",
+          "basis": "designed",
+          "source": "Paes · lines 96–103 and people.js"
+        }
+      ]
+    },
+    {
+      "id": "festival-elephants",
+      "title": "Four adorned elephants",
+      "confidence": "evidenced",
+      "modes": [
+        "glory",
+        "festival"
+      ],
+      "summary": "Paes counted four elephants behind the horses in the morning. At the evening’s close, after the lamp bearers and horses left, the elephants came forward to salute.",
+      "caveat": "Paes gives no evening count. We reuse the four morning elephants. Their velvet cloths, gold trim, bells and painted faces follow a separate description of a review after the festival. The approach lasts six seconds here. The padded seats, rider leg positions, harness fit and moving ears, feet and trunks are interpretations.",
+      "sources": [
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 92–93 of the excerpt",
+          "quote": "behind them are four beautiful elephants with many adornments",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 145–146 of the excerpt",
+          "quote": "those that sit on them being armed with shields and javelins, and wearing quilted tunics",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 146–147 of the excerpt",
+          "quote": "As soon as these are inside they range themselves round the arena, each one in his place",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: the review after the festival (not the House of Victory) · lines 59–61 of the excerpt",
+          "quote": "covered with caparison of velvet and gold with fringes, and rich cloths of many colours, and with bells",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: the review after the festival (not the House of Victory) · lines 61–62 of the excerpt",
+          "quote": "on their heads are painted faces of giants and other kinds of great beasts",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: the review after the festival (not the House of Victory) · line 70 of the excerpt",
+          "quote": "with many flowers of gold and silver on them",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: the review after the festival (not the House of Victory) · lines 72–73 of the excerpt",
+          "quote": "others black and (so polished that) you can see into them as into a mirror",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Domingo Paes, festival · lines 312–313 of the excerpt",
+          "quote": "When these women retire the horses also go, and then come the elephants, and after making their salaam they too retire.",
+          "url": "https://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Salute",
+          "value": "Elephants came forward after the women and horses left.",
+          "basis": "documented",
+          "source": "Paes · festival excerpt, lines 312–313"
+        },
+        {
+          "label": "Evening count",
+          "value": "The four elephants repeat the morning group. Paes gives no night count.",
+          "basis": "designed",
+          "source": "Paes · lines 91–93, 312–313 and people.js"
+        }
+      ]
+    },
+    {
+      "id": "wrestlers",
+      "title": "Wrestlers seated by the middle staircase",
+      "confidence": "evidenced",
+      "modes": [
+        "festival"
+      ],
+      "summary": "Wrestlers at the end of the afternoon performances, shown briefly at the transition to evening.",
+      "caveat": "The ten figures are illustrative. Paes does not say that they remained during the lamp procession.",
+      "sources": [
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 147–148 of the excerpt",
+          "quote": "the wrestlers go close to the staircase which is in the middle of that building",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 169–170 of the excerpt",
+          "quote": "the wrestlers seat themselves on the ground",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Sreenivasarao's blog on the Lepakshi paintings",
+          "quote": "The dhotis are usually rather plain, white with stripes, tiny dots or of a chequered material.",
+          "url": "https://sreenivasaraos.com/tag/kulavi/"
+        },
+        {
+          "label": "Photograph studied: \"Ceiling painting 2, Lepakshi.JPG\", Lepakshi Virabhadra temple murals (Wikimedia Commons)",
+          "kind": "photograph",
+          "author": "రహ్మానుద్దీన్",
+          "licence": "CC BY-SA 4.0",
+          "note": "Studied for pattern geometry only (black-and-ochre chequer canopy, wavy-striped and lattice garments, dot-grid panels, tall conical caps). Nothing is copied; every pattern is redrawn in code.",
+          "url": "https://commons.wikimedia.org/wiki/File:Ceiling_painting_2,_Lepakshi.JPG"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Account",
+          "value": "Wrestling and dancing occupied the afternoon before the torches were lit.",
+          "basis": "documented",
+          "source": "Paes · festival excerpt, lines 214–224"
+        },
+        {
+          "label": "Reconstruction",
+          "value": "Ten figures mark the transition to evening.",
+          "basis": "designed",
+          "source": "people.js · buildWrestlers"
+        }
+      ]
+    },
+    {
+      "id": "dancing-women",
+      "title": "Dancing-women in two circles by the gates",
+      "confidence": "evidenced",
+      "modes": [
+        "glory",
+        "festival"
+      ],
+      "summary": "Two low round galleries at the far, western side of the arena, with twelve dancing-women on each in wavy-striped cotton saris with gold collars, girdles and anklets.",
+      "caveat": "Paes says 'many' (24 shown). Adult size 1.60 m is an assumption. We place the dancers by our west gates, although the translation mentions an east gate. The galleries' form is designed. Paes records the gold jewellery, not the cloth: the saris are drawn in the Lepakshi bold wavy black stripe on white (pattern basis Lepakshi; assignment and tints designed). The skirts are shown in dotted cotton dyed rose, saffron, pale indigo and white; the colours are designed.",
+      "sources": [
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 36–37 of the excerpt",
+          "quote": "Against the gates there were two circles in which were the dancing-women",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · line 201 of the excerpt",
+          "quote": "some of them place themselves in the circular galleries",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 204–205 of the excerpt",
+          "quote": "collars of gold with so many diamonds and rubies and pearls, bracelets also on their arms and on their upper arms, girdles below",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), morning · lines 88–89 of the excerpt",
+          "quote": "on the square are many dancing-girls dancing",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Sreenivasarao's blog on the Lepakshi paintings",
+          "quote": "Most of the sari fabrics appear to be white with stripes or chequers",
+          "url": "https://sreenivasaraos.com/tag/kulavi/"
+        },
+        {
+          "label": "Photograph studied: \"Ceiling painting, lepakshi.JPG\", Lepakshi Virabhadra temple murals (Wikimedia Commons)",
+          "kind": "photograph",
+          "author": "రహ్మానుద్దీన్",
+          "licence": "CC BY-SA 4.0",
+          "note": "Studied for pattern geometry only (roundel and cusped-cartouche borders, white pleated fan festoons, chequer, wavy-stripe and dot-grid cloths, tall caps). Nothing is copied; every pattern is redrawn in code.",
+          "url": "https://commons.wikimedia.org/wiki/File:Ceiling_painting,_lepakshi.JPG"
+        },
+        {
+          "label": "Photograph studied: \"Ceiling painting 2, Lepakshi.JPG\", Lepakshi Virabhadra temple murals (Wikimedia Commons)",
+          "kind": "photograph",
+          "author": "రహ్మానుద్దీన్",
+          "licence": "CC BY-SA 4.0",
+          "note": "Studied for pattern geometry only (black-and-ochre chequer canopy, wavy-striped and lattice garments, dot-grid panels, tall conical caps). Nothing is copied; every pattern is redrawn in code.",
+          "url": "https://commons.wikimedia.org/wiki/File:Ceiling_painting_2,_Lepakshi.JPG"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Account",
+          "value": "Paes describes two circles of dancers by the gates.",
+          "basis": "documented",
+          "source": "Paes · festival excerpt, lines 36–39"
+        },
+        {
+          "label": "Reconstruction",
+          "value": "The raised galleries, twelve figures per circle and western setting are illustrative.",
+          "basis": "designed",
+          "source": "people.js · buildDancingWomen"
+        }
+      ]
+    },
+    {
+      "id": "captains",
+      "title": "Captains and chief people",
+      "confidence": "evidenced",
+      "modes": [
+        "glory",
+        "festival"
+      ],
+      "summary": "Sixteen captains sit cross-legged in the two shaded verandahs, looking toward the arena.",
+      "caveat": "The seated position follows Paes. The spacing, number, caps and tunics are interpretations. Lepakshi is used as a clothing analogy. The crossed ankles, weight on the seat, head turns, shoulder wraps, dyed borders and jewellery are artistic choices.",
+      "sources": [
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 19–20 of the excerpt",
+          "quote": "on one side and the other are low verandahs where are seated the captains and chief people",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), morning · lines 89–90 of the excerpt",
+          "quote": "In their verandahs round the square are many captains and chief people who come there in order to see",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "IIACD, Lepakshi Veerabhadraswamy temple ceiling paintings (16th century)",
+          "quote": "Shika, jatamukuta, kirita or kullayi adorn the men",
+          "url": "https://www.iiacd.org/South-Indian-Murals/Lepakshi/Veerabhadraswamy-temple/Natyamandapa/Ceiling/history.html"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: the king's dress at an audience (not the House of Victory) · lines 14–15 of the excerpt",
+          "quote": "a cap of brocade in fashion like a Galician helmet",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Account",
+          "value": "Captains sat in low verandahs on two sides of the open space.",
+          "basis": "documented",
+          "source": "Paes · festival excerpt, lines 18–20"
+        },
+        {
+          "label": "Reconstruction",
+          "value": "Sixteen figures sit facing the arena. Their clothing and spacing are model choices.",
+          "basis": "designed",
+          "source": "people.js · buildCaptains",
+          "reason": "The seated groups preserve views between the verandah posts.",
+          "alternative": "The account leaves the exact numbers and seating order open."
+        }
+      ]
+    },
+    {
+      "id": "guard",
+      "title": "The king's guard with shields and spears",
+      "confidence": "evidenced",
+      "modes": [
+        "festival"
+      ],
+      "summary": "Sixteen troop captains with round shields and spears, in two lines on the ground in front of the elephants on each side of the arena.",
+      "caveat": "Paes gives no number (16 shown) and adds the captains of the archers, who are not shown with bows. Adult size 1.60 m is an assumption. Their dress (dot-grid cotton dhoti from the Lepakshi range, turban) is designed. Shields alternate polished black and gold-and-silver flowers, two of the kinds Paes saw at the review (same court, by analogy); rims, bosses and the flowered shields' dark red ground are designed. They take their places in the afternoon and show in the night view.",
+      "sources": [
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 195–196 of the excerpt",
+          "quote": "the captains of the troops approach with shields and spears, and afterwards the captains of the archers",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · line 197 of the excerpt",
+          "quote": "stationed on the ground around the arena in front of the elephants",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: the review after the festival (not the House of Victory) · line 70 of the excerpt",
+          "quote": "with many flowers of gold and silver on them",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: the review after the festival (not the House of Victory) · lines 72–73 of the excerpt",
+          "quote": "others black and (so polished that) you can see into them as into a mirror",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Photograph studied: \"Ceiling painting, lepakshi.JPG\", Lepakshi Virabhadra temple murals (Wikimedia Commons)",
+          "kind": "photograph",
+          "author": "రహ్మానుద్దీన్",
+          "licence": "CC BY-SA 4.0",
+          "note": "Studied for pattern geometry only (roundel and cusped-cartouche borders, white pleated fan festoons, chequer, wavy-stripe and dot-grid cloths, tall caps). Nothing is copied; every pattern is redrawn in code.",
+          "url": "https://commons.wikimedia.org/wiki/File:Ceiling_painting,_lepakshi.JPG"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Account",
+          "value": "Troop captains took up guard positions.",
+          "basis": "documented",
+          "source": "Paes · festival excerpt, lines 194–200"
+        },
+        {
+          "label": "Reconstruction",
+          "value": "The viewer places sixteen figures along the sides of the arena.",
+          "basis": "designed",
+          "source": "people.js · buildGuard"
+        }
+      ]
+    },
+    {
+      "id": "night-horse-lines",
+      "title": "Horses in lines facing the king",
+      "confidence": "evidenced",
+      "modes": [
+        "festival"
+      ],
+      "summary": "After the festival cars, the horses made two circuits of the arena. They formed five or six lines facing the king, leaving space for the lamp bearers to pass around them.",
+      "caveat": "Paes gives no total. We show five rows of six and cut from the procession to the standing ranks. The gilded bridles and flowers follow his account. The colours, spacing and pace are our choices. The single mounted rider illustrates a possible seat in the ranks. His presence here, saddle, reins and gait are conjectural.",
+      "sources": [
+        {
+          "label": "Domingo Paes, festival · lines 260–264 of the excerpt",
+          "quote": "pass twice round the arena",
+          "url": "https://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 246–247 of the excerpt",
+          "quote": "many horses covered with trappings and cloths of very fine stuff of the king's colours",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 248–249 of the excerpt",
+          "quote": "with many roses and flowers on their heads and necks, and with their bridles all gilded",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 262–263 of the excerpt",
+          "quote": "place themselves in the middle of the arena in five or six lines, one before the other",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: the review after the festival (not the House of Victory) · line 39 of the excerpt",
+          "quote": "satins and damask",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: the review after the festival (not the House of Victory) · line 36 of the excerpt",
+          "quote": "fringes of twisted silk of all colours",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Formation",
+          "value": "The horses circled twice, then formed five or six lines.",
+          "basis": "documented",
+          "source": "Paes · festival excerpt, lines 261–265"
+        },
+        {
+          "label": "Timing",
+          "value": "The two circuits take 22 seconds each in the animation.",
+          "basis": "designed",
+          "source": "festival.js · chapter times"
+        }
+      ]
+    },
+    {
+      "id": "kings-horse",
+      "title": "The king's horse with two state umbrellas",
+      "confidence": "evidenced",
+      "modes": [
+        "festival"
+      ],
+      "summary": "The state horse in front of the lines, more richly decked, with two state umbrellas carried beside it and an equerry leading it by the bridle.",
+      "caveat": "The horse, the two umbrellas and the equerry are from Paes. Horse size is an assumption (1.45 m at the withers). The umbrellas are gilded and covered with crimson velvet as Paes saw the king's two umbrellas of state at the review (same court, analogy; the festival passage gives no colour). Their size, how they are carried (bearers not shown), the horse's crimson velvet trapping and twisted-silk fringe, and the white coat are designed.",
+      "sources": [
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 249–251 of the excerpt",
+          "quote": "in front of these horses goes a horse with two state-umbrellas of the king, and with grander decorations than the others",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 251–252 of the excerpt",
+          "quote": "one of the lesser equerries leads it by the bridle",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 263–264 of the excerpt",
+          "quote": "the king's horse in front of them, all facing the king",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: the review after the festival (not the House of Victory) · line 89 of the excerpt",
+          "quote": "two umbrellas of state all gilded and covered with crimson velvet",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), same court: the review after the festival (not the House of Victory) · line 36 of the excerpt",
+          "quote": "fringes of twisted silk of all colours",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Account",
+          "value": "An equerry led the state horse with two umbrellas.",
+          "basis": "documented",
+          "source": "Paes · festival excerpt, lines 249–255"
+        },
+        {
+          "label": "Reconstruction",
+          "value": "The white coat and the size of the umbrellas are artistic choices.",
+          "basis": "designed",
+          "source": "people.js · buildKingsHorse"
+        },
+        {
+          "label": "Umbrella fabric",
+          "value": "Crimson velvet follows a separate royal review.",
+          "basis": "inferred",
+          "source": "Paes · materials excerpt, lines 88–90"
+        }
+      ]
+    },
+    {
+      "id": "palace-women-procession",
+      "title": "Women doorkeepers and porters",
+      "confidence": "evidenced",
+      "modes": [
+        "festival"
+      ],
+      "summary": "Doorkeepers precede attendants, musicians and porters. The lamp bearers follow.",
+      "caveat": "The order follows Paes. Thirty doorkeepers and twenty porters use his approximate counts. Four attendants and six drummers stand for larger groups. Dress and pace are designed.",
+      "sources": [
+        {
+          "label": "Domingo Paes, festival · lines 275–282 of the excerpt",
+          "quote": "many women playing many trumpets and drums and pipes",
+          "url": "https://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 274–276 of the excerpt",
+          "quote": "twenty-five or thirty female doorkeepers, with canes in their hands and whips on their shoulders",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 279–280 of the excerpt",
+          "quote": "some twenty women-porters, with canes in their hands all covered with silver",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900), not shown · line 276 of the excerpt",
+          "quote": "close to these come many eunuchs",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Photograph studied: \"Ceiling painting 2, Lepakshi.JPG\", Lepakshi Virabhadra temple murals (Wikimedia Commons)",
+          "kind": "photograph",
+          "author": "రహ్మానుద్దీన్",
+          "licence": "CC BY-SA 4.0",
+          "note": "Studied for pattern geometry only (black-and-ochre chequer canopy, wavy-striped and lattice garments, dot-grid panels, tall conical caps). Nothing is copied; every pattern is redrawn in code.",
+          "url": "https://commons.wikimedia.org/wiki/File:Ceiling_painting_2,_Lepakshi.JPG"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Account",
+          "value": "Doorkeepers preceded attendants, musicians and porters.",
+          "basis": "documented",
+          "source": "Paes · festival excerpt, lines 274–281"
+        },
+        {
+          "label": "Reconstruction",
+          "value": "The model compresses the larger groups and sets their pace.",
+          "basis": "designed",
+          "source": "people.js · buildPalaceWomen"
+        }
+      ]
+    },
+    {
+      "id": "maids-of-honour-procession",
+      "title": "Three circuits with lamps",
+      "confidence": "evidenced",
+      "modes": [
+        "festival"
+      ],
+      "summary": "Paes estimated that about sixty women of the queens’ households carried lamps in gold vessels. They circled the horses three times before returning to the palace. Helpers supported their arms under the weight of the jewellery.",
+      "caveat": "The model pairs the lamp bearers and includes six helpers. Paes gives the order and number of circuits. The route, speed and timing of the departures are compressed into the 214-second evening sequence. Facial differences, edge weaves, fold tension and individual strides are interpretations.",
+      "sources": [
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · line 282 of the excerpt",
+          "quote": "on the head they wear high caps which they call COLLAES",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · line 283 of the excerpt",
+          "quote": "on these caps they wear flowers made of large pearls",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 293–294 of the excerpt",
+          "quote": "carry in their hands vessels of gold each as large as a small cask of water",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · line 295 of the excerpt",
+          "quote": "and inside all this a lighted lamp",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 296–297 of the excerpt",
+          "quote": "in all perhaps sixty women fair and young, from sixteen to twenty years of age",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · line 302 of the excerpt",
+          "quote": "they proceed three times round the horses",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 281–282 of the excerpt",
+          "quote": "very rich and fine silk cloths",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Domingo Paes, festival · lines 299–301 of the excerpt",
+          "quote": "women accompany them assisting them by supporting their arms",
+          "url": "https://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        }
+      ],
+      "details": {
+        "helpers": {
+          "title": "Supporting attendants",
+          "summary": "Paes says that the jewellery was so heavy that companions helped support the lamp bearers’ arms.",
+          "caveat": "Six figures represent these companions. Their number and spacing are unknown.",
+          "sources": [
+            {
+              "label": "Domingo Paes, festival · lines 296–302 of the excerpt",
+              "quote": "women accompany them assisting them by supporting their arms",
+              "url": "https://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+            }
+          ],
+          "confidence": "evidenced"
+        }
+      },
+      "properties": [
+        {
+          "label": "Route",
+          "value": "The women circled the horses three times and returned to the palace.",
+          "basis": "documented",
+          "source": "Paes · festival excerpt, lines 298–304"
+        },
+        {
+          "label": "Pace",
+          "value": "Each circuit takes 36 seconds in the model.",
+          "basis": "designed",
+          "source": "festival.js · chapter times"
+        }
+      ]
+    },
+    {
+      "id": "festival-torches",
+      "title": "Torches and cloth flambeaux of the night",
+      "confidence": "evidenced",
+      "modes": [
+        "festival"
+      ],
+      "summary": "A ring of torch stands round the dais where the king sits, and large cloth flambeaux on poles round the north, south and far sides of the arena, lit after sunset.",
+      "caveat": "The lamps and torches are recorded. The model uses fixed pools of light and three moving ones during the procession. Flame scale and colour are artistic.",
+      "sources": [
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 223–224 of the excerpt",
+          "quote": "many torches are lit and some great flambeaux made of cloth",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 225–226 of the excerpt",
+          "quote": "placed about the arena in such a way that the whole is as light as day",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        },
+        {
+          "label": "Paes, c.1520 (Sewell 1900) · lines 227–228 of the excerpt",
+          "quote": "the place where the king sits is all full of torches",
+          "url": "http://www.gutenberg.org/cache/epub/3310/pg3310.txt"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Account",
+          "value": "After sunset lamps lined the battlements and torches surrounded the royal seat.",
+          "basis": "documented",
+          "source": "Paes · festival excerpt, lines 222–228"
+        },
+        {
+          "label": "Reconstruction",
+          "value": "Flame colour and spacing illustrate the route.",
+          "basis": "designed",
+          "source": "architecture.js · buildTorches"
+        }
+      ]
+    },
+    {
+      "id": "inscriptions",
+      "title": "Writing: banners, copper plates and a memorial stone",
+      "confidence": "artistic",
+      "modes": [
+        "glory",
+        "festival"
+      ],
+      "summary": "Three groups of added objects carry writing. Two crimson banners before the hall and a set of copper plates beside a scribe read ಶ್ರೀ ವಿರೂಪಾಕ್ಷ (Śrī Virūpākṣa, 'Holy Virupaksha'), the sign-manual with which the Vijayanagara kings closed their grants. A free-standing stone by the gate reads ಶಾಲಿವಾಹನ ಶಕ ವರ್ಷ ೧೪೩೦ … ಪಟ್ಟಾಭಿಷೇಕೋತ್ಸವ ಪುಣ್ಯಕಾಲದಲು ('in the Shalivahana Shaka year 1430 … at the holy time of the coronation festival'), the date phrase of Krishnadevaraya's coronation record at the Virupaksha temple in Hampi.",
+      "caveat": "Optional inscription study only. No evidence places these texts here. The records, including a coronation record from Virupaksha, belong to other contexts. Letter forms and placement are conjectural. The modern Kannada lettering separates two excerpts. Kielhorn records 1430 with a correction to 1431. The study retains the printed digits. The cited records do not establish a sun and moon emblem here.",
+      "sources": [
+        {
+          "label": "M. G. Dikshit, 'Sangli Museum Plates of Krishnadevaraya, Saka 1434', Epigraphia Indica vol. 30 (1953-54), web transcription",
+          "quote": "At the end of the fifth plate Śrī-Viru(rū)pa(pā)ksha is engraved in very bold Kannaḍa characters.",
+          "url": "https://whatisindia.com/inscriptions/epigraphica_indica/vol30_1953-1954/dikshit.html"
+        },
+        {
+          "label": "M. G. Dikshit, Epigraphia Indica vol. 30 (1953-54), web transcription",
+          "quote": "This is the wellknown sign-manual of the Vijayanagara kings.",
+          "url": "https://whatisindia.com/inscriptions/epigraphica_indica/vol30_1953-1954/dikshit.html"
+        },
+        {
+          "label": "Kielhorn, list of inscriptions of Southern India, no. 502 (Hampe inscription of Krishnaraya, citing Ep. Ind. vol. I p. 363), Epigraphia Indica vol. 7 appendix p. 85, web transcription",
+          "quote": "Salivahana-Saka-varsha 1430",
+          "url": "https://jainqq.org/pagetext/Epigraphia_Indica_Vol_07/032561/390"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Sign-manual",
+          "value": "Dikshit records the name on the fifth Sangli plate.",
+          "basis": "documented",
+          "source": "Dikshit · Epigraphia Indica 30, Sangli plates, plate V"
+        },
+        {
+          "label": "Placement",
+          "value": "The banners and copied inscriptions are optional studies. No record places them here.",
+          "basis": "designed",
+          "source": "inscriptions.js · WRITING"
+        }
+      ]
+    },
+    {
+      "id": "royal-centre",
+      "title": "The Royal Enclosure beyond the arena",
+      "confidence": "artistic",
+      "modes": [
+        "glory",
+        "festival"
+      ],
+      "summary": "West of the Dibba stands a hall with a hundred columns. South of the arena a raised stone channel approaches the stepped tank. A chamber stands between the two tanks. Follow the proposed cross street from the west gate to the hall steps and waterworks.",
+      "caveat": "This partial plan combines surviving structures with an imagined festival court. The cross street, drains, porticoes, boundary walls, channel junction, chamber gallery and timber interiors are artistic proposals. Distances and water levels remain uncertain. The use of the western hall is debated. Seven bystanders give scale to the proposed porticoes. Four more wait under temporary shades by water jars outside the gates. This street activity is invented. Their presence, activities and clothes are conjectural. The chamber entry, aisle finishes, branch channel and palm groups illustrate access, water supply and shade. Their positions are unverified.",
+      "sources": [
+        {
+          "label": "ASI Hampi Circle · Royal Enclosure area",
+          "url": "https://www.asihampicircle.in/royal-enclosure-area/",
+          "kind": "reference",
+          "note": "Raised and underground supply channels inform the waterworks. The model does not establish a particular flow route, water level or street plan."
+        },
+        {
+          "label": "ASI Hampi Circle · Royal Enclosure, structures 14–16 and site plan",
+          "quote": "The tank built in stepped order is provided with five landings.",
+          "url": "https://www.asihampicircle.in/wp-content/uploads/2025/06/Royal-Enclosure-Booklet.pdf"
+        },
+        {
+          "label": "Karnataka Tourism · King’s Audience Hall",
+          "url": "https://hampi360.com/34basement.html",
+          "quote": "Remains of pillars-sockets and bases show that it was originally a hall with hundred pillars."
+        },
+        {
+          "label": "Michael Gunther · Hundred-Columned Hall",
+          "url": "https://commons.wikimedia.org/wiki/File:Hampi_si1308.jpg",
+          "kind": "reference",
+          "note": "Square grid and alternative interpretation of the structure."
+        }
+      ],
+      "properties": [
+        {
+          "label": "Dimensions",
+          "value": "The stepped tank measures 22 m across and 7 m deep. The Great Tank spans 67 by 22 m.",
+          "basis": "documented",
+          "source": "ASI Royal Enclosure, structures 14 and 15"
+        },
+        {
+          "label": "Position",
+          "value": "North faces the steps of the western hall. The tanks are in the south.",
+          "basis": "inferred",
+          "source": "ASI Royal Enclosure, site plan and structure 2",
+          "reason": "These relative positions allow comparison with the festival court.",
+          "alternative": "The arena itself may have occupied a different site."
+        }
+      ]
+    }
+  ]
+}

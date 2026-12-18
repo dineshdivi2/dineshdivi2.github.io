@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17120d">
+  <meta name="description" content="Drone scans of Indian heritage sites, each with an evidence-backed restoration of how it once looked.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://dineshdivi.dev/bharat-full-glory/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dinesh">
+  <meta property="og:title" content="Full Glory — Hampi &amp; Belur in 3D &amp; AR">
+  <meta property="og:description" content="Drone scans of Indian heritage sites, each with an evidence-backed restoration of how it once looked.">
+  <meta property="og:url" content="https://dineshdivi.dev/bharat-full-glory/">
+  <meta property="og:image" content="https://dineshdivi.dev/bharat-full-glory/sites/mahanavami-dibba/festival.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Full Glory</title>
+  <script>
+    // Cache busting without a build step. `python -m http.server` sends no Cache-Control header,
+    // so browsers may reuse old copies of edited files. Bump APP_VERSION after editing any app or
+    // restoration file: the stylesheet, the module entry and every listed module are then requested
+    // as `<file>?v=APP_VERSION`. Modules are versioned through the import map below, so relative
+    // imports between them stay plain. A module missing from MODULES still works, it just is not
+    // versioned. See README "Run locally".
+    (function () {
+      var APP_VERSION = '2026-12-18.1';
+      var MODULES = [
+        'src/app/evidence.js', 'src/app/profile.js', 'src/main.js', 'src/guide.js', 'src/app/visit.js',
+        'src/app/ar.js', 'src/app/cues.js', 'src/app/lamps.js', 'src/app/materials.js',
+        'src/app/picking.js', 'src/app/scan.js', 'src/app/stage.js', 'src/app/ambience.js', 'src/app/ui.js',
+        'src/app/util.js', 'src/app/views.js', 'src/app/fx.js', 'src/app/walk.js', 'src/app/journey.js',
+        'src/app/regional-heights.js', 'src/restoration/landscape.js',
+        'sites/belur-chennakeshava/restoration/precinct.js',
+        'src/restoration/ground.js','src/restoration/ground-samples.js','sites/mahanavami-dibba/restoration/royal.js',
+        // Shared restoration library.
+        'src/restoration/engine.js', 'src/restoration/crowd-detail.js', 'src/restoration/kit.js', 'src/restoration/textures.js', 'src/restoration/forms.js', 'src/restoration/figures.js', 'src/restoration/anatomy.js',
+        // Each site's own builders.
+        'sites/mahanavami-dibba/restoration/index.js', 'sites/mahanavami-dibba/restoration/layout.js',
+        'sites/mahanavami-dibba/restoration/elephant-distant.js', 'sites/mahanavami-dibba/restoration/elephant-pillar.js', 'sites/mahanavami-dibba/restoration/reliefs.js', 'sites/mahanavami-dibba/restoration/platform.js', 'sites/mahanavami-dibba/restoration/festival.js', 'sites/mahanavami-dibba/restoration/architecture.js',
+        'sites/mahanavami-dibba/restoration/people.js', 'sites/mahanavami-dibba/restoration/inscriptions.js',
+        'sites/belur-chennakeshava/restoration/index.js', 'sites/belur-chennakeshava/restoration/layout.js',
+        'sites/belur-chennakeshava/restoration/court.js', 'sites/belur-chennakeshava/restoration/temple.js', 'sites/belur-chennakeshava/restoration/life.js', 'sites/belur-chennakeshava/restoration/tower.js', 'sites/belur-chennakeshava/restoration/carvings.js', 'sites/belur-chennakeshava/restoration/bay.js',
+      ];
+      var q = '?v=' + encodeURIComponent(APP_VERSION);
+      var imports = {
+        'three': './vendor/three/build/three.module.js',
+        'three/addons/': './vendor/three/examples/jsm/',
+      };
+      for (var i = 0; i < MODULES.length; i++) imports['./' + MODULES[i]] = './' + MODULES[i] + q;
+      window.HAMPI_VERSION = APP_VERSION;
+      window.HAMPI_VERSION_QUERY = q;
+      // Only one import map is allowed in most browsers, so three.js is mapped here too.
+      var map = document.createElement('script');
+      map.type = 'importmap';
+      map.textContent = JSON.stringify({ imports: imports });
+      document.head.appendChild(map);
+      document.write('<link rel="stylesheet" href="styles.css' + q + '">');
+    })();
+  </script>
+</head>
+<body>
+  <main id="collection" hidden>
+    <header class="mast">
+      <h1>Full Glory</h1>
+      <span>Karnataka &nbsp; / &nbsp; India</span>
+    </header>
+    <div class="plates">
+      <article>
+        <img loading="lazy" src="sites/mahanavami-dibba/festival.webp" alt="The royal platform lit by torches at night">
+        <div class="plate-text">
+          <small>01 &nbsp; / &nbsp; Vijayanagara · c. 1520</small>
+          <h2>Hampi</h2>
+          <p>From the royal pavilion to the stepped tank</p>
+          <nav aria-label="Hampi">
+            <a href="?site=mahanavami-dibba#glory">Explore in 3D <span aria-hidden="true"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 14 14 2M3 2h11v11"/></svg></span></a>
+            <a href="?site=mahanavami-dibba&amp;view=royal#glory">Royal Enclosure</a>
+            <a href="?site=mahanavami-dibba&amp;guide#glory">Field guide</a>
+          </nav>
+        </div>
+      </article>
+      <article>
+        <img loading="lazy" src="sites/belur-chennakeshava/doors.webp" alt="Carved stone surround of the east doorway">
+        <div class="plate-text">
+          <small>02 &nbsp; / &nbsp; Temple court · c. 1870</small>
+          <h2>Belur</h2>
+          <p>Through the east gate to Chennakeshava temple</p>
+          <nav aria-label="Belur">
+            <a href="?site=belur-chennakeshava#glory">Explore in 3D <span aria-hidden="true"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 14 14 2M3 2h11v11"/></svg></span></a>
+            <a href="?site=belur-chennakeshava&amp;view=street#glory">East approach</a>
+            <a href="?site=belur-chennakeshava&amp;guide#glory">Field guide</a>
+          </nav>
+        </div>
+      </article>
+    </div>
+    <footer>Compare today’s drone scans with historical reconstructions. Open the field guide for still views and sources.</footer>
+  </main>
+  <canvas id="scene" aria-label="3D view of the site. Drag to turn, pinch to zoom, tap to inspect, double-tap to look closer."></canvas>
+
+  <!-- Everything inside #ui is also the WebXR DOM overlay, so it keeps working in AR. -->
+  <div id="ui">
+    <header class="top">
+      <div class="title">
+        <svg class="seal" viewBox="-25 -25 50 50" fill="none" stroke="currentColor" aria-hidden="true">
+<path d="M0-23 16 16 -23 0 16-16 0 23 -16-16 23 0 -16 16Z"/><circle r="10"/><circle r="3" fill="currentColor"/></svg>
+        <p class="eyebrow"></p>
+        <svg class="site-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h1></h1>
+        <select id="site-pick" class="site-pick" aria-label="Choose a site" title="Change site" hidden></select>
+      </div>
+      <div class="top-actions">
+        <button id="views-btn" class="icon-btn" type="button" aria-label="Discover viewpoints" title="Discover viewpoints" aria-haspopup="menu" aria-expanded="false" aria-controls="views-menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V5h4M16 5h4v4M20 15v4h-4M8 19H4v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>
+          <span>Discover</span>
+        </button>
+        <button id="walk-btn" class="icon-btn" type="button" aria-label="Walk around" title="Walk around" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="13" cy="4.5" r="2" fill="currentColor"/><path d="M13 8l-3 4 3 2.5V20M10 12l-3 1M13 10.5l3 2.5M10 15.5L8 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Explore</span>
+        </button>
+        <button id="reset-view" class="icon-btn" type="button" aria-label="Reset view" title="Reset view">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Reset</span>
+        </button>
+        <div id="views-menu" class="views-menu" role="menu" aria-label="Views" hidden>
+          <p class="label">Go to</p>
+          <div id="views-list" class="views-list"></div>
+          <p id="views-note" class="views-note" hidden>Greyed views are not shown in this period. Switch period to see them.</p>
+        </div>
+      </div>
+    </header>
+
+    <div id="notices" class="notices" role="status" aria-live="polite"></div>
+    <p id="hint" class="hint">Drag to orbit &middot; Pinch to zoom &middot; Tap to inspect</p>
+    <p id="ar-hint" class="ar-hint" hidden>Move the phone slowly over a table or floor. Tap when the ring appears.</p>
+    <p id="debug" class="debug" hidden></p>
+
+    <div id="split" hidden>
+      <div class="compare-labels"><span>Today</span><span id="historical-label"></span></div>
+      <input type="range" id="boundary" aria-label="Compare the drone scan with the reconstruction" min="4" max="96" value="50">
+    </div>
+    <section id="dock" class="dock" aria-label="Controls">
+      <div id="walk-stick" class="walk-stick" aria-label="Move" hidden><span class="walk-knob"></span></div>
+      <!-- Scale and north cues sit just above the dock, over the 3D view. -->
+      <div class="cues">
+        <div id="scalebar" class="scalebar" role="img" aria-label="Scale bar" title="Scale at the centre of the view; nearer things look bigger.">
+          <span id="scalebar-line" class="scalebar-line"></span>
+          <span id="scalebar-label" class="scalebar-label">10 m</span>
+        </div>
+        <p id="ratio" class="ratio" hidden>1:100</p>
+        <div id="compass" class="compass" role="img" aria-label="North arrow">
+          <svg id="compass-needle" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+            <path d="M20 6l6 16h-12z" fill="#e0a446"/>
+            <path d="M20 34l-6-12h12z" fill="rgba(244,236,220,0.45)"/>
+            <text x="20" y="5.5" text-anchor="middle" font-size="7" font-weight="700" fill="#f4ecdc" font-family="system-ui, sans-serif">N</text>
+          </svg>
+        </div>
+      </div>
+
+      <div id="legend" class="legend" role="group" aria-label="Confidence levels" hidden>
+        <ul id="legend-list" class="legend-chips"></ul>
+        <p id="legend-note" class="legend-note" aria-live="polite" hidden></p>
+      </div>
+
+      <section id="trail" hidden aria-label="Guided walk">
+        <div class="trail-row">
+          <button id="journey">Journey</button>
+          <label><span id="where"></span><input id="distance" type="range" min="0" step=".05" aria-label="Position along walk"></label>
+          <button id="places" aria-expanded="false">Map</button>
+          <button id="share">Share</button>
+        </div>
+        <div id="waypoints" hidden></div>
+      </section>
+      <div id="visit-tools" hidden>
+        <button id="tour" aria-pressed="false">Play tour</button>
+        <button id="compare" aria-pressed="false">Compare</button>
+        <button id="quiet" aria-pressed="false">Hide controls</button>
+      </div>
+      <nav id="route" aria-label="Guided views" hidden>
+        <button id="prev" aria-label="Previous view"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button id="stop" aria-label="Choose viewpoint"><small></small><strong aria-live="polite"></strong></button>
+        <button id="next" aria-label="Next view"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </nav>
+      <p id="mode-caption" class="caption" aria-live="polite"></p>
+
+      <button id="archive-open" type="button" hidden>View period photograph</button>
+      <button id="story" type="button" hidden>Read the evidence</button>
+      <div id="sequence" hidden>
+        <button type="button" id="play-sequence">Pause</button>
+        <label><span id="chapter"></span>
+          <input aria-label="Festival scene" type="range" min="0" step="0.1" id="seek-sequence">
+        </label>
+      </div>
+      <div class="modes" role="radiogroup" aria-label="Period">
+      </div>
+
+      <div class="row">
+        <button id="lens" class="toggle" type="button" aria-pressed="false">
+          <span class="switch" aria-hidden="true"></span>Evidence lens
+        </button>
+        <button id="sound" aria-pressed="false" title="Synthesized ambience" aria-label="Ambient sound">
+          <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="M16 9l6 6m0-6-6 6"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg><span>Sound off</span></button>
+        <details class="credits" id="credit-geo">
+          <summary>Credits &amp; scale</summary>
+          <div class="credit-body">
+            <p id="credit-scan"></p>
+            <p>Terrain, vegetation, gestures and sound are artistic interpretations. Open a source record to check the evidence for a feature.</p>
+            <p>Scale &amp; north · © OpenStreetMap contributors (ODbL)</p>
+            <p id="credit-geo-note"></p>
+            <p id="ar-note" hidden></p>
+          </div>
+        </details>
+        <button id="ar-enter" class="ar-btn" type="button" hidden>View in AR</button>
+      </div>
+
+      <div id="ar-controls" class="ar-controls" hidden>
+        <button id="ar-life" class="ghost-btn" type="button" aria-pressed="false">1:1</button>
+        <button id="ar-move" class="ghost-btn" type="button">Move</button>
+        <label class="scale" for="ar-scale">
+          <span class="visually-hidden">Model scale</span>
+          <input id="ar-scale" type="range" min="0" max="1" step="0.001" value="0.6667">
+          <output id="ar-scale-out" for="ar-scale">1:100</output>
+        </label>
+        <button id="ar-exit" class="ghost-btn" type="button">Exit AR</button>
+      </div>
+    </section>
+
+    <aside id="card" class="card" role="dialog" aria-modal="false" aria-labelledby="card-title" hidden>
+      <div class="card-head">
+        <span id="card-chip" class="chip"></span>
+        <button id="card-look" class="look-btn" type="button" hidden>Look closer</button>
+        <button id="card-close" class="icon-btn" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="card-body">
+        <h2 id="card-title"></h2>
+        <p id="card-summary" class="summary"></p>
+        <details id="card-properties" hidden>
+          <summary></summary>
+          <dl></dl>
+        </details>
+        <div id="card-facts" class="facts"></div>
+        <div id="card-caveat-wrap" class="caveat">
+          <p class="label">Where the evidence ends</p>
+          <p id="card-caveat"></p>
+        </div>
+        <div id="card-sources" class="sources"></div>
+        <div id="card-level" class="level-note"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="loader" class="loader" role="progressbar" aria-label="Loading the scan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="loader-inner">
+      <svg class="loader-mark" viewBox="0 0 120 48" aria-hidden="true">
+        <path d="M4 44h112M14 44V34h92v10M26 34V24h68v10M38 24V14h44v10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <p class="eyebrow"></p>
+      <h1 class="loader-title">Full Glory</h1>
+      <p class="loader-sub"></p>
+      <div class="bar"><div id="loader-fill" class="bar-fill"></div></div>
+      <p id="loader-status" class="loader-status">Starting&hellip;</p>
+      <div class="recovery"><a href="./">Both sites</a><a id="lite" href="#">Open field guide</a></div>
+    </div>
+  </div>
+
+  <noscript><p class="noscript">Enable JavaScript to open the field guide or 3D viewer.</p></noscript>
+  <script>
+    // Module entry, versioned by APP_VERSION in <head>. Added here, after the DOM above is parsed.
+    (function () {
+      const url = new URL(location.href);
+      if (!url.search && !url.hash) {
+        document.getElementById('collection').hidden = false;
+        document.getElementById('ui').hidden = true;
+        document.getElementById('scene').hidden = true;
+        document.getElementById('loader').hidden = true;
+        return;
+      }
+      document.getElementById('collection').remove();
+      const lite = document.getElementById('lite');
+      const guide = url.searchParams.has('guide');
+      url.searchParams.set('guide', '');
+      lite.href = url.href;
+      lite.hidden = guide;
+      const entry = guide ? 'guide' : 'main';
+      import('./src/' + entry + '.js' + window.HAMPI_VERSION_QUERY).catch(error => {
+        console.error(error);
+        document.getElementById('loader').classList.add('failed');
+        document.getElementById('loader-status').textContent = 'Couldn’t open this view. Check your connection and try again.';
+      });
+    })();
+  </script>
+  <dialog id="archive" aria-labelledby="archive-title">
+    <header><h2 id="archive-title"></h2><form method="dialog"><button>Close</button></form></header>
+    <div class="archive-pair">
+      <figure><img id="archive-photo" alt=""><figcaption id="archive-credit"></figcaption></figure>
+      <figure><img id="archive-render" alt=""><figcaption>Reconstruction · c. 1870</figcaption></figure>
+    </div>
+    <p id="archive-text"></p>
+  </dialog>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ca09ddc89b834f16a315ee0129f34f96"}'></script>
+</body>
+</html>

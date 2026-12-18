@@ -1,0 +1,1178 @@
+{
+  "confidenceLevels": {
+    "scanned": {
+      "label": "Scanned",
+      "color": "#4f8fd6",
+      "meaning": "The buildings as they stand today, captured by the drone scan. Not restored."
+    },
+    "evidenced": {
+      "label": "Evidenced",
+      "color": "#2fa36b",
+      "meaning": "A photograph, written account or surviving structure supports this feature. The card explains what we can infer about its appearance around 1870."
+    },
+    "artistic": {
+      "label": "Artistic",
+      "color": "#e0962c",
+      "meaning": "Plausible for the place and period, but its form or position is our invention."
+    }
+  },
+  "elements": [
+    {
+      "id": "landscape",
+      "title": "Beyond the walls",
+      "confidence": "artistic",
+      "modes": [
+        "glory"
+      ],
+      "summary": "Groves and wooded slopes frame the settlement around the temple.",
+      "caveat": "The distant relief uses modern elevation data blended into level ground. Individual plants, rocks and nearby slopes are imagined. They do not establish the historical terrain.",
+      "sources": [
+        {
+          "label": "Mapzen via AWS Open Data, SRTM terrain data courtesy of the U.S. Geological Survey",
+          "quote": "Terrain Tiles",
+          "url": "https://registry.opendata.aws/terrain-tiles/"
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "title": "The temple court today (drone scan)",
+      "confidence": "scanned",
+      "modes": [
+        "today"
+      ],
+      "summary": "The walled court of the Chennakeshava temple at Belur, scanned from a drone: the gate tower on the east, the main temple on its star-shaped platform, the smaller shrines round it and the stepped tank in the north-east corner. The main temple has no tower today.",
+      "caveat": "The scan was made from drone video, so fine carving is soft. Scale and compass were set by matching the main temple and the gate tower to OpenStreetMap (71.8 m apart); the tank then lands about 5 m from its mapped position. Nothing here is surveyed. The 1919 monograph gives the court as 443 ft 6 in by 396 ft (about 135 m by 121 m); its measured plan fits this frame when shrunk by about 4 per cent, so the scale here may be that much too small. The temple was founded in 1117; the gate tower was rebuilt with seven storeys in 1397. The scan is too soft to read at eye level, so the c. 1870 view is a model built on its layout.",
+      "sources": [
+        {
+          "label": "Perspectiv drone scan, CC BY 4.0 (title as recorded in the site file)",
+          "quote": "Chennakeshwara Temple Complex 3D - Drone video",
+          "url": "https://sketchfab.com/3d-models/chennakeshwara-temple-complex-3d-drone-video-413169b595f846e1a5fd278f8c8a551d"
+        },
+        {
+          "label": "OpenStreetMap outline used for scale and compass",
+          "quote": "Way: Chennakeshava Temple (365150042)",
+          "url": "https://www.openstreetmap.org/way/365150042"
+        },
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 2, on the founding in 1117 · line 27 of the excerpt",
+          "quote": "caused the temple to be erected",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 16, on the main tower · lines 679–681 of the excerpt",
+          "quote": "been rebuilt, but has now disappeared altogether",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 18, on the gate tower of 1397 · lines 751–752 of the excerpt",
+          "quote": "rebuilt with seven storeys in that year",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Current roof",
+          "value": "The main temple has no tower in the drone view.",
+          "basis": "observed",
+          "source": "Perspectiv · Belur drone scan"
+        },
+        {
+          "label": "Scale",
+          "value": "The temple and gate set the scale. The tank misses its mapped position by about 5 m.",
+          "basis": "inferred",
+          "source": "prepare_belur.py · map alignment"
+        }
+      ]
+    },
+    {
+      "id": "court-and-wall",
+      "title": "The court and its wall",
+      "confidence": "evidenced",
+      "modes": [
+        "glory"
+      ],
+      "summary": "The paved court inside its enclosure wall. The wall follows the outline mapped in OpenStreetMap; its height, about 4.2 m, is read off the scan.",
+      "caveat": "The outline is traced from imagery and the height from a soft scan; neither is surveyed. The 1919 monograph gives the court as 443 ft 6 in by 396 ft. Laid over this frame, its measured plan fits when shrunk by about 4 per cent, so real distances may be that much larger than shown here. The paving pattern, the coping and the plain wall faces are designed. Whether the wall stood exactly so in 1870 has not been checked. Exterior ground uses filtered modern scan heights. It may include later changes.",
+      "sources": [
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 3, on the court · line 63 of the excerpt",
+          "quote": "situated in a court measuring",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "Perspectiv drone scan, CC BY 4.0, used for layout and heights",
+          "quote": "Chennakeshwara Temple Complex 3D - Drone video",
+          "url": "https://sketchfab.com/3d-models/chennakeshwara-temple-complex-3d-drone-video-413169b595f846e1a5fd278f8c8a551d"
+        },
+        {
+          "label": "OpenStreetMap, enclosure wall",
+          "quote": "Way: 365145197",
+          "url": "https://www.openstreetmap.org/way/365145197"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Court size",
+          "value": "The 1919 survey gives 443 ft 6 in by 396 ft.",
+          "basis": "documented",
+          "source": "Narasimhachar · p. 3"
+        },
+        {
+          "label": "Scale",
+          "value": "Fitting the plan to this scene reduces its scale by about 4%.",
+          "basis": "inferred",
+          "source": "Plate II and layout.js · plan alignment"
+        },
+        {
+          "label": "Paving",
+          "value": "The stone pattern and wall coping are illustrative.",
+          "basis": "designed",
+          "source": "court.js · court and enclosure"
+        }
+      ]
+    },
+    {
+      "id": "tank",
+      "title": "The stepped tank",
+      "confidence": "evidenced",
+      "modes": [
+        "glory"
+      ],
+      "summary": "The tank in the north-east corner of the court, with steps going down on all sides.",
+      "caveat": "The outline is from OpenStreetMap and lands about 5 m from where the scan shows it. The depth (3.6 m) is from the scan's lowest points. The number of steps and the water level are designed. The monograph dates the tank to Ballala II's time.",
+      "sources": [
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 17, on the tank · line 725 of the excerpt",
+          "quote": "situated in the north-east",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "Perspectiv drone scan, CC BY 4.0, used for layout and heights",
+          "quote": "Chennakeshwara Temple Complex 3D - Drone video",
+          "url": "https://sketchfab.com/3d-models/chennakeshwara-temple-complex-3d-drone-video-413169b595f846e1a5fd278f8c8a551d"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Location",
+          "value": "The 1919 account places the tank in the north-east corner.",
+          "basis": "documented",
+          "source": "Narasimhachar · p. 17"
+        },
+        {
+          "label": "Outline",
+          "value": "The model uses the mapped outline despite a roughly 5 m difference from the scan.",
+          "basis": "inferred",
+          "source": "OpenStreetMap way 216815243 and layout.js"
+        },
+        {
+          "label": "Water",
+          "value": "We chose the water level and step count.",
+          "basis": "designed",
+          "source": "court.js · tank"
+        }
+      ]
+    },
+    {
+      "id": "other-buildings",
+      "title": "The other temples, halls and gates",
+      "confidence": "evidenced",
+      "modes": [
+        "glory"
+      ],
+      "summary": "Find Kappe-Chennigaraya south of the main temple and Vira-Narayana to the west. The smaller tower to the south-west belongs to Somanayaki’s shrine. The wedding hall stands to the south-east.",
+      "caveat": "The 1919 plan names and locates these buildings about half a century after this scene. Some smaller shrines may be later additions. The wedding hall and granary are absent from the modern scan. Heights and façades are approximate. We used a smaller version of the reconstructed main tower for Somanayaki’s shrine.",
+      "sources": [
+        {
+          "kind": "photograph",
+          "label": "Photograph studied: the measured plan of the court, Plate II of the 1919 monograph",
+          "note": "Position, size and name of each building; laid over the scan's frame by matching the main temple, the gate and the north and south walls.",
+          "author": "Mysore Archaeological Department, in R. Narasimhachar 1919",
+          "licence": "Out of copyright",
+          "url": "https://archive.org/details/in.ernet.dli.2015.189338"
+        },
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 13, on the Kappe-Chennigaraya temple · line 540 of the excerpt",
+          "quote": "situated to the south of",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 16, on the Somanayaki temple and its tower · line 664 of the excerpt",
+          "quote": "exactly like that of the",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 17, on the granary · line 722 of the excerpt",
+          "quote": "the building in the north-",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 18, on the wedding hall · line 739 of the excerpt",
+          "quote": "is said to have been built by the Mysore king",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 18, on the storehouse and kitchen · line 741 of the excerpt",
+          "quote": "the ugrana or storehouse and the one adjacent to",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Footprints",
+          "value": "The 1919 plan records the smaller buildings decades after this scene.",
+          "basis": "documented",
+          "source": "Narasimhachar · Plate II"
+        },
+        {
+          "label": "Earlier court",
+          "value": "Some buildings on the plan may have been added after 1870.",
+          "basis": "inferred",
+          "source": "Plate II compared with the drone scan",
+          "reason": "The later plan supplies footprints where the drone scan is indistinct.",
+          "alternative": "Some buildings may have changed between the photograph and the plan."
+        },
+        {
+          "label": "Smaller tower",
+          "value": "The model adapts the main tower for Somanayaki’s shrine.",
+          "basis": "designed",
+          "source": "layout.js · somanayakiTower"
+        }
+      ]
+    },
+    {
+      "id": "gate-tower",
+      "title": "The gate tower",
+      "confidence": "evidenced",
+      "modes": [
+        "glory"
+      ],
+      "summary": "The eastern gateway still rises about 27 m in the scan. Narasimhachar cites an inscription dated 1397 describing its rebuilding with seven storeys.",
+      "caveat": "Linnaeus Tripe’s photograph from about 1855 guides the outline. The inscription mentions a gold finial. The row of ornaments, pigments and sculpted details here are estimates for 1870.",
+      "sources": [
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 18, on the rebuilding of 1397 · lines 751–752 of the excerpt",
+          "quote": "rebuilt with seven storeys in that year",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 18, on the earlier tower · lines 750–751 of the excerpt",
+          "quote": "the former gopura having been dismantled and burnt by",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "kind": "photograph",
+          "label": "Photograph studied: Linnaeus Tripe, the gate tower from outside, about 1855",
+          "note": "Overall outline of the tower and the number of storeys.",
+          "author": "Linnaeus Tripe; J. Paul Getty Museum, 84.XM.632.11",
+          "licence": "CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:Belloor_-_Temple_of_Vishnu,_Nagarcana_Gopuram_and_Tharomootee.jpg"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Rebuilding",
+          "value": "The 1397 inscription describes seven storeys and a gold finial.",
+          "basis": "documented",
+          "source": "Narasimhachar · pp. 18, 22–23"
+        },
+        {
+          "label": "Height",
+          "value": "The modern scan puts the summit about 27 m above the court.",
+          "basis": "inferred",
+          "source": "Perspectiv scan and layout.js · gate"
+        },
+        {
+          "label": "Surface",
+          "value": "We chose the colours and ornament details for 1870.",
+          "basis": "designed",
+          "source": "court.js · eastern gateway"
+        }
+      ]
+    },
+    {
+      "id": "front-hall",
+      "title": "The hall before the east steps (lost)",
+      "confidence": "evidenced",
+      "modes": [
+        "glory"
+      ],
+      "summary": "Naganayaka’s hall stood between the gate and the east steps. Narasimhachar records it before 1667 and shows its cross-shaped footprint on the 1919 plan. The modern scan shows open paving here.",
+      "caveat": "Those records suggest that the hall stood here around 1870. The plan gives a footprint of roughly 22 by 18 m. The height, flat roof and arrangement of columns are conjectural. The date of removal is unknown.",
+      "sources": [
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 9, on the hall · line 373 of the excerpt",
+          "quote": "It was in existence",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 9, on its being later than the temple · line 366 of the excerpt",
+          "quote": "is a later structure",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "kind": "photograph",
+          "label": "Photograph studied: the measured plan of the court, Plate II of the 1919 monograph",
+          "note": "Position, size and name of each building; laid over the scan's frame by matching the main temple, the gate and the north and south walls.",
+          "author": "Mysore Archaeological Department, in R. Narasimhachar 1919",
+          "licence": "Out of copyright",
+          "url": "https://archive.org/details/in.ernet.dli.2015.189338"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Footprint",
+          "value": "The plan shows a cross-shaped hall between the gate and temple.",
+          "basis": "documented",
+          "source": "Narasimhachar · Plate II"
+        },
+        {
+          "label": "Presence in 1870",
+          "value": "A record from 1667 and a plan from 1919 bracket the date of this view.",
+          "basis": "inferred",
+          "source": "Narasimhachar · p. 9 and Plate II",
+          "reason": "The survey describes an earlier addition and maps the hall.",
+          "alternative": "Its roof or footprint may have changed by 1919."
+        },
+        {
+          "label": "Elevation",
+          "value": "The model uses a flat roof and a height of 4.6 m.",
+          "basis": "designed",
+          "source": "layout.js · frontHall and court.js"
+        }
+      ]
+    },
+    {
+      "id": "main-temple",
+      "title": "The main temple on its platform",
+      "confidence": "evidenced",
+      "modes": [
+        "glory"
+      ],
+      "summary": "Follow the star-shaped platform to the east doorway. Ten screens extend to either side under the eaves. Half tell stories in carved figures and half use geometric patterns. Narasimhachar attributes the screens to Ballala II, after the temple’s foundation in 1117.",
+      "caveat": "We traced the 1919 plan against the modern court and filled in unclear corners by symmetry. Screen numbers count outwards from the east door, with right taken as north as you face it. The reliefs simplify the recorded subjects. Their precise condition in 1870 is unknown. The sanctum interior is outside this view.",
+      "sources": [
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 3, on the founding and size · line 70 of the excerpt",
+          "quote": "stands on a terrace",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 3, on the eight bands of the railed parapet · line 87 of the excerpt",
+          "quote": "on which are sculptured in succession from the",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 4, on the screens · line 115 of the excerpt",
+          "quote": "These are 20 in number, 10 to the right and 10",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 6, on the bracket figures · line 224 of the excerpt",
+          "quote": "Once there were forty of them around the temple",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 6, on the wall images · line 234 of the excerpt",
+          "quote": "80 large images, of which only 19 are female",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 7, on the niches against the sanctum · line 263 of the excerpt",
+          "quote": "three elegantly executed car-like niches in two storeys",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 9, on the pavilions at the doors · line 336 of the excerpt",
+          "quote": "with two more opposite to them at some distance on a lower level",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "Sarmaya, catalogue note on A. C. B. Neill's 1856 photograph of the east entrance",
+          "quote": "The topmost structure consists of five devakoshtas (niches) with divinities inside",
+          "url": "https://sarmaya.in/objects/photography/temple-belloor-chennakeshava-temple-belur/"
+        },
+        {
+          "label": "OpenStreetMap, temple outline",
+          "quote": "Way: Chennakeshava Temple (365150042)",
+          "url": "https://www.openstreetmap.org/way/365150042"
+        },
+        {
+          "kind": "photograph",
+          "label": "Photograph studied: south view of the temple, Plate III of the 1919 monograph",
+          "note": "The deep eave, the screens under it, the parapet's bands and the turrets on the roof over the south door.",
+          "author": "Mysore Archaeological Department, in R. Narasimhachar 1919",
+          "licence": "Out of copyright",
+          "url": "https://archive.org/details/in.ernet.dli.2015.189338"
+        },
+        {
+          "kind": "reference",
+          "label": "Measured court plan · Plate II",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf",
+          "note": "Used to trace the platform, steps, recesses and hall.",
+          "author": "Mysore Archaeological Department, 1919",
+          "licence": "Public domain in India"
+        },
+        {
+          "label": "R. Narasimhachar, 1919 · Perforated screens",
+          "kind": "reference",
+          "url": "https://archive.org/details/in.ernet.dli.2015.189338",
+          "note": "In the account of the tenth screen to the right, Narasimhachar attributes the screens to Ballala II (1173–1220), grandson of Vishnuvardhana."
+        }
+      ],
+      "details": {
+        "R1": {
+          "title": "R1 · The court attributed to Vishnuvardhana",
+          "summary": "Kesava appears above a seated royal couple, two teachers and attendants. Lions fill the bottom panel. Narasimhachar reports a tradition identifying the king as Vishnuvardhana, the temple’s founder.",
+          "caveat": "In this model, as you face the east doorway, this is the first screen to your right. The carving follows the 1919 description. Its detail and condition around 1870 are uncertain.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · Plate XIII",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=46",
+              "note": "Local transcription, lines 123–134. The recorded subjects guide the composition.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "R2": {
+          "title": "R2 · Pierced geometric screen",
+          "summary": "Light passes through repeating openings in the stone. Narasimhachar counts ten geometric screens among the twenty around the hall.",
+          "caveat": "In this model, as you face the east doorway, this is the second screen to your right. We infer its place from the list of narrative screens. The pattern here is our design.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · Plates X–XII",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=43",
+              "note": "Local transcription, lines 114–121. The survey distinguishes ten geometric screens from ten narrative screens.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "R3": {
+          "title": "R3 · Bali and Vamana",
+          "summary": "Read upwards from Bali’s court. Bali makes a gift to Vamana, Vishnu in dwarf form. Above, Vishnu as Trivikrama raises a foot that Brahma washes.",
+          "caveat": "In this model, as you face the east doorway, this is the third screen to your right. The carving follows the 1919 description. Its detail and condition around 1870 are uncertain.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · The Kesava Temple at Belur",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=1",
+              "note": "Local transcription, lines 136–158. The recorded subjects guide the composition.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "R4": {
+          "title": "R4 · Pierced geometric screen",
+          "summary": "Light passes through repeating openings in the stone. Narasimhachar counts ten geometric screens among the twenty around the hall.",
+          "caveat": "In this model, as you face the east doorway, this is the fourth screen to your right. We infer its place from the list of narrative screens. The pattern here is our design.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · Plates X–XII",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=43",
+              "note": "Local transcription, lines 114–121. The survey distinguishes ten geometric screens from ten narrative screens.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "R5": {
+          "title": "R5 · Pierced geometric screen",
+          "summary": "Light passes through repeating openings in the stone. Narasimhachar counts ten geometric screens among the twenty around the hall.",
+          "caveat": "In this model, as you face the east doorway, this is the fifth screen to your right. We infer its place from the list of narrative screens. The pattern here is our design.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · Plates X–XII",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=43",
+              "note": "Local transcription, lines 114–121. The survey distinguishes ten geometric screens from ten narrative screens.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "R6": {
+          "title": "R6 · Pierced geometric screen",
+          "summary": "Light passes through repeating openings in the stone. Narasimhachar counts ten geometric screens among the twenty around the hall.",
+          "caveat": "In this model, as you face the east doorway, this is the sixth screen to your right. We infer its place from the list of narrative screens. The pattern here is our design.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · Plates X–XII",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=43",
+              "note": "Local transcription, lines 114–121. The survey distinguishes ten geometric screens from ten narrative screens.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "R7": {
+          "title": "R7 · Pierced geometric screen",
+          "summary": "Light passes through repeating openings in the stone. Narasimhachar counts ten geometric screens among the twenty around the hall.",
+          "caveat": "In this model, as you face the east doorway, this is the seventh screen to your right. We infer its place from the list of narrative screens. The pattern here is our design.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · Plates X–XII",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=43",
+              "note": "Local transcription, lines 114–121. The survey distinguishes ten geometric screens from ten narrative screens.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "R8": {
+          "title": "R8 · Krishna and Kaliya",
+          "summary": "Krishna stands on the serpent, below Lakshminarayana and above a group of musicians.",
+          "caveat": "In this model, as you face the east doorway, this is the eighth screen to your right. The carving follows the 1919 description. Its detail and condition around 1870 are uncertain.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · The Kesava Temple at Belur",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=1",
+              "note": "Local transcription, lines 160–164. The recorded subjects guide the composition.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "R9": {
+          "title": "R9 · Guardians of the directions",
+          "summary": "Four registers show Vishnu, Shiva on Nandi, guardians on their mounts and a battle.",
+          "caveat": "In this model, as you face the east doorway, this is the ninth screen to your right. The carving follows the 1919 description. Its detail and condition around 1870 are uncertain.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · The Kesava Temple at Belur",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=1",
+              "note": "Local transcription, lines 165–170. The recorded subjects guide the composition.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "R10": {
+          "title": "R10 · The story of Prahlada",
+          "summary": "Lakshminarayana sits above Narasimha killing Hiranyakashipu. Four images of Prahlada with folded hands tell successive episodes of his ordeal below.",
+          "caveat": "In this model, as you face the east doorway, this is the tenth screen to your right. The carving follows the 1919 description. Its detail and condition around 1870 are uncertain.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · Plate XIV",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=47",
+              "note": "Local transcription, lines 171–181. The recorded subjects guide the composition.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "L1": {
+          "title": "L1 · The court attributed to Narasimha I",
+          "summary": "Yoga-Narasimha sits above a royal couple, with lions below. Narasimhachar reports an attribution to Narasimha I, son of Vishnuvardhana. Compare the teachers on R1 with the three seated figures here.",
+          "caveat": "In this model, as you face the east doorway, this is the first screen to your left. The carving follows the 1919 description. Its detail and condition around 1870 are uncertain.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · Plate XV",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=48",
+              "note": "Local transcription, lines 183–191. The recorded subjects guide the composition.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "L2": {
+          "title": "L2 · Pierced geometric screen",
+          "summary": "Light passes through repeating openings in the stone. Narasimhachar counts ten geometric screens among the twenty around the hall.",
+          "caveat": "In this model, as you face the east doorway, this is the second screen to your left. We infer its place from the list of narrative screens. The pattern here is our design.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · Plates X–XII",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=43",
+              "note": "Local transcription, lines 114–121. The survey distinguishes ten geometric screens from ten narrative screens.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "L3": {
+          "title": "L3 · Pierced geometric screen",
+          "summary": "Light passes through repeating openings in the stone. Narasimhachar counts ten geometric screens among the twenty around the hall.",
+          "caveat": "In this model, as you face the east doorway, this is the third screen to your left. We infer its place from the list of narrative screens. The pattern here is our design.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · Plates X–XII",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=43",
+              "note": "Local transcription, lines 114–121. The survey distinguishes ten geometric screens from ten narrative screens.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "L4": {
+          "title": "L4 · Churning of the milk ocean",
+          "summary": "A seated Vishnu above two groups pulling either side of the central mountain.",
+          "caveat": "In this model, as you face the east doorway, this is the fourth screen to your left. The carving follows the 1919 description. Its detail and condition around 1870 are uncertain.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · The Kesava Temple at Belur",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=1",
+              "note": "Local transcription, lines 197–199. The recorded subjects guide the composition.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "L5": {
+          "title": "L5 · Pierced geometric screen",
+          "summary": "Light passes through repeating openings in the stone. Narasimhachar counts ten geometric screens among the twenty around the hall.",
+          "caveat": "In this model, as you face the east doorway, this is the fifth screen to your left. We infer its place from the list of narrative screens. The pattern here is our design.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · Plates X–XII",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=43",
+              "note": "Local transcription, lines 114–121. The survey distinguishes ten geometric screens from ten narrative screens.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "L6": {
+          "title": "L6 · Pierced geometric screen",
+          "summary": "Light passes through repeating openings in the stone. Narasimhachar counts ten geometric screens among the twenty around the hall.",
+          "caveat": "In this model, as you face the east doorway, this is the sixth screen to your left. We infer its place from the list of narrative screens. The pattern here is our design.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · Plates X–XII",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=43",
+              "note": "Local transcription, lines 114–121. The survey distinguishes ten geometric screens from ten narrative screens.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "L7": {
+          "title": "L7 · Krishna’s life",
+          "summary": "Below Vishnu, Krishna confronts Kamsa, an elephant and a wrestler. The lowest panel changes mood as cattle and wild animals listen to Krishna’s flute.",
+          "caveat": "In this model, as you face the east doorway, this is the seventh screen to your left. The carving follows the 1919 description. Its detail and condition around 1870 are uncertain.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · The Kesava Temple at Belur",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=1",
+              "note": "Local transcription, lines 200–206. The recorded subjects guide the composition.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "L8": {
+          "title": "L8 · Pierced geometric screen",
+          "summary": "Light passes through repeating openings in the stone. Narasimhachar counts ten geometric screens among the twenty around the hall.",
+          "caveat": "In this model, as you face the east doorway, this is the eighth screen to your left. We infer its place from the list of narrative screens. The pattern here is our design.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · Plates X–XII",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=43",
+              "note": "Local transcription, lines 114–121. The survey distinguishes ten geometric screens from ten narrative screens.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "L9": {
+          "title": "L9 · Ranganatha",
+          "summary": "Vishnu reclines on the serpent. A single long composition fills this opening.",
+          "caveat": "In this model, as you face the east doorway, this is the ninth screen to your left. The carving follows the 1919 description. Its detail and condition around 1870 are uncertain.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · The Kesava Temple at Belur",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=1",
+              "note": "Local transcription, lines 207–209. The recorded subjects guide the composition.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "L10": {
+          "title": "L10 · Hanuman and Garuda",
+          "summary": "Beneath Lakshminarayana, Hanuman and Garuda grasp an object that Vishnu’s discus splits in two. Narasimhachar tentatively describes it as a linga.",
+          "caveat": "In this model, as you face the east doorway, this is the tenth screen to your left. The carving follows the 1919 description. Its detail and condition around 1870 are uncertain.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · The Kesava Temple at Belur",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=1",
+              "note": "Local transcription, lines 210–215. The recorded subjects guide the composition.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "east": {
+          "title": "East doorway",
+          "properties": [
+            {
+              "label": "Jamb figures",
+              "value": "The survey names Manmatha and Rati at the east entrance.",
+              "basis": "documented",
+              "source": "Narasimhachar, 1919 · Plate VII and lines 77–79"
+            },
+            {
+              "label": "Projecting panel",
+              "value": "The account places Garuda beneath Narasimha on a projecting panel.",
+              "basis": "documented",
+              "source": "Narasimhachar, 1919 · lines 79–82"
+            },
+            {
+              "label": "Carved edge and depth",
+              "value": "The moulding profile and 82 mm projection are choices for this model. The survey does not give these dimensions.",
+              "basis": "designed",
+              "source": "bay.js · reveal and projection"
+            }
+          ],
+          "summary": "The survey identifies Manmatha and Rati on the jambs and Garuda below the Narasimha relief. Its account of Belur inscription 72 associates the doors, frames and screens with Ballala II.",
+          "caveat": "The 1919 description postdates this view by about half a century. The ornament, relief depth, wood panels and fittings are interpretations. Smoother edges near hand height and dust at the sill suggest use. Their finish in 1870 is unknown.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · East doorway and jambs",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=35",
+              "note": "See the entrance description and Plate VII. The composition follows the recorded subjects. The individual figures and mouldings are newly modelled.",
+              "kind": "reference"
+            },
+            {
+              "label": "Narasimhachar · Discussion of Belur 72",
+              "url": "https://archive.org/details/in.ernet.dli.2015.189338",
+              "note": "Local transcription, lines 357–365. This is a later account of the inscription. It does not date the visible door leaves or their fittings.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "north": {
+          "title": "North doorway",
+          "summary": "The author describes fly-whisk bearers beside the doorway and Kesava above.",
+          "caveat": "The jambs, figures and timber leaves are simplified. The entrance marks the limit of this exterior reconstruction.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · Entrance description, pp. 3–4",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=1",
+              "note": "Local transcription, lines 70–83. The recorded subjects guide the composition.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "south": {
+          "title": "South doorway",
+          "summary": "Hanuman and Garuda flank the Friday entrance. The pediment depicts Varaha.",
+          "caveat": "The jambs, figures and timber leaves are simplified. The entrance marks the limit of this exterior reconstruction.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · Entrance description, pp. 3–4",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=1",
+              "note": "Local transcription, lines 70–83. The recorded subjects guide the composition.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "wall": {
+          "title": "Wall image",
+          "summary": "Narasimhachar counted 80 large images around the temple. The model distributes 80 figures along the exterior walls.",
+          "caveat": "The number identifies a position in the model. The figure shown here, its pose and its condition around 1870 are uncertain.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · The Kesava Temple at Belur",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=1",
+              "note": "Local transcription, lines 233–261. The recorded subjects guide the composition.",
+              "kind": "reference"
+            }
+          ],
+          "confidence": "evidenced"
+        },
+        "bracket": {
+          "title": "Bracket figure",
+          "summary": "The projecting figures that support the eaves are called madanakai in Kannada. Narasimhachar describes forty original figures and two missing by 1919. That implies 38 survivors.",
+          "caveat": "The digitised text later reads “88” and reports 18 signed figures. Both numbers need checking against the printed page. We show all 40 positions because the dates and locations of the losses are unknown. Labels are model addresses, ten screens on either side with two bracket positions each. No individual loss or relocation can be assigned here from the cited evidence. The east pair interprets modern photographs. Their poses, scale and historical placement are approximate.",
+          "sources": [
+            {
+              "label": "R. Narasimhachar, 1919 · Plate XVI",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf#page=50",
+              "note": "Local transcription, lines 217–230. The conflicting numeral appears in line 227. Plate XVI illustrates a selection of figures.",
+              "kind": "reference"
+            },
+            {
+              "label": "R. Narasimhachar, 1919 · p. 6, lines 224–225 of the transcription",
+              "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt",
+              "quote": "Once there were forty of them around the temple"
+            },
+            {
+              "kind": "reference",
+              "label": "YatrikaOne · Darpana Sundari",
+              "url": "https://yatrikaone.com/belur-chennakeshava-temple-darpana-sundari/",
+              "note": "Present-day pose and identifying attributes of the east doorway figure."
+            },
+            {
+              "kind": "reference",
+              "label": "YatrikaOne · Shuka Bhashini",
+              "url": "https://yatrikaone.com/belur-chennakeshava-temple-madanike-shuka-bhasini/",
+              "note": "Present-day pose and identifying attributes of the east doorway figure."
+            }
+          ],
+          "confidence": "evidenced"
+        }
+      },
+      "properties": [
+        {
+          "label": "Screens",
+          "value": "Ten screens flank each side of the east door. Half depict stories.",
+          "basis": "documented",
+          "source": "Narasimhachar · pp. 4–6"
+        },
+        {
+          "label": "Brackets",
+          "value": "The 1919 account reports two of forty figures missing. Their status in 1870 is unknown.",
+          "basis": "documented",
+          "source": "Narasimhachar · p. 6"
+        },
+        {
+          "label": "Plan",
+          "value": "Symmetry fills gaps in the traced outline.",
+          "basis": "inferred",
+          "source": "Plate II and layout.js · temple outline",
+          "reason": "Repeated bays suggest corresponding corners on the opposite side.",
+          "alternative": "Asymmetric repairs or additions may have interrupted the pattern."
+        },
+        {
+          "label": "Sculpture",
+          "value": "We simplified the figures and chose the depth of the doorway relief.",
+          "basis": "designed",
+          "source": "tools/belur_bay.py and bay.js"
+        }
+      ]
+    },
+    {
+      "id": "main-tower",
+      "title": "The tower over the sanctum (lost)",
+      "confidence": "evidenced",
+      "modes": [
+        "glory"
+      ],
+      "summary": "A photograph dated around 1870 shows a curved tower with projecting rows and a ribbed crown. The star-shaped base and attached shrine suggest that this is the main temple. By 1919 Narasimhachar reported that its tower had disappeared.",
+      "caveat": "The photograph’s catalogue title leaves the identification open. Narasimhachar records repairs in 1298, 1387, 1736 and 1774. A gold finial tells us little about the tower’s overall colour. We modelled five rows and 16 main star points, rising 13.85 m above the roof. The dimensions, repetition around the hidden sides and finish remain provisional. The removal date is unknown. The visible outline is fitted to one historical photograph under an assumed camera. Tier spacing and rib profiles were adjusted against that same image. The fit does not independently establish height.",
+      "sources": [
+        {
+          "kind": "photograph",
+          "label": "Photograph studied: unknown photographer, the temple with its tower, about 1870",
+          "note": "Shape and proportions of the tower, the dome and finial, and the shrine built against the sanctum.",
+          "author": "Unknown; Leiden University Library, KITLV 92157",
+          "licence": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:KITLV_92157_-_Unknown_-_Chennakeshava_temple_at_Belur_in_India_-_Around_1870.tif"
+        },
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 16, on the tower's likeness · lines 663–664 of the excerpt",
+          "quote": "which is no longer in existence, was, it is said, exactly like that of the",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 16, on its loss · lines 679–681 of the excerpt",
+          "quote": "been rebuilt, but has now disappeared altogether",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 16, on the finial of 1387 · line 673 of the excerpt",
+          "quote": "finial fixed on it",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "Narasimhachar, inscription summaries, pp. 22–23",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Kesava_Temple_At_Belur_Vol._1.pdf",
+          "note": "Narasimhachar associates Belur 24 with repairs to timber and brick, and Belur 63 with a later gold finial. His account on p. 16 dates that finial to 1387.",
+          "kind": "reference"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Profile",
+          "value": "The photograph shows a curved outline, projecting rows and a ribbed crown.",
+          "basis": "observed",
+          "source": "KITLV 92157 · c. 1870"
+        },
+        {
+          "label": "Identity",
+          "value": "The base and adjoining shrine suggest the main temple. The title leaves this open.",
+          "basis": "inferred",
+          "source": "KITLV 92157 · lower façade",
+          "reason": "The lower façade provides a comparison with surviving masonry.",
+          "alternative": "The photograph could depict another shrine."
+        },
+        {
+          "label": "Model size",
+          "value": "The model rises 13.85 m above the roof. This is an estimate from one view.",
+          "basis": "inferred",
+          "source": "layout.js · tower and KITLV 92157",
+          "reason": "The visible roofline anchors the tower in the current model.",
+          "alternative": "A different camera angle or scale would change the estimated height."
+        },
+        {
+          "label": "Hidden faces",
+          "value": "The model repeats five rows around a base with sixteen points.",
+          "basis": "designed",
+          "source": "tower.js and layout.js · tower",
+          "reason": "Repeating the visible groups closes the tower around its base.",
+          "alternative": "Concealed sides may have different projections."
+        },
+        {
+          "label": "Loss",
+          "value": "The tower had disappeared by 1919. Its removal date remains unknown.",
+          "basis": "documented",
+          "source": "Narasimhachar · p. 16"
+        },
+        {
+          "label": "Surface",
+          "value": "Pale stucco is a rendering choice. The historic photograph cannot settle the colour.",
+          "basis": "designed",
+          "source": "KITLV 92157 · tower body and temple.js · STUCCO",
+          "reason": "The pale finish separates the tower from the darker stone base.",
+          "alternative": "A weathered or pigmented finish remains possible."
+        },
+        {
+          "label": "Finial",
+          "value": "The 1919 account records a gold finial in 1387. Its condition around 1870 remains uncertain.",
+          "basis": "documented",
+          "source": "Narasimhachar · p. 16 and Belur 63"
+        }
+      ]
+    },
+    {
+      "id": "lamp-pillar",
+      "title": "The lamp pillar",
+      "confidence": "evidenced",
+      "modes": [
+        "glory"
+      ],
+      "summary": "An inscription dated 1414 records a lamp pillar for the Krittika festival of lights. Linnaeus Tripe photographed the pillar in December 1854. Look for the low circular railing around its base.",
+      "caveat": "We matched the pillar to an unlabelled stepped square on the 1919 plan using Tripe’s view and Plate I. Aligning the plan at the gate leaves a difference of about 3 m here. The 12.8 m height and the shape of the lamp bowl are estimates.",
+      "sources": [
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 23, on its setting up in 1414 · line 874 of the excerpt",
+          "quote": "a lamp-pillar (see Plate I) for the",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "label": "Linnaeus Tripe, photograph title, December 1854 (J. Paul Getty Museum, 84.XM.632.2)",
+          "quote": "Belloor - Temple of Vishnu, Ddweepastumbum and Culyana Munduppum",
+          "url": "https://commons.wikimedia.org/wiki/File:Belloor_-_Temple_of_Vishnu,_Ddweepastumbum_and_Culyana_Munduppum.jpg"
+        },
+        {
+          "kind": "photograph",
+          "label": "Photograph studied: Linnaeus Tripe, the lamp pillar and the wedding hall, December 1854",
+          "note": "The pillar's proportions and capital, and its place relative to the hall and a small tower.",
+          "author": "Linnaeus Tripe; J. Paul Getty Museum, 84.XM.632.2",
+          "licence": "CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:Belloor_-_Temple_of_Vishnu,_Ddweepastumbum_and_Culyana_Munduppum.jpg"
+        },
+        {
+          "kind": "photograph",
+          "label": "Photograph studied: south view of the court, Plate I of the 1919 monograph",
+          "note": "The round railed platform, and the pillar's place relative to the four-pillared pavilion and the temple.",
+          "author": "Mysore Archaeological Department, in R. Narasimhachar 1919",
+          "licence": "Out of copyright",
+          "url": "https://archive.org/details/in.ernet.dli.2015.189338"
+        },
+        {
+          "kind": "photograph",
+          "label": "Photograph studied: the measured plan of the court, Plate II of the 1919 monograph",
+          "note": "Position, size and name of each building; laid over the scan's frame by matching the main temple, the gate and the north and south walls.",
+          "author": "Mysore Archaeological Department, in R. Narasimhachar 1919",
+          "licence": "Out of copyright",
+          "url": "https://archive.org/details/in.ernet.dli.2015.189338"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Festival",
+          "value": "A 1414 inscription records a pillar for the Krittika festival.",
+          "basis": "documented",
+          "source": "Narasimhachar · p. 23"
+        },
+        {
+          "label": "Position",
+          "value": "We matched the photographed pillar to an unlabelled square on the later plan.",
+          "basis": "inferred",
+          "source": "Tripe · 1854 and Narasimhachar · Plate II"
+        },
+        {
+          "label": "Height",
+          "value": "The model rises 12.8 m above the courtyard.",
+          "basis": "designed",
+          "source": "layout.js · lampPillar"
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "title": "People in the court (for scale)",
+      "confidence": "artistic",
+      "modes": [
+        "glory"
+      ],
+      "summary": "Twenty-two imagined visitors approach the temple, converse by the lamp pillar, carry flowers, bow at the east doorway or rest in the halls.",
+      "caveat": "The plan and scan help locate the buildings. Neither identifies these visitors in about 1870. Their number, poses, gestures, brass dishes, flowers, jewellery, cloth colours and woven borders are artistic choices.",
+      "sources": [
+        {
+          "label": "No source for this: positions only use the layout of the Perspectiv drone scan (CC BY 4.0)",
+          "quote": "Chennakeshwara Temple Complex 3D - Drone video",
+          "url": "https://sketchfab.com/3d-models/chennakeshwara-temple-complex-3d-drone-video-413169b595f846e1a5fd278f8c8a551d"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Visitors",
+          "value": "The bowing pair stand off the doorway axis. Four visitors are shown mid-stride. The scenes illustrate possible activities rather than a recorded ceremony.",
+          "basis": "designed",
+          "source": "life.js · buildPeople"
+        },
+        {
+          "label": "Clothing",
+          "value": "The garments and colours are interpretations of regional dress.",
+          "basis": "designed",
+          "source": "life.js · buildPeople and shoulder drape"
+        }
+      ]
+    },
+    {
+      "id": "east-street",
+      "title": "The east approach",
+      "confidence": "artistic",
+      "modes": [
+        "glory"
+      ],
+      "summary": "A street runs towards the gate between timber porches and tiled roofs. Open drains mark the edges of the road.",
+      "caveat": "The gate photograph fixes the destination only. The route, materials, house plots and drains illustrate a possible approach. Local heights draw on modern scan samples.",
+      "sources": [
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919), p. 18, on the rebuilding of 1397 · lines 751–752 of the excerpt",
+          "quote": "rebuilt with seven storeys in that year",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        },
+        {
+          "kind": "photograph",
+          "label": "Photograph studied: Linnaeus Tripe, the gate tower from outside, about 1855",
+          "note": "Overall outline of the tower and the number of storeys.",
+          "author": "Linnaeus Tripe; J. Paul Getty Museum, 84.XM.632.11",
+          "licence": "CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:Belloor_-_Temple_of_Vishnu,_Nagarcana_Gopuram_and_Tharomootee.jpg"
+        }
+      ],
+      "properties": [
+        {
+          "label": "The east approach",
+          "value": "House rows and road widths are invented.",
+          "basis": "designed",
+          "source": "precinct.js · interpretive model"
+        }
+      ]
+    },
+    {
+      "id": "arcade-floor",
+      "title": "The wedding hall steps",
+      "confidence": "artistic",
+      "modes": [
+        "glory"
+      ],
+      "summary": "A short flight enters the Kalyana-mantapa from the east.",
+      "caveat": "The hall follows the 1919 plan. The access point and riser dimensions are design choices.",
+      "sources": [
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919) · lines 737–739 of the excerpt",
+          "quote": "known as the Suvarna-mantapa or Kalyana-mantapa",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        }
+      ],
+      "properties": [
+        {
+          "label": "The wedding hall steps",
+          "value": "The three steps illustrate an accessible route onto the raised floor.",
+          "basis": "designed",
+          "source": "precinct.js · interpretive model"
+        }
+      ]
+    },
+    {
+      "id": "hall-ceiling",
+      "title": "The wedding hall ceiling",
+      "confidence": "artistic",
+      "modes": [
+        "glory"
+      ],
+      "summary": "Eight recessed bays frame carved lotus bosses above the aisle.",
+      "caveat": "Narasimhachar identifies the hall. The ceiling pattern, brackets and depth are artistic choices.",
+      "sources": [
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919) · lines 737–739 of the excerpt",
+          "quote": "known as the Suvarna-mantapa or Kalyana-mantapa",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        }
+      ],
+      "properties": [
+        {
+          "label": "The wedding hall ceiling",
+          "value": "The ceiling illustrates how a carved roof might span the pillars.",
+          "basis": "designed",
+          "source": "precinct.js · interpretive model"
+        }
+      ]
+    },
+    {
+      "id": "pond-shelters",
+      "title": "Pavilions beside the pond",
+      "confidence": "artistic",
+      "modes": [
+        "glory"
+      ],
+      "summary": "Narasimhachar records two elephants at the entrance and pavilions north and south of the pond.",
+      "caveat": "The western approach, sculptures, pavilion profiles and channel are conjectural. The channel illustrates drainage without claiming a historical supply route.",
+      "sources": [
+        {
+          "label": "R. Narasimhachar, The Kesava Temple at Belur (1919) · lines 726–727 of the excerpt",
+          "quote": "two pavilions to the north and south",
+          "url": "https://archive.org/stream/in.ernet.dli.2015.189338/2015.189338.The-Kesava-Temple-At-Belur--Vol-1_djvu.txt"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Pavilions beside the pond",
+          "value": "The forms and precise placements are illustrative.",
+          "basis": "designed",
+          "source": "precinct.js · interpretive model"
+        }
+      ]
+    },
+    {
+      "id": "trees",
+      "title": "Trees (for scale)",
+      "confidence": "artistic",
+      "modes": [
+        "glory"
+      ],
+      "summary": "Seven shade trees break up the open space around the court. Distant foliage continues the view beyond the walls.",
+      "caveat": "Some modern canopy locations guided the placement. Branching, species, density and the entire distant backdrop are artistic.",
+      "sources": [
+        {
+          "label": "No source for this: positions only use the layout of the Perspectiv drone scan (CC BY 4.0)",
+          "quote": "Chennakeshwara Temple Complex 3D - Drone video",
+          "url": "https://sketchfab.com/3d-models/chennakeshwara-temple-complex-3d-drone-video-413169b595f846e1a5fd278f8c8a551d"
+        }
+      ],
+      "properties": [
+        {
+          "label": "Shade",
+          "value": "Seven model trees mark open areas in the court. Their species and age are unknown.",
+          "basis": "designed",
+          "source": "life.js · buildTrees"
+        },
+        {
+          "label": "Horizon",
+          "value": "The distant vegetation and terrain are illustrative.",
+          "basis": "designed",
+          "source": "stage.js · historical scenery"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "mahanavami-dibba",
+  "name": "Mahanavami Dibba, Hampi",
+  "model": "assets/models/mahanavami-dibba.glb",
+  "frame": "Origin at the centre of the platform top. +Y up. Platform edges run along X and Z.",
+  "compass": {
+    "north": [
+      0,
+      0,
+      -1
+    ],
+    "east": [
+      1,
+      0,
+      0
+    ],
+    "basis": "The stepped stair projection on the scan's -X side matches the west side of the OpenStreetMap footprint, whose edges run within 0.5 degrees of true north. Inferred from outline shape, not surveyed."
+  },
+  "geo": {
+    "lat": 15.315967,
+    "lon": 76.470759,
+    "source": "OpenStreetMap way 462664169 centroid"
+  },
+  "units": "metres (cross-checked, not surveyed)",
+  "metresPerSourceUnit": 5.0,
+  "scaleNote": "Cross-checked against the OpenStreetMap footprint to within about 5%. Not a survey; verify before on-site use.",
+  "platformTop": {
+    "y": 0.0,
+    "halfX": 18.06,
+    "halfZ": 16.98,
+    "roughnessStd": 0.51
+  },
+  "groundY": -7.88,
+  "bounds": {
+    "min": [
+      -37.48,
+      -15.76,
+      -46.67
+    ],
+    "max": [
+      38.3,
+      1.19,
+      39.54
+    ]
+  },
+  "source": {
+    "title": "Mahanavami Dibba - Hampi 3D Scan from drone",
+    "author": "Perspectiv (https://sketchfab.com/nagaraj.bhat)",
+    "license": "CC BY 4.0",
+    "url": "https://sketchfab.com/3d-models/mahanavami-dibba-hampi-3d-scan-from-drone-9f2a30594cfc4141b8bd8ec94f6c85f5",
+    "mirror": "https://zenodo.org/records/10230417",
+    "changes": "Materials converted to metallic-roughness; root transform re-aligned and scaled."
+  }
+}
