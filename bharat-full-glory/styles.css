@@ -504,6 +504,36 @@ body.in-ar #ui::before { display: none; }
 }
 .scale input { flex: 1; min-width: 0; accent-color: var(--ochre); height: 44px; }
 .scale output { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted); min-width: 42px; text-align: right; }
+.ar-travel { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.ar-stick {
+  position: relative;
+  flex: 0 0 80px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: #1119;
+  touch-action: none;
+  user-select: none;
+}
+.ar-stick span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--panel-solid);
+  color: var(--ochre);
+  font-size: 12px;
+  pointer-events: none;
+}
+.ar-travel-controls { flex: 1; min-width: 0; }
+.ar-travel-row { display: flex; gap: 6px; }
+.ar-travel-row select { flex: 1; min-width: 0; color: inherit; background: var(--panel-solid); }
+.ar-travel-row .ghost-btn { padding-inline: 8px; }
+.ar-travel label { font-size: 13px; }
+.ar-travel label input { height: 44px; }
 
 /* ---------- credits ---------- */
 .credits { color: var(--muted); font-size: 13px; }
@@ -676,6 +706,7 @@ body.in-ar #card-look,
 body.in-ar #ar-enter,
 body.in-ar .credits { display: none; }
 body.in-ar .caption { min-height: 0; font-size: 14px; }
+body.in-ar:has(#ar-travel:not([hidden])) .dock .caption { display: none; }
 
 /* ---------- wider screens ---------- */
 @media (min-width: 900px) {

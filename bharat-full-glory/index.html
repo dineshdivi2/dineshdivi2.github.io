@@ -23,7 +23,7 @@
     // imports between them stay plain. A module missing from MODULES still works, it just is not
     // versioned. See README "Run locally".
     (function () {
-      var APP_VERSION = '2026-12-18.1';
+      var APP_VERSION = '2026-12-18.2';
       var MODULES = [
         'src/app/evidence.js', 'src/app/profile.js', 'src/main.js', 'src/guide.js', 'src/app/visit.js',
         'src/app/ar.js', 'src/app/cues.js', 'src/app/lamps.js', 'src/app/materials.js',
@@ -213,13 +213,35 @@
 
       <div id="ar-controls" class="ar-controls" hidden>
         <button id="ar-life" class="ghost-btn" type="button" aria-pressed="false">1:1</button>
-        <button id="ar-move" class="ghost-btn" type="button">Move</button>
+        <button id="ar-move" class="ghost-btn" type="button">Place again</button>
         <label class="scale" for="ar-scale">
           <span class="visually-hidden">Model scale</span>
           <input id="ar-scale" type="range" min="0" max="1" step="0.001" value="0.6667">
           <output id="ar-scale-out" for="ar-scale">1:100</output>
         </label>
         <button id="ar-exit" class="ghost-btn" type="button">Exit AR</button>
+      </div>
+      <div id="ar-travel" class="ar-travel" hidden>
+        <div id="ar-stick" class="ar-stick" role="group" tabindex="0"
+             aria-label="Glide with the thumbstick or arrow keys">
+          <span aria-hidden="true">Glide</span>
+        </div>
+        <div class="ar-travel-controls">
+          <div class="ar-travel-row">
+            <select id="ar-level" aria-label="Height preset"></select>
+            <button id="ar-reset" class="ghost-btn" type="button">Reset travel</button>
+          </div>
+          <label class="scale" for="ar-height">
+            Height
+            <input id="ar-height" type="range" min="0" max="30" step="any" value="0">
+            <output id="ar-height-out" for="ar-height">0 m</output>
+          </label>
+          <label class="scale" for="ar-turn">
+            Turn
+            <input id="ar-turn" type="range" min="-180" max="180" step="1" value="0">
+            <output id="ar-turn-out" for="ar-turn">0°</output>
+          </label>
+        </div>
       </div>
     </section>
 

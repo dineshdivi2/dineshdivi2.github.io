@@ -619,7 +619,7 @@ async function main() {
     trail?.update(dt);
     if (walk.active) walk.update(dt);
     else if (!renderer.xr.isPresenting) controls.update();
-    ar.update(frame);
+    ar.update(frame, dt);
     lampBridge.beforeUpdate();
     if (restoration) {
       const inXR = renderer.xr.isPresenting;
