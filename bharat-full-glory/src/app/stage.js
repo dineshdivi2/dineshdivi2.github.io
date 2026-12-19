@@ -6,6 +6,7 @@
 // stage still provides a sun (DirectionalLight) and sky fill (HemisphereLight), plus tone mapping and
 // exposure that only affect lit, tone-mapped materials.
 import { regionalRise, occupied } from '../restoration/settlements.js';
+import { granite } from '../restoration/granite.js';
 import { weatherSurface } from './materials.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -963,13 +964,14 @@ function createHorizon(site){
       const x=radius*Math.cos(angle)+along*Math.cos(axis)-across*Math.sin(axis);
       const z=radius*Math.sin(angle)+along*Math.sin(axis)+across*Math.cos(axis);
       if(occupied(rocky,x,z,4))continue;
-      const s=(1.7+rand()*5.4)*mass;
+      const s=(1.7+rand()*5.4)*mass*(rocky?.62:1);
       const h=s*(rocky?.45+rand()*.63:.67+rand()*.38);
       place(distant,x,soil(x,z)+h*.19,z,s*(.8+rand()*.84),h,s,axis+.52*rand(),
         (rand()-.5)*.45,rocky?(rand()<.32?'#856249':'#b8825d'):(rand()<.35?'#66713c':'#49572d'));
     }
   }
-  scatter(g,distant,mat);
+  const stone=rocky?weatherSurface(new THREE.MeshStandardMaterial({vertexColors:true,roughness:1})):null;
+  scatter(rocky?granite(THREE,2):g,distant,rocky?stone:mat);
   // Near outcrops share a fracture direction. Each grove has a loose
   // centre and a mix of size classes, with scrub around the exposed roots.
   let centre,radius,axis;
@@ -979,7 +981,7 @@ function createHorizon(site){
     const x=r*Math.cos(a),z=r*Math.sin(a), base=soil(x,z);
     if(occupied(rocky,x,z,4))continue;
     if(rocky && rand()<.67){
-      const scale=.54+rand()*.9;
+      const scale=.46+rand()*.57;
       const offset=scale*(2.8+rand()*2.2);
       const sx=x+offset*Math.cos(axis), sz=z+offset*Math.sin(axis);
       place(rocks,sx,soil(sx,sz)+.48*scale,sz,4.1*scale,1.8*scale,2.6*scale,axis,.18,'#9c704d');
@@ -1030,15 +1032,7 @@ function createHorizon(site){
     mesh.raycast=()=>{};
     group.add(mesh);
   }
-  const block=new THREE.IcosahedronGeometry(1,2);
-  const pos=block.attributes.position;
-  for(let i=0;i<pos.count;i++){
-    const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
-    const r=Math.pow(x**4+y**4+z**4,-.25)*(.93+.07*Math.sin(4*x+3*y-z));
-    pos.setXYZ(i,r*x,r*(y+.09*x),r*z);
-  }
-  block.computeVertexNormals();
-  scatter(block,rocks,mat);
+  if(rocky)scatter(granite(THREE,1),rocks,stone);
   scatter(new THREE.CylinderGeometry(.58,1,1,6),branches,mat);
   // Vary the crown edge and shade the interior at vertex cost.
   const crown=g.clone(), cp=crown.attributes.position, tone=[];

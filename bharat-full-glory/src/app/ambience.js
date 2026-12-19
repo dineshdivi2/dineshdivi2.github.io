@@ -6,30 +6,32 @@ const emitter = (name, point, range, level, interval, extra = {}) =>
   ({ name, point, range, level, interval, ...extra });
 
 const hampi = [
-  emitter('crowd', [-83, -6, -7], 63, .48, [8, 15]),
-  emitter('crowd', [-38, -6, 13], 56, .40, [9, 17]),
-  emitter('horse', [-30.65, -7.4, -5], 42, .53, [11, 22], { animal: 'horse', day: true }),
-  emitter('elephant', [-35, -4.8, 7], 39, .34, [22, 42], { animal: 'elephant', day: true }),
-  emitter('drum', [-38, -5, 11], 69, .28, [33, 58], { day: true, rate: .74 }),
-  emitter('leaves', [-10, 2, -15], 42, .30, [9, 19]),
-  emitter('bulbul', [-54, -2, -22], 51, .31, [10, 22], { day: true }),
-  emitter('bulbul', [-79, -4, 84], 43, .24, [13, 22], { day: true }),
-  emitter('water', [-76, -10, 82], 22, .39, [6, 14]),
-  emitter('fire', [-31, -5, 10], 20, .30, [5, 12], { night: true }),
-  emitter('drum', [-38, -5, 11], 69, .38, [7, 14], { night: true, still: true, rate: .71 }),
-  emitter('fire', [-11.5, 1, -4], 18, .25, [6, 14], { night: true }),
+  emitter('crowd', [-83, -6, -7], 68, .44, [8, 12], { day: true, early: true, startWindow: 1.5 }),
+  emitter('crowd', [-39, -6, 12], 69, .40, [8, 13], { early: true, startWindow: 1.8 }),
+  emitter('pottery', [-61, -6, 8], 31, .44, [10, 19], { day: true }),
+  emitter('horse', [-30.65, -7.4, -5], 48, .57, [9, 17], { animal: 'horse', day: true }),
+  emitter('elephant', [-35, -4.8, 7], 42, .35, [27, 49], { animal: 'elephant', day: true }),
+  emitter('drum', [-23, -.6, 12], 74, .34, [15, 27], { day: true, rate: .74 }),
+  emitter('leaves', [-10, 2, -15], 61, .32, [5, 10], { early: true, startWindow: .9 }),
+  emitter('bulbul', [-54, -2, -22], 55, .27, [13, 24], { day: true }),
+  emitter('bulbul', [-79, -4, 72], 57, .26, [9, 18], { day: true, early: true }),
+  emitter('water', [-76, -10, 82], 32, .41, [4.5, 8], { early: true, startWindow: .8 }),
+  emitter('fire', [-31, -5, 10], 39, .46, [4.5, 8.5], { night: true, early: true, startWindow: .7 }),
+  emitter('drum', [-38, -5, 11], 75, .40, [5, 11], { night: true, still: true, rate: .71 }),
+  emitter('fire', [-11.5, 1, -4], 30, .38, [5, 10], { night: true, early: true }),
   emitter('bells', [-33, -5, 13], 43, .24, [24, 43], { night: true }),
 ];
 
 const belur = [
-  emitter('crowd', [105, 1, -7], 52, .40, [8, 16]),
-  emitter('crowd', [84, .8, 7], 37, .29, [13, 23]),
+  emitter('crowd', [105, 1, -7], 38, .26, [11, 19], { early: true, startWindow: 1.8 }),
+  emitter('shutter', [98, 1.4, 7], 32, .44, [17, 29]),
+  emitter('shutter', [125, 1.5, -10], 27, .36, [22, 38]),
   emitter('cow', [119, .6, 11], 40, .36, [17, 34]),
-  emitter('bulbul', [86, 4, -13], 51, .40, [9, 17]),
-  emitter('bulbul', [49, 5, -12], 48, .31, [9, 19]),
-  emitter('leaves', [48, 4, -12], 37, .30, [9, 18]),
-  emitter('leaves', [9, 4.5, 17], 39, .27, [10, 20]),
-  emitter('bells', [36.8, 2.2, 12], 45, .47, [18, 36]),
+  emitter('bulbul', [86, 4, -13], 49, .40, [8, 15], { early: true }),
+  emitter('bulbul', [49, 5, -12], 43, .31, [11, 21]),
+  emitter('leaves', [48, 4, -12], 42, .33, [6, 12], { early: true, startWindow: .7 }),
+  emitter('leaves', [9, 4.5, 17], 41, .30, [7, 14], { early: true, startWindow: 1 }),
+  emitter('bells', [36.8, 2.2, 12], 46, .39, [19, 35]),
   emitter('water', [65, -.9, -27], 17, .25, [9, 17]),
 ];
 
@@ -37,6 +39,17 @@ const xyz = point => Array.isArray(point) ? point : [point.x, point.y, point.z];
 const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const between = (min, max) => min + (max - min) * Math.random();
 const unit = n => Math.max(0, Math.min(1, n));
+const edge = (range, metres) => {
+  const fade = unit((range - metres) / (range * .35));
+  return fade * fade * (3 - 2 * fade);
+};
+
+function audibleLevel(def, metres) {
+  // Mirror the panner's inverse falloff for scheduler ranking; the panner
+  // applies it only once. The additional edge taper fades geographic limits.
+  const reference = def.range * .21;
+  return def.level * edge(def.range, metres) * reference / (reference + Math.max(0, metres - reference));
+}
 
 function getPreference() {
   try {
@@ -78,7 +91,7 @@ export function ambience({ siteId, readFrame } = {}) {
   const isBelur = siteId === 'belur-chennakeshava';
   const mobile = window.matchMedia('(pointer: coarse)').matches;
   const voiceLimit = mobile ? 5 : 8;
-  const positions = (isBelur ? belur : hampi).map((source, i) => ({ ...source, due: .2 + i * .18 }));
+  const positions = (isBelur ? belur : hampi).map(source => ({ ...source, due: 0, nearby: false }));
   const sounds = new Map();
   const voices = new Set();
   const preference = getPreference();
@@ -147,10 +160,11 @@ export function ambience({ siteId, readFrame } = {}) {
     else pan.setPosition(...point);
   }
 
-  function stopVoices(kind) {
+  function stopVoices(keep = () => false) {
     for (const voice of voices) {
-      if (kind && voice.kind !== kind) continue;
+      if (voice.ending || keep(voice)) continue;
       const now = ctx.currentTime;
+      voice.ending = true;
       voice.gain.gain.cancelScheduledValues(now);
       voice.gain.gain.setTargetAtTime(0, now, .065);
       voice.source.stop(now + .2);
@@ -166,24 +180,26 @@ export function ambience({ siteId, readFrame } = {}) {
     const now = ctx.currentTime;
     const fixed = typeof def.point === 'function' ? def.point() : point;
     if (!fixed || distance(listener, fixed) >= def.range || (kind === 'step' && now - began > .16)) return;
-    if ([...voices].some(voice => voice.def === def && def.interval)) return;
+    if (def.interval && [...voices].some(voice => voice.def === def && !voice.ending)) return;
     if (voices.size >= voiceLimit) {
-      // Keep nearby Foley and ceremony events ahead of a distant ambience bed.
-      const priority = voice => (voice.kind === 'step' ? 0 : distance(listener, voice.point) / voice.def.level);
-      const quiet = [...voices].filter(voice => !voice.ending).sort((a, b) => priority(b) - priority(a))[0];
-      if (!quiet || (kind === 'ambient' && priority(quiet) <= distance(listener, fixed) / def.level)) return;
+      // Keep nearby Foley and ceremony events ahead of distant landscape sounds.
+      const priority = voice => audibleLevel(voice.def, distance(listener, voice.point));
+      const quiet = [...voices].filter(voice => !voice.ending && voice.kind === 'ambient')
+        .sort((a, b) => priority(a) - priority(b))[0];
+      if (voices.size > voiceLimit || !quiet || (kind === 'ambient' && priority(quiet) * 1.3 >= audibleLevel(def, distance(listener, fixed)))) return;
       quiet.ending = true;
       quiet.source.stop(now + .08);
       quiet.gain.gain.setTargetAtTime(0, now, .018);
-      // Keep the overlap bounded while a voice is fading out.
-      if (voices.size > voiceLimit) return;
     }
 
     const source = ctx.createBufferSource();
     source.buffer = audio;
     source.playbackRate.value = rate;
     const gain = ctx.createGain();
-    let pan;
+    const offset = def.offset ?? between(0, def.startWindow || 0);
+    const duration = Math.min(def.length || audio.duration, audio.duration - offset);
+    const level = def.level * (kind === 'ambient' ? between(.86, 1.12) : 1);
+    let pan, envelope;
     const at = now + delay;
     if (kind === 'step') {
       source.connect(gain);
@@ -201,26 +217,33 @@ export function ambience({ siteId, readFrame } = {}) {
       // Equal-power panning uses much less CPU on handheld head tracking.
       pan.panningModel = mobile ? 'equalpower' : 'HRTF';
       pan.distanceModel = 'inverse';
-      pan.refDistance = Math.max(1, def.range * .16);
+      pan.refDistance = def.range * .21;
       pan.maxDistance = def.range;
-      pan.rolloffFactor = 1.35;
+      pan.rolloffFactor = 1;
       if (pan.positionX) {
         [pan.positionX, pan.positionY, pan.positionZ].forEach((param, i) => { param.value = fixed[i]; });
       } else pan.setPosition(...fixed);
-      source.connect(gain).connect(pan).connect(kind === 'ambient' ? outside : master);
-      gain.gain.value = def.level * unit((def.range - distance(listener, fixed)) / (def.range * .3));
+      envelope = ctx.createGain();
+      const end = at + duration / rate;
+      const fade = def.early ? .24 : .035;
+      envelope.gain.setValueAtTime(0, at);
+      envelope.gain.linearRampToValueAtTime(1, at + fade);
+      envelope.gain.setValueAtTime(1, Math.max(at + fade, end - fade));
+      envelope.gain.linearRampToValueAtTime(0, end);
+      source.connect(envelope).connect(gain).connect(pan).connect(kind === 'ambient' ? outside : master);
+      gain.gain.value = level * edge(def.range, distance(listener, fixed));
     }
 
-    const voice = { source, gain, pan, kind, def, point: fixed };
+    const voice = { source, gain, pan, kind, def, level, point: fixed };
     voices.add(voice);
     source.onended = () => {
       source.disconnect();
       gain.disconnect();
+      envelope?.disconnect();
       pan?.disconnect();
       voices.delete(voice);
     };
-    const offset = def.offset || 0;
-    source.start(at, offset, Math.min(def.length || audio.duration, audio.duration - offset));
+    source.start(at, offset, duration);
   }
 
   function footsteps(eye, moving, floor, now) {
@@ -264,19 +287,24 @@ export function ambience({ siteId, readFrame } = {}) {
     }
   }
 
-  function update() {
+  function update(force = false) {
     if (!active || document.hidden || ctx?.state !== 'running') return;
     const now = ctx.currentTime;
-    if (now - lastUpdate < .065) return;
+    if (!force && now - lastUpdate < .065) return;
     lastUpdate = now;
 
     const frame = readFrame();
     const mode = frame?.mode;
     const scene = !frame?.eye || mode === 'today' ? 'silent' : mode;
-    if (scene !== lastScene) {
+    const changed = scene !== lastScene;
+    if (changed) {
       revision++;
-      stopVoices();
-      positions.forEach((emitter, i) => { emitter.due = now + .08 + i * .16; });
+      // Keep sources shared by both historical periods through the transition.
+      const returnsToPast = lastScene === 'festival' || lastScene === 'glory';
+      const staysInPast = scene === 'festival' || scene === 'glory';
+      stopVoices(voice => returnsToPast && staysInPast && voice.kind === 'ambient'
+        && !voice.def.day && !voice.def.night);
+      positions.forEach(source => { source.due = now; source.nearby = false; });
       lastWalk = lastBeat = undefined;
       lastScene = scene;
       nightStart = now;
@@ -298,7 +326,7 @@ export function ambience({ siteId, readFrame } = {}) {
     if (Math.abs(interior - room) > .012) {
       room = interior;
       outside.frequency.setTargetAtTime(14500 * Math.pow(.087, room), now, .17);
-      outsideGain.gain.setTargetAtTime(1 - .67 * room, now, .18);
+      outsideGain.gain.setTargetAtTime(1 - .80 * room, now, .18);
       wet?.gain.setTargetAtTime(.46 * room, now, .2);
     }
 
@@ -315,14 +343,23 @@ export function ambience({ siteId, readFrame } = {}) {
       const point = voice.kind === 'ceremony' ? ceremonyPoint : xyz(animals?.[voice.def.animal] || voice.def.point);
       voice.point = point;
       place(voice.pan, point, now);
-      voice.gain.gain.setTargetAtTime(voice.def.level * unit((voice.def.range - distance(listener, point)) / (voice.def.range * .3)), now, .18);
+      voice.gain.gain.setTargetAtTime(voice.level * (night && voice.def.name === 'crowd' ? .63 : 1) * edge(voice.def.range, distance(listener, point)), now, .18);
     }
 
-    const near = positions
-      .filter(def => !(night && def.day) && !(!night && def.night) && !(def.still && timeline?.playing))
-      .map(def => ({ def, point: xyz(animals?.[def.animal] || def.point) }))
-      .filter(({ def, point }) => now >= def.due && distance(listener, point) < def.range)
-      .sort((a, b) => distance(listener, a.point) / a.def.level - distance(listener, b.point) / b.def.level);
+    const near = [];
+    for (const def of positions) {
+      const point = xyz(animals?.[def.animal] || def.point);
+      const metres = distance(listener, point);
+      const enabled = !(night && def.day) && !(!night && def.night) && !(def.still && timeline?.playing);
+      // A little hysteresis avoids rescheduling on every frame along the edge.
+      const nearby = enabled && metres < def.range * (def.nearby ? 1 : .92);
+      if (nearby && !def.nearby) {
+        def.due = Math.max(def.due, now + (def.early ? (changed && night ? 0 : between(.12, 1.05)) : between(.8, 4.2)));
+      }
+      def.nearby = nearby;
+      if (nearby && now >= def.due) near.push({ def, point, level: audibleLevel(def, metres) });
+    }
+    near.sort((a, b) => b.level - a.level);
     for (const { def, point } of near.slice(0, 2)) {
       def.due = now + between(...def.interval);
       play(def, point, { rate: def.rate || between(.91, 1.09) });
@@ -348,7 +385,11 @@ export function ambience({ siteId, readFrame } = {}) {
 
   async function toggle() {
     try {
-      if (!ctx) start();
+      if (!ctx) {
+        start();
+        // After opt-in, have the first festival cues ready before the scene changes.
+        if (!isBelur) for (const name of ['fire', 'drum', 'horse']) decoded(name);
+      }
       active = !active;
       preference.muted = !active;
       save();

@@ -264,6 +264,7 @@ async function main() {
   const modes = ui.bindModes((m) => setMode(m));
   let visitTools;
   let selection=0, comparison=null;
+  let soundscape;
   async function setMode(m) {
     visitTools?.stop();
     const ticket=++selection;
@@ -292,6 +293,7 @@ async function main() {
     if((m==='today')!==(stage.mode==='today'))walk.exit();
     stage.setMode(m);
     restoration?.setMode(m);
+    soundscape?.update(true);
     try { history.replaceState(null, '', `#${m}`); } catch { /* file:// or sandboxed */ }
     card?.close();
     card?.refreshLook();
@@ -618,11 +620,12 @@ async function main() {
       setMode(mode);
     }
   });
-  const soundscape = ambience({
+  soundscape = ambience({
     siteId: site.id,
     readFrame() {
       const trackedEye = renderer.xr.isPresenting ? renderer.xr.getCamera().cameras[0] : null;
       const view = trackedEye || camera;
+      if (!trackedEye) camera.updateMatrixWorld();
       audioToSite.copy(stage.monumentRoot.matrixWorld).invert();
       listener.eye.setFromMatrixPosition(view.matrixWorld).applyMatrix4(audioToSite);
       listener.forward.set(0, 0, -1).transformDirection(view.matrixWorld).transformDirection(audioToSite);
@@ -691,8 +694,9 @@ async function main() {
     scan.root.visible = scanAlpha > 0.02;
     restorationMats?.setEnvIntensity(stage.look.env);
     // Restored views get ambient occlusion where the device has room for it (src/app/fx.js).
+    if (!renderer.xr.isPresenting) soundscape?.update();
     if(!visitTools.render())fx.render(ar.presenting || stage.mode === 'today' || !restoration);
-    soundscape?.update();
+    if (renderer.xr.isPresenting) soundscape?.update();
     cues.update(ar.presenting); // after render: in XR, Three updates the camera pose there
     debug?.(dt);
     profile?.after();

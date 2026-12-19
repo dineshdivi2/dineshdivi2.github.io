@@ -1,6 +1,7 @@
 // The street is an illustrative setting. The pavilion pairs and elephants
 // are described by Narasimhachar, but their exact forms are unknown.
 import { groundOffset, BELUR } from '../../../src/restoration/ground.js';
+import { wares } from '../../../src/restoration/wares.js';
 import { belurMats, newGroup } from './court.js';
 
 // Cut each band of the road from the actual triangulated ground, rather than
@@ -78,9 +79,11 @@ export function buildStreet(ctx) {
   // Narrow frontages, shaded platforms and deeper service buildings. Leave
   // breaks between groups for lanes. Each foundation cuts into the hillside.
   function house(x,z,width,side,n,front) {
-    const run = front ? 4.15 : 3.2, rise = 1.28 + .13*(n%4);
+    const loft=front && (n===1 || n===8 || n===11);
+    const recessed=front && (n===4 || n===7 || n===13);
+    const run = front ? 4.15 : 3.2, rise = 1.18 + .21*(n%4);
     // Break the matching ridgelines across the road. Keep the tile module fixed.
-    const h = 2.9 + (n%3)*.21 + .19*Math.sin(.81*x+side);
+    const h = 2.9 + (n%3)*.21 + .19*Math.sin(.81*x+side)+(loft?1.53:recessed?-.23:0);
     const base = .26 + Math.max(...[-1,1].flatMap(i => [-1,1].map(j =>
       groundOffset(BELUR,x+i*width/2,z+j*run))));
     const place = (b,w,y,d,u,v,q,tint) => b.add(box(w,y,d),mat(x+u,base+v,z+side*q),tint);
@@ -88,10 +91,27 @@ export function buildStreet(ctx) {
     const kiln=Math.sin(x*.92+z*1.17);
     const tile = ['#b66746','#98503a','#ab5b39','#98513c'][n%4];
     place(masonry,width,2.6,run*2,0,-1.3,0,'#9d8b75');
-    const face = 1.7-run;
+    const face = (recessed?2.14:1.7)-run;
     if(front) {
       // A returned lime wall with shaded reveals, recessed doors and shutters.
-      place(lime,width-.16,h+.14,run*2-2-.63,0,(h+.14)/2,1.015,wall);
+      const back=run-.3;
+      place(lime,width-.16,h+.14,back-face-.63,0,(h+.14)/2,(back+face+.63)/2,wall);
+      if(loft){
+        // A shaded upper gallery, with screens between bearing posts.
+        const y=2.82;
+        place(wood,width,.19,1.94,0,y,.91-run,'#c49164');
+        place(wood,width+.17,.21,.17,0,y-.04,.05-run,'#9e6c49');
+        place(wood,width-.55,.11,.1,0,y+.83,.35-run,'#d7a06d');
+        for(let i=-2;i<=2;i++){
+          const dx=i*(width-.72)/4;
+          place(wood,.12,h-y,.13,dx,(h+y)/2,.35-run,'#dda06c');
+          place(wood,.28,.18,.23,dx,h-.16,.35-run,'#e6b678');
+          if(i<2){
+            place(wood,(width-.72)/4-.13,h-y-.38,.072,dx+(width-.72)/8,(h+y)/2,face-.05,'#38241e');
+            for(let j=1;j<=5;j++)place(wood,.051,.78,.069,dx+j*(width-.72)/24,y+.44,.35-run,'#d3985a');
+          }
+        }
+      }
       const edge=width/2-.08,mid=width*.29;
       place(lime,2*edge,h+.14-2.36,.63,0,(h+.14+2.36)/2,face+.315,wall);
       for(const d of [-1,1]){
@@ -113,7 +133,7 @@ export function buildStreet(ctx) {
         place(wood,.077,.088,.072,d*.131,1.02,face+.285,'#8e6847');
         for(const t of [-1,1]){
           place(wood,.076,1.14,.32,d*mid+t*.508,1.535,face+.11,'#906041');
-          const theta=.38+Math.abs(Math.sin(n+d+t))*.89;
+          const theta=recessed?.055:.38+Math.abs(Math.sin(n+d+t))*.89;
           wood.add(box(.46,1.03,.046),mat(x+d*mid+t*(.52+.23*Math.cos(theta)),base+1.537,
             z+side*(face-.091-.23*Math.sin(theta)),0,side*t*theta),t===1?'#aa7448':'#966343');
         }
@@ -137,7 +157,13 @@ export function buildStreet(ctx) {
       place(wood,.15,h,.15,s*(width/2-.36),h/2,.35-run,'#dbb380');
       if (front) {
         for (let i=-2; i<=2; i++) place(wood,.043,1.01,.06,s*width*.29+i*.17,1.52,face-.1,'#d2a679');
-        place(masonry,1.65,1.4,.37,0,-.7-(s+3)*.08,-run-(s+2)*.185,'#baa994');
+        // Keep the last tread embedded even on the steep gateway ramp.
+        if(s===1){
+          const drop=base-pathY(x,z-side*(run+1));
+          const count=Math.max(2,Math.min(6,Math.ceil(drop/.184)));
+          for(let j=0;j<count;j++)
+            place(masonry,1.66+.037*j,1.6,.312,0,-.8-drop*(j+1)/(count+1),-run-.154-.312*j,'#baa994');
+        }
       }
     }
     if(front) {
@@ -154,7 +180,8 @@ export function buildStreet(ctx) {
       // An open shop bay beside the door. The cloth hangs on a pair of
       // bamboo spars with a central belly and a short, rippling valance.
       const u=(n%2?1:-1)*1.27;
-      const reach=2.02, span=2.73, drop=h-.28-2.04;
+      const anchor=loft?2.72:h-.28;
+      const reach=2.02, span=2.73, drop=anchor-2.04;
       const tint=['#b45236','#d9b165','#596a81','#b77b50'][n%4];
       const sheet=new THREE.PlaneGeometry(1,1,20,9);
       const pp=sheet.attributes.position;
@@ -162,14 +189,14 @@ export function buildStreet(ctx) {
         const a=i/20, t=Math.min(1,j/8);
         const belly=Math.sin(Math.PI*a), wave=Math.sin(a*10*Math.PI+.6*t);
         pp.setXYZ(j*21+i,x+u+side*(a-.5)*span,
-          base+h-.28-t*drop-.155*belly*Math.sin(t*2.82)+.029*wave-(j===9?.19+.03*wave:0),
+          base+anchor-t*drop-.155*belly*Math.sin(t*2.82)+.029*wave-(j===9?.19+.03*wave:0),
           z-side*(run-.35+reach*t+(j===9?.04*wave:0)));
       }
       sheet.computeVertexNormals();
       awnings.add(sheet,null,tint,'raw');
       for(const e of [-1,1]){
         const xx=x+u+e*span/2, zz=z-side*(run-.35+reach);
-        wood.add(segment(xx,base+h-.28,z-side*(run-.35),xx,base+2.04,zz,.035,.032,6),null,'#edc998');
+        wood.add(segment(xx,base+anchor,z-side*(run-.35),xx,base+2.04,zz,.035,.032,6),null,'#edc998');
         wood.add(segment(xx,pathY(xx,zz),zz,xx,base+2.1,zz,.048,.032,7),null,'#e5be8a');
       }
       place(wood,span+.15,.062,.07,u,2.005,.35-run-reach,'#eaca91');
@@ -177,18 +204,20 @@ export function buildStreet(ctx) {
       for(const k of [-1,1])for(const j of [-1,1])
         place(wood,.09,.66,.09,u+k*.92,.33,q+j*.27,'#76482b');
       place(wood,2.14,.09,.73,u,.68,q,'#c28d62');
-      for(let i=-2;i<=2;i++){
-        const scale=.87+.36*Math.sin(x+i*1.8);
-        const jar=kit.lathe([[.083,0],[.137,.04],[.175,.16],[.158,.223],
-          [.08,.29],[.077,.317],[.096,.339],[.088,.356],[.063,.35],[.066,.263],[0,.19]],12);
-        const bowl=kit.lathe([[.088,0],[.13,.02],[.178,.107],[.174,.122],[.153,.122],[.106,.042],[0,.032]],12);
-        earthenware.add(n%2?jar:bowl,mat(x+u+i*.39,base+.725,z+side*(q+.07*Math.sin(i)),0,0,0,1,scale,1),i%2?'#c06741':'#e5ad74');
+      const trade={0:'flowers',2:'textiles',3:'produce',5:'pottery',6:'produce',8:'textiles',9:'flowers'}[n];
+      const rail=anchor-.26;
+      for(const d of [-1,1]){
+        place(wood,.058,.39,.061,u+d*1.29,rail+.165,q-.39,'#f5cd8f');
+        place(wood,1.94,.103,.066,u,.47,q+d*.27,'#ad7045');
       }
+      place(wood,2.74,.063,.064,u,rail,q-.39,'#deb783');
+      const stall=wares(THREE,kit,wood,awnings,earthenware,x+u,base+.725,z+side*q,side);
+      stall.display(trade,rail-.725);
       // Stack smaller nested bowls in the recess, and rolled lengths
       // of woven cloth tied at the ends in the alternate bays.
       const end=u<0?1:-1;
       const shelf=end*(width*.29);
-      if(n%3===0){
+      if(trade==='textiles' || trade==='flowers'){
         for(let j=0;j<4;j++)for(let k=0;k<3-j;k++){
           const z0=z+side*(face-.37-.232*(k+j*.5));
           const yy=base+.115+j*.207;
@@ -200,6 +229,10 @@ export function buildStreet(ctx) {
             goods.add(kit.torus(.117,.008,4,12),mat(x+shelf+t*.398,yy,z0,0,Math.PI/2),'#eed79d');
           }
         }
+      }else if(trade==='produce'){
+        const stock=wares(THREE,kit,wood,awnings,earthenware,x+shelf,base,z+side*(face-.63),side);
+        stock.basket(-.38,0,.35,'#878439',false);
+        stock.basket(.38,0,.32,'#dfac58',false);
       }else{
         for(let j=0;j<3;j++)for(let k=0;k<3+(n+j)%3;k++){
           const bowl=kit.lathe([[.093,0],[.13,.038],[.191,.142],[.193,.168],[.17,.17],[.09,.042],[0,.038]],14);
@@ -211,7 +244,17 @@ export function buildStreet(ctx) {
       shared.streetPeople.push({x:x+u,y:base,z:z+side*(q+.80),side,
         customerY:pathY(x+u+.32,customerZ)+.023,customerZ});
     }
-    const r = run+.23;
+    if(recessed){
+      // Timber yard. Long planks stored off the wet paving, woven mat
+      // pulled halfway down on one side of the deeper working porch.
+      const u=(n%2?1:-1)*width*.27;
+      for(const d of [-1,1])place(wood,.13,.2,.84,u+d*.56,.1,.81-run,'#b58255');
+      for(let k=0;k<6;k++)place(wood,1.78+.16*Math.sin(k),.073,.68,u+.07*Math.sin(3*k),
+        .24+k*.087,.8-run,k%2?'#f2c283':'#d9af83');
+      for(let k=0;k<13;k++)place(wood,1.87,.083,.034,u,h-.206-k*.089,.35-run,k%3?'#f7d4a2':'#ce9f75');
+      for(const d of [-1,1])place(wood,.04,1.26,.075,u+d*.6,h-.68,.35-run,'#825530');
+    }
+    const r = run+.23+(recessed?.31:loft?.18:0);
     if(front){
       // A sloping rafter seat projects beyond the supporting plate.
       const angle=Math.atan2(rise,r), length=Math.hypot(r,rise);

@@ -1,6 +1,7 @@
 // A designed middle distance between the local scan apron and the distant
 // sky mesh. No reconstructed building or surviving survey point is moved.
 import { districts, occupied } from './settlements.js';
+import { outcrops } from './granite.js';
 import { samples } from './ground-samples.js';
 import { HAMPI, BELUR, groundOffset } from './ground.js';
 
@@ -11,14 +12,14 @@ const turn = 2 * Math.PI;
 // A small opaque cutout made from radiating sprays. Mipmaps average
 // coverage at distance. A solid core keeps light from leaking through.
 function leafSprays(T) {
-  const n=128, rgba=new Uint8Array(n*n*4);
+  const n=192, rgba=new Uint8Array(n*n*4);
   let seed=841;
   const next=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
-  for(let k=0;k<134;k++){
-    const a=k*2.39996, r=Math.sqrt(next())*51;
-    const x=64+r*cos(a), y=64+r*sin(a), shade=.45+.28*next()+.34*y/n;
+  for(let k=0;k<228;k++){
+    const a=k*2.39996, r=Math.sqrt(next())*(72+6*cos(a*5)+6*sin(a*7));
+    const x=96+r*cos(a), y=96+r*sin(a), shade=.56+.25*next()+.34*y/n;
     for(let i=0;i<18;i++){
-      const b=a+2.4*i, radius=next()*12;
+      const b=a+2.4*i, radius=next()*13;
       const cx=Math.round(x+radius*cos(b)),cy=Math.round(y+radius*sin(b));
       const v=min(255,Math.round((190+next()*70)*shade));
       for(let j=-2;j<=2;j++)for(let l=-2;l<=2;l++){
@@ -36,16 +37,16 @@ function leafSprays(T) {
   map.minFilter=T.LinearMipmapLinearFilter;
   map.magFilter=T.LinearFilter;
   map.needsUpdate=true;
-  const material=new T.MeshStandardMaterial({map,alphaTest:.38,side:T.DoubleSide,roughness:.94});
+  const material=new T.MeshStandardMaterial({map,alphaTest:.33,side:T.DoubleSide,roughness:.94});
   material.name='restoration foliage';
   const points=[],uv=[],normals=[];
   for(let k=0;k<4;k++){
     const a=k*2.4;
     for(const [i,j] of [[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]]){
-      const v=new T.Vector3(i*1.34,j*1.29,.31).applyAxisAngle(new T.Vector3(1,0,0),k===3?1.48:(k-1)*.39);
+      const v=new T.Vector3(i*1.2,j*1.15,.23).applyAxisAngle(new T.Vector3(1,0,0),k===3?1.48:(k-1)*.39);
       v.applyAxisAngle(new T.Vector3(0,1,0),a);
       points.push(...v.toArray());
-      normals.push(...v.normalize().toArray());
+      normals.push(...v.setY(v.y+.46).normalize().toArray());
       uv.push((i+1)/2,(j+1)/2);
     }
   }
@@ -67,6 +68,15 @@ export function buildLandscape({ THREE: T, kit, mats, L }) {
   // Signed clearance from paths, waterworks and settlement blocks. Leave
   // room for the complete sample kernel plus the diagonal of one grid cell.
   const points = samples[dry ? HAMPI : BELUR];
+  // Kitchen gardens behind the back lanes. Cultivated strips follow the
+  // same terrain vertices as the surrounding banks, with a narrow dirt path.
+  function garden(x,z) {
+    if(dry)return 0;
+    if(x>=-66 && x<=9 && z>=-126 && z<=-90)return 1;
+    if(x>=-66 && x<=45 && z>=123 && z<=138)return 2;
+    if(x>=-126 && x<=-111 && z>=-63 && z<=72)return 3;
+    return 0;
+  }
   function clearance(x,z) {
     const court = dry ? max(-x-161, x-42, -z-49, z-107)
       : min(max(-x-66, x-84, -z-45, z-78), max(-x+68, x-157, -z-41, z-55));
@@ -110,6 +120,15 @@ export function buildLandscape({ THREE: T, kit, mats, L }) {
     tint.multiplyScalar(.82+.29*wave+.08*rand()-.12*swale);
     // Match the exposed soil colour at the ground intersection.
     tint.lerp(new T.Color(0xffffff),1-smooth(y,-.08,1.45));
+    const plot=garden(x,z);
+    if(plot && y>0){
+      const u=plot===3 ? z : x, v=plot===3 ? x : z;
+      const strip=Math.floor((u+177+1.9*sin(v*.16))/24);
+      const furrow=.86+.12*cos(v*Math.PI/3);
+      const bank=Math.abs(u+177-strip*24)<2 || (plot===1 && z===-108);
+      const patch=bank?'#e3c393':['#91a544','#718b36','#adab53','#79913a'][strip%4];
+      tint.lerp(new T.Color(patch).multiplyScalar(furrow),.92*smooth(y,0,.64));
+    }
     colours.push(tint.r,tint.g,tint.b);
     uv.push(x+1.8*cos(.03*z), -z+2.7*sin(.051*x));
     if (i && j) {
@@ -140,7 +159,7 @@ export function buildLandscape({ THREE: T, kit, mats, L }) {
     return y>.12 ? base+y : null;
   }
 
-  const rocks = [], crowns = [], stems = [], trunks=[];
+  const crowns = [], stems = [], trunks=[];
   function limb(x,y,z,dx,dy,dz,r) {
     const v=new T.Vector3(dx,dy,dz), length=v.length();
     const q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());
@@ -150,28 +169,7 @@ export function buildLandscape({ THREE: T, kit, mats, L }) {
   function place(batch, colour, ...args) {
     batch.push([kit.mat(...args), new T.Color(colour).multiplyScalar(.78+.4*rand())]);
   }
-  // A common joint direction per outcrop. Smaller talus pieces erode the
-  // line where each pile meets the slope. The blocks have rounded corners.
-  if (dry) for (let i=0; i<42; i++) {
-    const a = turn*rand(), r = 82+69*rand(), axis = 1.14+.56*sin(3*a);
-    const cx = r*cos(a), cz = r*sin(a);
-    for (let j=0; j<11; j++) {
-      const u = (rand()-.5)*31, v = (rand()-.5)*17;
-      const x = cx+u*cos(axis)-v*sin(axis), z = cz+u*sin(axis)+v*cos(axis);
-      const y = soil(x,z);
-      if (y===null) continue;
-      const scale = (.58+rand()*3.7)*(1.25-Math.abs(v)/12);
-      const layers = scale>2.4 ? 2+Math.floor(2*rand()) : 1;
-      let top = y-scale*.53;
-      for (let k=0; k<layers; k++) {
-        const s = scale*(1-.18*k), h = s*(.48+.4*rand());
-        place(rocks, rand()<.35 ? '#996443' : '#cf9366',
-          x+.22*s*sin(k),top+h,z+.14*s*cos(k),.14*rand(),-axis+.26*rand(),.19*rand()-.1,
-          s*1.44,h,s);
-        top += h*1.76;
-      }
-    }
-  }
+  const rock=dry ? outcrops(T,kit,mats,soil) : null;
   // Uneven groves interspersed with ground-hugging scrub. Cluster crown
   // lobes around the branch tips, with lighter foliage above.
   for (let i=0; i<(dry ? 52 : 104); i++) {
@@ -179,7 +177,7 @@ export function buildLandscape({ THREE: T, kit, mats, L }) {
     for (let j=0; j<10; j++) {
       const x = r*cos(a)+rand()*29-14.5, z = r*sin(a)+rand()*29-14.5;
       const y = soil(x,z);
-      if (y===null) continue;
+      if (y===null || garden(x,z)) continue;
       const s = .46+rand()*(dry ? .65 : 1.06);
       if (rand()<(dry ? .78 : .54)) {
         place(crowns,dry ? '#85803b' : '#647e32',x,y+s*.36,z,0,a+j,.15,2.1*s,s,1.42*s);
@@ -236,7 +234,7 @@ export function buildLandscape({ THREE: T, kit, mats, L }) {
   // Use a distinct normal on the reverse of each leaf.
   frond.computeVertexNormals();
   const clusters=dry ? [[-147,25],[-112,27],[-81,38],[-103,84],[-146,63],[-120,89],[-35,51],[10,50],[-152,-30],[-72,-30]]
-    : [[81,10],[81,-8],[105,21],[105,-20],[128,23],[128,-17],[95,42],[110,-34],[145,43],[-71,28],[48,84],[-33,-54],[24,-55],[65,86]];
+    : [[81,10],[81,-8],[106.85,21],[106.85,-20],[138.45,23],[130.9,-17],[95,42],[110,-34],[145,43],[-71,28],[48,84],[-33,-54],[24,-55],[65,86]];
   for(const [cx,cz] of clusters){
     // Break up the regular files of three around the dry court. Keep
     // the street edges and the approach to the hall free of trunks.
@@ -256,28 +254,39 @@ export function buildLandscape({ THREE: T, kit, mats, L }) {
       }
     }
   }
+  // Frame the Belur gateway with shade from the verges and side lanes.
+  // Leave both the cartway and the roofline down the middle unobstructed.
+  if(!dry){
+    const shadows=[];
+    for(const [x,offset,s] of [[79,11.9,.94],[81,-12.4,.72],[106.85,12.4,1.02],
+      [106.85,-17.4,.77],[130.9,-10,1],[138.45,14,.88],[152,-8.7,1.1],[154,12.3,.86]]){
+      const z=L.gate.cz+offset,y=base+groundOffset(BELUR,x,z);
+      const dx=.73*s*sin(x),dz=-Math.sign(offset)*.62*s;
+      const fork=y+3.82*s;
+      limb(x,y-.51,z,dx,fork-y+.51,dz,.52*s);
+      for(let k=0;k<8;k++){
+        const a=x+2.4*k+.33*rand(),spread=s*(k===0?.65:3.36+1.47*rand());
+        const rise=s*(k===0?6.9:2.61+rand()*2.53);
+        const mx=x+dx+.51*spread*cos(a+.28),my=fork+.53*rise,mz=z+dz+.51*spread*sin(a+.28);
+        limb(x+dx,fork-.08,z+dz,mx-x-dx,my-fork+.08,mz-z-dz,.25*s);
+        for(let j=-1;j<=1;j++){
+          const b=a+.39*j,ex=x+dx+spread*cos(b),ey=fork+rise+s*(rand()-.5)*1.44,ez=z+dz+spread*sin(b);
+          limb(mx,my,mz,ex-mx,ey-my,ez-mz,.13*s);
+          const w=s*(1.55+rand()*.95);
+          place(crowns,j===0?'#4b682c':'#617f33',ex,ey,ez,.14,b,.27*rand(),w,.76*w,w);
+          place(crowns,k===0?'#92a54f':'#809848',ex+.54*s*cos(b),ey+.85*s,ez+.5*s*sin(b),
+            .11,b+1,.21,w*.74,.54*w,w*.68);
+        }
+      }
+      shadows.push(kit.mat(x,y+.02,z,0,0,0,12*s,1,12*s));
+    }
+    kit.contact(group,shadows,1,1);
+  }
   scatter(palms,frond,mats.foliage);
   function scatter(batch, shape, material) {
     if (!batch.length) return;
     const geo = kit.builder().add(shape).build();
     group.add(kit.instanced(geo,material,id,batch.map(v=>v[0]),batch.map(v=>v[1])));
-  }
-  let rock;
-  if (rocks.length) {
-    rock = new T.IcosahedronGeometry(1,1);
-    const p = rock.attributes.position;
-    for (let i=0; i<p.count; i++) {
-      const x=p.getX(i), y=p.getY(i), z=p.getZ(i);
-      const scale = (1+.103*sin(5*x+4*z-3*y)+.08*y*x)/Math.pow(x**4+y**4+z**4,.25);
-      p.setXYZ(i,x*scale+.13*y,Math.max(-.93,y*scale+.11*x),z*scale-.08*y);
-    }
-    // Preserve rounded normal transitions on weathered outcrops.
-    for(let i=0;i<p.count;i++){
-      const normal=new T.Vector3(p.getX(i),p.getY(i),p.getZ(i));
-      normal.set(normal.x**3,normal.y**3,normal.z**3).normalize();
-      rock.attributes.normal.setXYZ(i,...normal.toArray());
-    }
-    scatter(rocks,rock,mats.earth);
   }
   scatter(stems,new T.CylinderGeometry(.54,1,1,5,1,true),mats.timber);
   // Flat-bottomed, lobed growth with coherent light across adjacent facets.
@@ -286,8 +295,9 @@ export function buildLandscape({ THREE: T, kit, mats, L }) {
   for(let i=0;i<cp.count;i++){
     const x=cp.getX(i),y=cp.getY(i),z=cp.getZ(i);
     const k=1+.16*sin(8*x+5*z)*cos(7*y-3*z)+.09*cos(11*z+6*y);
-    cp.setXYZ(i,.78*k*x,.79*k*y*(y<0?.68:1),.8*k*z);
+    cp.setXYZ(i,.65*k*x,.63*k*y*(y<0?.68:1),.66*k*z);
   }
+  crown.computeVertexNormals();
   scatter(crowns,crown,mats.foliage);
   const sprays=leafSprays(T);
   group.add(kit.instanced(sprays.geo,sprays.material,id,crowns.map(c=>c[0]),crowns.map(c=>c[1])));
@@ -303,6 +313,24 @@ export function buildLandscape({ THREE: T, kit, mats, L }) {
   }
   bark.computeVertexNormals();
   scatter(trunks,bark,mats.timber);
+  // Lanes use the same leaf clusters on a simpler forked silhouette.
+  // Branches start below the trunk tip and meet each crown at its centre.
+  sprays.core=crown;
+  sprays.grove=(x,y,z,s,h,foliage,leaves,trunk)=>{
+    const near=hypot(x,z)<214, spread=(2.38+.53*sin(x+z))*s;
+    const count=near?6:4;
+    for(let j=0;j<count;j++){
+      const a=j*2.4+x+.41*sin(j*z),r=j===0?0:spread*(.74+.27*cos(j*x+z));
+      const w=spread*(.95+.22*sin(j+z)+.1*cos(x)),dy=(j===0?.78:-.56+.9*sin(a))*s;
+      const px=x+r*cos(a),pz=z+r*sin(a),py=y+h+dy;
+      const rise=.44*h+dy;
+      if(j && near)
+        trunk('#69513f',(x+px)/2,py-rise/2,(z+pz)/2,.15*s,hypot(r,rise)+.13,.15*s,-a,-Math.atan2(r,rise));
+      const args=[j===0?(dry?'#878642':'#779340'):dry?'#696f37':'#4a682e',px,py,pz,w,w*.76,w*.95,a,.18*sin(z+a)];
+      foliage(...args);
+      if(near)leaves(...args);
+    }
+  };
   group.add(districts(T,kit,mats,dry,base,rock,sprays));
   return group;
 }

@@ -1,6 +1,7 @@
 // ASI Hampi Circle, Royal Enclosure, structures 2 and 14–16.
 // Model coordinates follow the plan's topology, not registered survey points.
 import {tankWater} from '../../../src/restoration/engine.js';
+import { wares } from '../../../src/restoration/wares.js';
 import { person } from '../../../src/restoration/figures.js';
 import { newGroup } from './architecture.js';
 
@@ -269,6 +270,29 @@ export function buildRoyalCentre(ctx){
         panel.computeVertexNormals();
         shades.add(panel,at(0,0,0),tint);
       }
+    }
+    // Stores at the back of the shade, behind the waiting figures.
+    // Lash the upper spar onto the two uprights. Stock stays under cover.
+    const rack=x-d*width*.25;
+    const stock=wares(THREE,kit,wood,shades,pots,rack,datum+.55,front+d*2.69,d);
+    for(const j of [-1,1]){
+      block(wood,rack+j*.91,0,front+d*2.69,.12,.51,.72,'#c18d55');
+      block(wood,rack+j*.91,0,front+d*2.96,.098,2.63,.098,'#e9bd74');
+    }
+    block(wood,rack,2.54,front+d*2.96,2.26,.073,.101,'#ffdfac');
+    block(wood,rack,.475,front+d*2.69,2.31,.075,.83,'#d59867');
+    if(d<0){
+      for(let j=-1;j<=1;j++){
+        stock.stack(j*.69,0,j+1);
+        stock.drape(j*.69,.27,2.03,1.24+.12*j,.63,j+2);
+      }
+    }else{
+      stock.display('produce',2);
+      for(let i=0;i<3;i++)stock.garland(-1.08+.72*i,-.36+.72*i,2.03,.55+.24*(i%2),.27,i%2);
+    }
+    const frontRack=wares(THREE,kit,wood,shades,pots,x,datum,front,d);
+    for(const k of [-1,1]){
+      frontRack.garland(k*.07,k*(width/2-.07),2.59,.51+.093*d*k,0,d>0?1:0);
     }
     const bench=x+d*1.78;
     block(stone,bench,-.04,front+d*1.5,2.1,.44,.86,'#a28b76');

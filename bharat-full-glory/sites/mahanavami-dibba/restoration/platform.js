@@ -494,7 +494,7 @@ export function buildArenaEnclosure(ctx) {
       const x = cx + Math.sign(bx-ax)*(len-ends*half)*(t-.5);
       const z = cz + endBias*half/2 + Math.sign(bz-az)*(len-ends*half)*(t-.5);
       merlons.push(mat(x, wallTop + 0.3, z, 0, ry, 0));
-      if (k % 2 === 0) lamps.push({ x, y: wallTop + 0.72, z });
+      if (k % 2 === 0) lamps.push({ x, y: wallTop + 0.72, z, yaw: ry });
     }
   }
   const gz0 = E.gateZ - E.gateW / 2 - 2.2;
@@ -527,7 +527,7 @@ export function buildArenaEnclosure(ctx) {
   for (let k = 0; k < 9; k++) {
     const z = E.gateZ - span / 2 + (k + 0.5) * (span / 9);
     for (const dx of [-gateD / 2 - 0.1, gateD / 2 + 0.1]) merlons.push(mat(E.x0 + dx, upY + upH + 0.6, z, 0, Math.PI / 2, 0));
-    if (k % 2 === 0) lamps.push({ x: E.x0 - gateD / 2 - 0.1, y: upY + upH + 1.02, z }, { x: E.x0 + gateD / 2 + 0.1, y: upY + upH + 1.02, z });
+    if (k % 2 === 0) lamps.push({ x: E.x0 - gateD / 2 - 0.1, y: upY + upH + 1.02, z, yaw: Math.PI / 2 }, { x: E.x0 + gateD / 2 + 0.1, y: upY + upH + 1.02, z, yaw: Math.PI / 2 });
   }
 
   // Low verandahs along the north and south walls: a plinth, a row of timber
@@ -696,6 +696,36 @@ export function buildArenaEnclosure(ctx) {
   const flames = kit.instanced(flameGeo, mats.flame, id, items.map((f) => mat(f.x, f.y, f.z, 0, 0, 0, f.s, f.s * 2, f.s)));
   ctx.shared.battlementWicks=items;
   night.add(flames);
+  // Warm the cap and exposed faces under each wick in one instanced draw.
+  const size = 32;
+  const pixels = new Uint8Array(size * size * 4);
+  for (let i = 0; i < size * size; i++) {
+    const u = 2 * (i % size + .5) / size - 1;
+    const v = 2 * (Math.floor(i / size) + .5) / size - 1;
+    pixels.set([255, 255, 255, Math.round(156 * Math.max(0, 1 - u*u - v*v)**2)], 4 * i);
+  }
+  const falloff = new THREE.DataTexture(pixels, size, size);
+  falloff.minFilter = falloff.magFilter = THREE.LinearFilter;
+  falloff.needsUpdate = true;
+  const pools = [];
+  for (const {x, y, z, yaw} of lamps) {
+    const capY = y - .12;
+    const matrix = mat(x, capY + .003, z, 0, yaw);
+    matrix.multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2));
+    matrix.scale(new THREE.Vector3(.59, E.wallT - .01, 1));
+    pools.push(matrix);
+    for (const side of [-1, 1]) {
+      const depth = side * (E.wallT / 2 + .003);
+      pools.push(mat(x + depth * Math.sin(yaw), capY - .148, z + depth * Math.cos(yaw),
+        0, yaw + (side < 0 ? Math.PI : 0), 0, .58, .289, 1));
+    }
+  }
+  const spill = kit.instanced(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({
+    map: falloff, color: '#ff9b49', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+  }), id, pools);
+  spill.userData.decoration = true;
+  spill.raycast = () => {};
+  night.add(spill);
   ctx.anim.flames.push({ mesh: flames, items });
   g.add(night);
   return g;

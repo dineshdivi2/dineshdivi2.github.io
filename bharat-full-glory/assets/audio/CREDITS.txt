@@ -47,6 +47,14 @@ https://freesound.org/people/Ornery/sounds/233345/
 leaves.mp3 — Leaves_Rustling_Edited.wav, AmberdeMeillon. CC0 1.0.
 https://freesound.org/people/AmberdeMeillon/sounds/443065/
 
+pottery.mp3 — Ceramic clank and sliding over wooden table.wav, kessir.
+CC0 1.0. Cropped, filtered mono excerpt for Hampi market activity.
+https://freesound.org/people/kessir/sounds/264757/
+
+shutter.mp3 — Sliding wooden shutter with a clunk.wav, ross_sinc.
+CC0 1.0. Cropped, filtered mono excerpt for Belur street activity.
+https://freesound.org/people/ross_sinc/sounds/444793/
+
 stone.mp3 — Footsteps - Stone, Rock, Concrete, Cement, SecureSubset. CC0 1.0.
 https://freesound.org/people/SecureSubset/sounds/813622/
 
