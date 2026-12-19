@@ -1,5 +1,6 @@
 // A designed middle distance between the local scan apron and the distant
 // sky mesh. No reconstructed building or surviving survey point is moved.
+import { districts, occupied } from './settlements.js';
 import { samples } from './ground-samples.js';
 import { HAMPI, BELUR, groundOffset } from './ground.js';
 
@@ -89,7 +90,8 @@ export function buildLandscape({ THREE: T, kit, mats, L }) {
     const r = hypot(x,z);
     const margin = clearance(x,z);
     const near = smooth(margin,5,33);
-    const blend = near * (1-smooth(r,149,178));
+    const grade = occupied(dry,x,z) ? 0 : occupied(dry,x,z,4) ? .14 : occupied(dry,x,z,8) ? .45 : 1;
+    const blend = grade * near * (1-smooth(r,149,178));
     const wave = .47 + .21*sin(.074*x-.031*z+.8*cos(.07*z))
       + .18*cos(.12*z+.055*x) + .09*sin(.19*x+.13*z) + .05*cos(.41*z-.28*x);
     const spur = .5+.5*cos(.062*x+.039*z+1.6*sin(.055*z));
@@ -127,7 +129,7 @@ export function buildLandscape({ THREE: T, kit, mats, L }) {
   // Place the roots and stone footings on the rendered triangles, not the
   // smooth function between vertices. Reject the feathered edge of the mesh.
   function soil(x,z) {
-    if (hypot(x,z)>159) return null;
+    if (hypot(x,z)>159 || occupied(dry,x,z,3)) return null;
     const a = x/step+half, b = z/step+half;
     const k = Math.floor(b)*n+Math.floor(a);
     if (min(clear[k],clear[k+1],clear[k+n],clear[k+n+1])<10) return null;
@@ -260,8 +262,9 @@ export function buildLandscape({ THREE: T, kit, mats, L }) {
     const geo = kit.builder().add(shape).build();
     group.add(kit.instanced(geo,material,id,batch.map(v=>v[0]),batch.map(v=>v[1])));
   }
+  let rock;
   if (rocks.length) {
-    const rock = new T.IcosahedronGeometry(1,1);
+    rock = new T.IcosahedronGeometry(1,1);
     const p = rock.attributes.position;
     for (let i=0; i<p.count; i++) {
       const x=p.getX(i), y=p.getY(i), z=p.getZ(i);
@@ -300,5 +303,6 @@ export function buildLandscape({ THREE: T, kit, mats, L }) {
   }
   bark.computeVertexNormals();
   scatter(trunks,bark,mats.timber);
+  group.add(districts(T,kit,mats,dry,base,rock,sprays));
   return group;
 }

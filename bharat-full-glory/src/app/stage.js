@@ -5,7 +5,7 @@
 // tint multiplier (see scan.js), not by scene lights. The restoration uses lit materials, so the
 // stage still provides a sun (DirectionalLight) and sky fill (HemisphereLight), plus tone mapping and
 // exposure that only affect lit, tone-mapped materials.
-import { grids } from './regional-heights.js';
+import { regionalRise, occupied } from '../restoration/settlements.js';
 import { weatherSurface } from './materials.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -18,13 +18,13 @@ export const LOOKS = {
     exposure: 1.0, scanTint: [1, 1, 1], scanAlpha: 1, stars: 0, env: 1,
   },
   glory: {
-    zenith: '#346ca2', horizon: '#ffedcf', fog: '#ded9ce',
+    zenith: '#376d9a', horizon: '#fff1d7', fog: '#dfd6c7',
     sun: '#ffe0b0', sunI: 2.9, hemiSky: '#cfe0ff', hemiGround: '#8f6f48', hemiI: 1.3,
     exposure: 1.0, scanTint: [1.0, 0.97, 0.91], scanAlpha: 0, stars: 0, env: 1,
   },
   festival: {
-    zenith: '#03050c', horizon: '#1b1830', fog: '#0e0d1a',
-    sun: '#a9bcff', sunI: 0.48, hemiSky: '#acbde5', hemiGround: '#806351', hemiI: 0.49,
+    zenith: '#04091a', horizon: '#463347', fog: '#292741',
+    sun: '#98b2fb', sunI: 0.39, hemiSky: '#a3b8ed', hemiGround: '#937462', hemiI: 0.47,
     exposure: 1.19, scanTint: [0.1, 0.115, 0.18], scanAlpha: 0, stars: 1, env: 0.15,
   },
 };
@@ -113,9 +113,11 @@ function cloudSheet() {
   return tex;
 }
 
-function makeSky() {
+function makeSky(east) {
   const uniforms = {
     uCloud: { value: cloudSheet() },
+    uWind: { value: 0 },
+    uMoisture: { value: east ? 1 : 0 },
     uZenith: { value: new THREE.Color() },
     uHorizon: { value: new THREE.Color() },
     uMist: { value: new THREE.Color() },
@@ -139,7 +141,7 @@ function makeSky() {
       uniform sampler2D uCloud;
       uniform vec3 uZenith;
       uniform vec3 uHorizon, uMist, uSolar;
-      uniform float uPeriod, uDay;
+      uniform float uPeriod, uDay, uWind, uMoisture;
       varying vec3 vDir;
       float hashSky(vec2 p){ return fract(sin(dot(p,vec2(41.3,281.8)))*3843.31); }
       float skyNoise(vec2 uv){
@@ -156,19 +158,32 @@ function makeSky() {
         if (uPeriod > 0.) {
           // Match the ground fog at grazing angles. The forward scattering
           // follows the actual light, including site-specific azimuth.
-          float d = max(0.,dot(normalize(vDir),uSolar));
-          vec3 air = mix(uMist,uZenith,1.-exp(-5.2*h));
-          vec2 uv=normalize(vDir).xz/(1.+h)*vec2(.86,1.21)+vec2(.24,.03);
-          float curl=texture2D(uCloud,uv*.72).r-.5;
-          uv+=vec2(.062,-.033)*curl;
-          float density=texture2D(uCloud,uv).r+.32*curl;
-          float sunward=texture2D(uCloud,uv+uSolar.xz*.019).r;
-          float clouds=smoothstep(.526,.71,density)*smoothstep(.002,.21,h);
-          vec3 vapour=mix(.62*uMist,1.21*uHorizon,smoothstep(-.21,.28,density-sunward));
-          air=mix(air,vapour,.78*clouds);
-          air+=vec3(1.,.78,.5)*uDay*.075*pow(d,3.);
-          air += vec3(1.,.74,.44)*uDay*smoothstep(.0,.14,h)*
-            (.34*pow(d,9.)+.8*pow(d,170.)+2.*smoothstep(.99994,.99999,d));
+          vec3 ray=normalize(vDir);
+          float d=max(0.,dot(ray,uSolar));
+          vec3 air=mix(uMist,uZenith,1.-exp(-(4.4-.86*uMoisture)*h));
+          // Low banks recede into the haze. Intersect the view ray with
+          // a curved layer to compress their bases near the horizon.
+          vec2 uv=ray.xz*(.142*inversesqrt(.017+h*h))+vec2(.14,.31);
+          uv.x+=uWind;
+          vec2 flow=vec2(.83*uv.x+.56*uv.y,.83*uv.y-.56*uv.x);
+          float weather=texture2D(uCloud,flow*.53+uMoisture*.37).r-.5;
+          uv+=vec2(.053,-.082)*weather;
+          float core=texture2D(uCloud,uv).r;
+          float tufts=texture2D(uCloud,flow*2.3+core*.07).r-.5;
+          float depth=core+.39*weather+.25*tufts+.048*uMoisture;
+          float clouds=smoothstep(.524,.692,depth)*smoothstep(.005,.14,h);
+          // A displaced sample approximates shadowing through the bank.
+          // Thin edges warm up on the sun side, dense bases face the ground.
+          float ahead=texture2D(uCloud,uv+.024*uSolar.xz).r;
+          float lit=smoothstep(-.23,.21,core-ahead+.09*tufts);
+          float thick=smoothstep(.54,.87,depth);
+          vec3 vapour=mix(uMist*vec3(.55,.61,.72),uHorizon*1.045,
+            clamp(.32+.92*lit-.44*thick,0.,1.));
+          air=mix(air,vapour,clouds*(.8+.13*uMoisture));
+          float sunGate=smoothstep(.0,.14,h)*(1.-.87*clouds*thick);
+          air+=vec3(1.,.78,.5)*uDay*.11*pow(d,3.);
+          air+=vec3(1.,.79,.55)*uDay*sunGate*
+            (.31*pow(d,9.)+.85*pow(d,170.)+2.*smoothstep(.99994,.99999,d));
           c = mix(c,air,uPeriod);
         }
         gl_FragColor = vec4(c, 1.0);
@@ -266,6 +281,9 @@ export function createStage(canvas, site, options = {}) {
   // A site may adjust a period's light (app.json "stage.looks": { glory: { hemiI: 1.5 } }).
   const looks = {};
   for (const k of Object.keys(LOOKS)) looks[k] = { ...LOOKS[k], ...((options.looks || {})[k] || {}) };
+  if (site.id === 'belur-chennakeshava') {
+    Object.assign(looks.glory, { zenith: '#507c99', horizon: '#fffae9', fog: '#c9d4d4' });
+  }
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(pixelRatioCap());
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -285,7 +303,8 @@ export function createStage(canvas, site, options = {}) {
   const backdrop = new THREE.Group();
   backdrop.name = 'backdrop';
   scene.add(backdrop);
-  const sky = makeSky();
+  const sky = makeSky(site.id === 'belur-chennakeshava');
+  const stillAir = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   backdrop.add(sky.mesh);
   const landscape=createHorizon(site);
   landscape.name="period-landscape";
@@ -332,7 +351,7 @@ export function createStage(canvas, site, options = {}) {
   // Morning study. Turn the light farther across the east-facing carved
   // jambs at Belur. Preserve the site's original bearing in the scan view.
   const morningSun = site.id === 'belur-chennakeshava'
-    ? new THREE.Vector3(52,43,62).setLength(260) : new THREE.Vector3(-78,46,38).setLength(260);
+    ? new THREE.Vector3(47,39,71).setLength(260) : new THREE.Vector3(-77,41,49).setLength(260);
   sun.castShadow = true;
   sun.shadow.mapSize.set(coarse ? 2048 : 4096, coarse ? 2048 : 4096);
   Object.assign(sun.shadow.camera, { left: -shadowR, right: shadowR, top: shadowR, bottom: -shadowR, near: 20, far: 520 });
@@ -352,7 +371,7 @@ export function createStage(canvas, site, options = {}) {
   function followCourt(){
     const east=site.id==='belur-chennakeshava';
     const t=controls.target;
-    const distant=east ? camera.position.x>(outerShadows?88:98) : Math.max(-t.x,t.z)>(outerShadows?47:60);
+    const distant=east ? sky.mesh.position.x>(outerShadows?88:98) : Math.max(-t.x,t.z)>(outerShadows?47:60);
     if(distant===outerShadows)return;
     outerShadows=distant;
     const r=distant?178:shadowR;
@@ -493,8 +512,11 @@ export function createStage(canvas, site, options = {}) {
       // Leave the near court clear. On a hill view, moving the orbit target
       // toward the horizon should not clear the entire intervening valley.
       const dry = site.id === 'mahanavami-dibba';
-      fogRange.near = Math.max(36, Math.min(fogRange.near, 55 + .41 * dist));
-      fogRange.far = fogRange.near + (dry ? 485 : 445) + .17 * dist;
+      // Use eye height for aerial clarity. Looking farther down an
+      // unchanged street should not remove the atmosphere between bays.
+      const rise = Math.max(0, sky.mesh.position.y-groundY-4);
+      fogRange.near = (dry ? 14 : 9) + rise*.97;
+      fogRange.far = fogRange.near + (dry ? 436 : 392) + .16*rise;
     }
     if (scene.fog) { scene.fog.near = fogRange.near; scene.fog.far = fogRange.far; }
   }
@@ -769,14 +791,14 @@ export function createStage(canvas, site, options = {}) {
     // bounce across the east-facing relief and along the western arcade.
     const eastCourt=site.id==='belur-chennakeshava';
     bounce.position.set(-.46,.65,.86).lerp(eastCourt
-      ? new THREE.Vector3(.83,-.24,-.52) : new THREE.Vector3(-.32,.18,-.83),daylight);
-    hemi.intensity = current.hemiI*(.84-.098*daylight);
-    bounce.intensity = current.hemiI*(.49+daylight*(eastCourt?.22:.137));
+      ? new THREE.Vector3(.62,-.16,-.77) : new THREE.Vector3(-.32,.18,-.83),daylight);
+    hemi.intensity = current.hemiI*(.84-.208*daylight);
+    bounce.intensity = current.hemiI*(.49+daylight*(eastCourt?.16:.085));
     // Cool indirect light in the eastern sun's shadow. Retain warmth
     // at night for the small pool of light beneath each torch.
     bounce.color.set(0xd6e5ff).lerp(current.sun,.18*current.stars+(eastCourt?.46:.18)*daylight).lerp(skyFill,current.scanAlpha);
-    renderer.toneMappingExposure = current.exposure*(.94+.055*daylight);
-    stars.material.opacity = current.stars;
+    renderer.toneMappingExposure = current.exposure*(.94+.086*daylight);
+    stars.material.opacity = current.stars*.72;
     stars.visible = current.stars > 0.01;
     groundMat.color.copy(groundBase).multiply(current.scanTint);
     if (backdropVisible) renderer.setClearColor(current.horizon, 1);
@@ -785,8 +807,15 @@ export function createStage(canvas, site, options = {}) {
   function update(dt) {
     adapt(dt);
     // Keep the sky dome and stars centred on the camera so the horizon never shifts.
-    sky.mesh.position.copy(camera.position);
-    stars.position.copy(camera.position);
+    // WebXRManager stores the current device view in rig-local units.
+    // Apply the rig once, before rendering updates the camera matrices.
+    if (renderer.xr.isPresenting && camera.parent) {
+      sky.mesh.position.copy(renderer.xr.getCamera().position);
+      camera.parent.localToWorld(sky.mesh.position);
+    } else camera.getWorldPosition(sky.mesh.position);
+    stars.position.copy(sky.mesh.position);
+    if (!stillAir && landscape.visible && backdropVisible) sky.uniforms.uWind.value += dt*.00036;
+    if (renderer.xr.isPresenting && landscape.visible && backdropVisible) setFogFor(0);
     if (tMode < 1) {
       tMode = Math.min(1, tMode + dt / TRANSITION_S);
       const e = tMode * tMode * (3 - 2 * tMode);
@@ -877,14 +906,6 @@ function createHorizon(site){
   const smooth=(lo,hi,t)=>THREE.MathUtils.smoothstep(t,lo,hi);
   // 35 × 35 elevation samples, decimetres, already rotated into site axes.
   // Keep the near, level court and compress depressions above its flat skirt.
-  const grid=grids[site.id];
-  function relief(x,z) {
-    const u=17+x/32, v=17+z/32;
-    const i=Math.floor(u), j=Math.floor(v), k=i+35*j;
-    const lerp=THREE.MathUtils.lerp;
-    const h=lerp(lerp(grid[k],grid[k+1],u-i),lerp(grid[k+35],grid[k+36],u-i),v-j);
-    return (h-grid[612])/10;
-  }
   for(let i=0;i<tp.count;i++){
     // Repeat the first sample exactly at the closing edge.
     const a=-turn*((i%(sides+1))%sides)/sides, t=Math.floor(i/(sides+1))/rows;
@@ -896,9 +917,7 @@ function createHorizon(site){
       +.13*Math.sin(27*u+10*v));
     // Keep the first row below the existing flat ground and clear of
     // the enclosure. Farther out, exposed ridges rise above softer slopes.
-    const delta=relief(x,z);
-    const rise=delta>0?delta:Math.expm1(delta/5);
-    const y=t===0?-1.3:smooth(0,.23,t)*(1.25+rise+.55*cover);
+    const y=regionalRise(THREE,rocky,x,z,t);
     tp.setXYZ(i,x,site.groundY+y,z);
     // Ease the tint into the packed earth apron before the first
     // regional ridge emerges. Stagger the transition with the valleys.
@@ -943,6 +962,7 @@ function createHorizon(site){
       const along=(rand()-.5)*spread,across=(rand()-.5)*spread*.54;
       const x=radius*Math.cos(angle)+along*Math.cos(axis)-across*Math.sin(axis);
       const z=radius*Math.sin(angle)+along*Math.sin(axis)+across*Math.cos(axis);
+      if(occupied(rocky,x,z,4))continue;
       const s=(1.7+rand()*5.4)*mass;
       const h=s*(rocky?.45+rand()*.63:.67+rand()*.38);
       place(distant,x,soil(x,z)+h*.19,z,s*(.8+rand()*.84),h,s,axis+.52*rand(),
@@ -957,6 +977,7 @@ function createHorizon(site){
     if(i%4===0){centre=turn*rand(); radius=d*(.88+.28*rand()); axis=turn*rand();}
     const a=centre+(rand()-.5)*.33,r=radius+12*(rand()-.5);
     const x=r*Math.cos(a),z=r*Math.sin(a), base=soil(x,z);
+    if(occupied(rocky,x,z,4))continue;
     if(rocky && rand()<.67){
       const scale=.54+rand()*.9;
       const offset=scale*(2.8+rand()*2.2);

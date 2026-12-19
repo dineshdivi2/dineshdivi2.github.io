@@ -31,12 +31,19 @@ export function createWalk({ camera, controls, canvas, getSurfaces, getObstacles
   const _o = new THREE.Vector3();
   const _d = new THREE.Vector3();
 
+  function walkableHit({ object }) {
+    for (let part = object; part; part = part.parent) {
+      if (!part.visible || part.userData.overhead) return false;
+    }
+    return true;
+  }
+
   function surfaceAt(x, z, fromY) {
     _o.set(x, fromY, z);
     ray.set(_o, DOWN);
     ray.far = Infinity;
     const hits = ray.intersectObjects(getSurfaces(), true);
-    return hits.find(hit=>!hit.object.userData.overhead)?.point.y; // no hit means a gap, never an implicit floor
+    return hits.find(walkableHit)?.point.y;
   }
 
   // True when something solid (a pillar, the throne) stands between head and foot at (x, z).
@@ -46,7 +53,7 @@ export function createWalk({ camera, controls, canvas, getSurfaces, getObstacles
     _o.set(x, floor + HEAD_ROOM, z);
     ray.set(_o, DOWN);
     ray.far = HEAD_ROOM - 0.15;
-    return ray.intersectObjects(list, true).some(hit => !hit.object.userData.overhead);
+    return ray.intersectObjects(list, true).some(walkableHit);
   }
 
   function apply() {
@@ -215,7 +222,13 @@ export function createWalk({ camera, controls, canvas, getSurfaces, getObstacles
       pos.set(x,0,z);
       goalY = feetY = floor;
       sideways = forward = 0;
-    } else if (!step(x-pos.x, z-pos.z)) return false;
+    } else {
+      const dx = x - pos.x, dz = z - pos.z;
+      const steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / STEP_LENGTH));
+      for (let i = 0; i < steps; i++) {
+        if (!step(dx / steps, dz / steps)) return false;
+      }
+    }
     yaw = bearing;
     pitch = elevation;
     apply();
@@ -229,5 +242,6 @@ export function createWalk({ camera, controls, canvas, getSurfaces, getObstacles
     ray.far = Infinity;
     return ray.intersectObjects(getSurfaces(), true).slice(0, 3).map((h) => [h.object.userData.elementId, h.object.type, +h.point.y.toFixed(2), h.instanceId ?? null]);
   }
-  return { get active() { return active; }, follow, enter, exit, toggle: () => (active ? exit() : enter()), update, probe };
+  return { get active() { return active; }, follow, enter, exit, toggle: () => (active ? exit() : enter()),
+    update, probe, floorAt: surfaceAt };
 }

@@ -124,7 +124,7 @@ export function festivalSequence(ctx,parts){
   if(seeds.length){
     const smoke=new THREE.BufferGeometry(), clock={value:0};
     smoke.setAttribute('position',new THREE.Float32BufferAttribute(seeds,3));
-    const haze=new THREE.PointsMaterial({map,color:0xbb9579,size:1,opacity:.095,
+    const haze=new THREE.PointsMaterial({map,color:0xd9a481,size:1,opacity:.124,
       transparent:true,depthWrite:false});
     haze.onBeforeCompile=shader=>{
       shader.uniforms.driftTime=clock;
@@ -132,7 +132,7 @@ export function festivalSequence(ctx,parts){
         shader.vertexShader.replace('#include <begin_vertex>',`
           float phase=dot(position.xz,vec2(.653,.723));
           float age=fract(.27*driftTime+.2*float(gl_VertexID)+phase);
-          density=4.*age*(1.-age);
+          density=6.75*age*(1.-age)*(1.-age);
           vec3 transformed=position+vec3(.43+.17*sin(phase+age*8.),1.85,.15*cos(phase+age*6.))*age;
         `).replace('gl_PointSize = size;',`
           gl_PointSize=size*(.4+1.2*age)*length(modelMatrix[0].xyz);
@@ -142,6 +142,8 @@ export function festivalSequence(ctx,parts){
         `);
       shader.fragmentShader='varying float density;\n'+shader.fragmentShader.replace('#include <map_particle_fragment>',`
         #include <map_particle_fragment>
+        // Concentrate amber scattering just above the source.
+        diffuseColor.rgb*=mix(vec3(.54,.62,.77),vec3(1.35,.89,.62),density);
         diffuseColor.a*=density;
       `);
     };

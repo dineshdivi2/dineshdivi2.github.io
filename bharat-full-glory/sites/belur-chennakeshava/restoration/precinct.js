@@ -285,8 +285,8 @@ export function buildStreet(ctx) {
     for(let i=0;i<9;i++) {
       const n = i+(side===1?5:0), w = 5.5+(n%3)*.72;
       house(x+w/2,axis+side*(10.63+.32*(n%3)),w,side,n,true);
-      if(i!==3 && i!==7) house(x+w/2,axis+side*(21+.5*(n%4)),w,side,n+1,false);
-      if(i%3!==1) house(x+w/2,axis+side*31,w,side,n+3,false);
+      if(i!==3 && i!==7 && !(side>0 && i===5)) house(x+w/2,axis+side*(21+.5*(n%4)),w,side,n+1,false);
+      if(i%3!==1 && !(side<0 && i===2)) house(x+w/2+.56*Math.sin(n),axis+side*(32+1.85*Math.cos(n)),w-.55,side,n+3,false);
       x+=w+(i===2 || i===(side===1?6:5) ? 4.2 : .58);
     }
   }

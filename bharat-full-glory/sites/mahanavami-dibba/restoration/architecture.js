@@ -1068,14 +1068,18 @@ export function buildTorches(ctx) {
       void main(){
         vec4 p=modelViewMatrix*vec4(position,1.);
         gl_Position=projectionMatrix*p;
-        pulse=.83+.17*sin(clock*9.+position.x*4.+position.z);
-        gl_PointSize=clamp(radius*1240.*pulse*length(modelViewMatrix[0].xyz)/max(.1,-p.z),2.,92.);
+        pulse=.93+.07*sin(clock*7.+position.x*4.+position.z);
+        // Match angular spread to the view, including the narrower
+        // framed views and the scale of a tabletop placement.
+        float span=radius*length(modelViewMatrix[0].xyz)/max(.1,-p.z);
+        gl_PointSize=clamp(2550.*span*projectionMatrix[1][1],2.,138.);
       }`,
     fragmentShader:`
       varying float pulse;
       void main(){
         float r=length(gl_PointCoord-.5)*2.;
-        gl_FragColor=vec4(1.,.42,.09,pulse*(.61*pow(max(0.,1.-r),3.)+.085*pow(max(0.,1.-r),1.5)));
+        float halo=exp(-4.7*r)*max(0.,1.-r*r);
+        gl_FragColor=vec4(1.,.38,.065,pulse*(.41*halo+.13*halo*halo));
       }`
   });
   const halo=new THREE.Points(dots,glow);

@@ -5,15 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#17120d">
   <meta name="description" content="Drone scans of Indian heritage sites, each with an evidence-backed restoration of how it once looked.">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="canonical" href="https://dineshdivi.dev/bharat-full-glory/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Dinesh">
-  <meta property="og:title" content="Full Glory — Hampi &amp; Belur in 3D &amp; AR">
-  <meta property="og:description" content="Drone scans of Indian heritage sites, each with an evidence-backed restoration of how it once looked.">
-  <meta property="og:url" content="https://dineshdivi.dev/bharat-full-glory/">
-  <meta property="og:image" content="https://dineshdivi.dev/bharat-full-glory/sites/mahanavami-dibba/festival.webp">
-  <meta name="twitter:card" content="summary_large_image">
   <title>Full Glory</title>
   <script>
     // Cache busting without a build step. `python -m http.server` sends no Cache-Control header,
@@ -23,13 +14,13 @@
     // imports between them stay plain. A module missing from MODULES still works, it just is not
     // versioned. See README "Run locally".
     (function () {
-      var APP_VERSION = '2026-12-18.2';
+      var APP_VERSION = '2026-12-19.1';
       var MODULES = [
         'src/app/evidence.js', 'src/app/profile.js', 'src/main.js', 'src/guide.js', 'src/app/visit.js',
         'src/app/ar.js', 'src/app/cues.js', 'src/app/lamps.js', 'src/app/materials.js',
         'src/app/picking.js', 'src/app/scan.js', 'src/app/stage.js', 'src/app/ambience.js', 'src/app/ui.js',
         'src/app/util.js', 'src/app/views.js', 'src/app/fx.js', 'src/app/walk.js', 'src/app/journey.js',
-        'src/app/regional-heights.js', 'src/restoration/landscape.js',
+        'src/app/regional-heights.js', 'src/restoration/landscape.js', 'src/restoration/settlements.js',
         'sites/belur-chennakeshava/restoration/precinct.js',
         'src/restoration/ground.js','src/restoration/ground-samples.js','sites/mahanavami-dibba/restoration/royal.js',
         // Shared restoration library.
@@ -163,9 +154,23 @@
       <section id="trail" hidden aria-label="Guided walk">
         <div class="trail-row">
           <button id="journey">Journey</button>
-          <label><span id="where"></span><input id="distance" type="range" min="0" step=".05" aria-label="Position along walk"></label>
+          <label class="trail-position"><span id="where"></span><input id="distance" type="range" min="0" step=".05" aria-label="Journey position"></label>
           <button id="places" aria-expanded="false">Map</button>
           <button id="share">Share</button>
+        </div>
+        <div class="journey-controls" role="group" aria-label="Journey playback">
+          <select id="journey-format" aria-label="Journey format">
+            <option value="highlights">Quick Highlights</option>
+            <option value="main" selected>Cinematic Journey</option>
+            <option value="detailed">Detailed walk</option>
+          </select>
+          <select id="journey-speed" aria-label="Playback speed">
+            <option value=".5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select>
+          <button id="journey-next" type="button">Next landmark</button>
         </div>
         <div id="waypoints" hidden></div>
       </section>
@@ -196,23 +201,29 @@
         <button id="lens" class="toggle" type="button" aria-pressed="false">
           <span class="switch" aria-hidden="true"></span>Evidence lens
         </button>
-        <button id="sound" aria-pressed="false" title="Synthesized ambience" aria-label="Ambient sound">
-          <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="M16 9l6 6m0-6-6 6"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg><span>Sound off</span></button>
+        <div class="sound-controls">
+          <button id="sound" aria-pressed="false" title="Spatial sound" aria-label="Spatial sound">
+            <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="M16 9l6 6m0-6-6 6"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg><span>Sound off</span>
+          </button>
+          <input id="sound-volume" type="range" min="0" max="100" value="70" aria-label="Sound volume">
+        </div>
         <details class="credits" id="credit-geo">
           <summary>Credits &amp; scale</summary>
           <div class="credit-body">
             <p id="credit-scan"></p>
-            <p>Terrain, vegetation, gestures and sound are artistic interpretations. Open a source record to check the evidence for a feature.</p>
+            <p>Surrounding districts, individual houses and land use are illustrative. Sound uses modern recordings and staged effects. Open a source record to check the evidence for a feature.</p>
+            <p><a href="assets/audio/CREDITS.txt" target="_blank" rel="noopener">Sound credits and licences</a></p>
             <p>Scale &amp; north · © OpenStreetMap contributors (ODbL)</p>
             <p id="credit-geo-note"></p>
             <p id="ar-note" hidden></p>
           </div>
         </details>
-        <button id="ar-enter" class="ar-btn" type="button" hidden>View in AR</button>
+        <button id="ar-enter" class="ar-btn" type="button" hidden>Tabletop AR</button>
+        <button id="ar-world" class="ar-btn" type="button" hidden>Immersive World</button>
       </div>
 
       <div id="ar-controls" class="ar-controls" hidden>
-        <button id="ar-life" class="ghost-btn" type="button" aria-pressed="false">1:1</button>
+        <button id="ar-life" class="ghost-btn" type="button" aria-pressed="false">Use life-size</button>
         <button id="ar-move" class="ghost-btn" type="button">Place again</button>
         <label class="scale" for="ar-scale">
           <span class="visually-hidden">Model scale</span>
@@ -228,9 +239,21 @@
         </div>
         <div class="ar-travel-controls">
           <div class="ar-travel-row">
-            <select id="ar-level" aria-label="Height preset"></select>
+            <select id="ar-speed" aria-label="Travel speed">
+              <option value="precision">Precision</option>
+              <option value="walk">Walk</option>
+              <option value="explore" selected>Explore</option>
+              <option value="fast">Fast</option>
+            </select>
             <button id="ar-reset" class="ghost-btn" type="button">Reset travel</button>
           </div>
+          <details class="ar-travel-options">
+          <summary>Landmarks and height</summary>
+          <div class="ar-travel-row">
+            <select id="ar-landmark" aria-label="Landmark"></select>
+            <select id="ar-level" aria-label="Height preset"></select>
+          </div>
+          <label class="ar-ground" for="ar-ground"><input id="ar-ground" type="checkbox"> Follow ground</label>
           <label class="scale" for="ar-height">
             Height
             <input id="ar-height" type="range" min="0" max="30" step="any" value="0">
@@ -241,6 +264,7 @@
             <input id="ar-turn" type="range" min="-180" max="180" step="1" value="0">
             <output id="ar-turn-out" for="ar-turn">0°</output>
           </label>
+          </details>
         </div>
       </div>
     </section>

@@ -704,7 +704,12 @@ body.in-ar #views-btn,
 body.in-ar #views-menu,
 body.in-ar #card-look,
 body.in-ar #ar-enter,
+body.in-ar #ar-world,
+body.in-ar #visit-tools,
+body.in-ar #route,
 body.in-ar .credits { display: none; }
+body.in-world :is(#ar-life, #ar-move, .ar-controls .scale, #lens, [data-mode=today]) { display: none; }
+body.in-world #ar-controls { justify-content: flex-end; }
 body.in-ar .caption { min-height: 0; font-size: 14px; }
 body.in-ar:has(#ar-travel:not([hidden])) .dock .caption { display: none; }
 
@@ -840,6 +845,9 @@ body.walking .scalebar { visibility: hidden; }
 #sound {display:flex;gap:6px;align-items:center;min-height:44px}
 #sound[aria-pressed=true],#sound:hover {color:var(--ochre)}
 #sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on {display:none}
+.sound-controls {display:flex;align-items:center;gap:6px}
+#sound-volume {display:none;width:clamp(42px,12vw,72px);margin:0;accent-color:var(--ochre)}
+#sound[aria-pressed=true] + #sound-volume {display:block}
 .row {gap:4px;padding:0;justify-content:space-around}
 .row .toggle,.credits summary,#sound {font-size:12px;color:var(--muted);font-weight:500}
 .switch {width:30px}
@@ -1013,12 +1021,15 @@ body.stills.model-study { background-size:contain; background-repeat:no-repeat; 
 }
 
 /* The itinerary occupies a single row while the visitor is on foot. */
-body:not(.walking) #trail,body.walking #mode-caption,
+body.walking #mode-caption, body.cinematic #mode-caption, body.in-ar #trail,
 body:has([data-mode=today][aria-checked=true]) #trail {display:none}
 .trail-row {display:flex;gap:9px;align-items:center;padding:2px 0 7px}
 #trail button {color:var(--parchment);font:inherit;font-size:13px;min-height:40px;background:none;border:none;padding:0 5px}
 #trail #journey {background:#efc88a;color:#231805;border-radius:99px;font-weight:650;min-width:76px}
 .trail-row label {min-width:0;flex:1;display:grid;text-align:left;gap:3px}
+.journey-controls {display:flex;align-items:center;gap:7px;padding-bottom:4px}
+.journey-controls select {min-width:0;min-height:36px;background:var(--panel-solid);color:inherit;border:1px solid var(--line);border-radius:5px}
+.journey-controls select:first-child {flex:1}
 #where {font:16px Georgia,serif;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 #distance {accent-color:#ebbd79;margin:0;width:100%;height:18px}
 #waypoints:not([hidden]) {display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
@@ -1033,8 +1044,14 @@ body:has([data-mode=today][aria-checked=true]) #trail {display:none}
 body.in-ar #walk-btn {display:none}
 .ar-controls .scale {min-width:105px}
 .ar-controls .ghost-btn {padding:0 10px}
+.ar-travel-options {margin-top:6px}
+.ar-travel-options summary {font-size:13px;cursor:pointer;padding:7px 0}
+.ar-travel-options[open] {max-height:min(35vh,225px);overflow:auto}
+.ar-travel-options[open] .ar-travel-row select {min-height:36px}
+.ar-travel-options .ar-ground {display:flex;gap:7px;align-items:center;margin-top:5px}
+.ar-travel-options .ar-ground input {height:auto;accent-color:var(--ochre)}
 
-body.guiding :is(.dock .row,.dock .modes,#walk-stick,.cues) {display:none}
+body.guiding :is(.dock .row > :not(.sound-controls),.dock .modes,#walk-stick,.cues) {display:none}
 body.guiding .dock {border-radius:32px}
 #trail #trail-compare {font-size:12px;display:block;margin:auto}
 #trail #waypoints[hidden] ~ #trail-compare {display:none}

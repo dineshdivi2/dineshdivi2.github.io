@@ -122,11 +122,15 @@ async function main() {
   // Bind the lens and lamps to stable uniforms before requesting the GLB.
   const scan = {root:new THREE.Group(), meshes:[], maps:[], uniforms:createScanUniforms()};
   stage.monumentRoot.add(scan.root);
-  let scanRequest, scanProgress;
+  let scanRequest;
+  const scanProgress = new Set();
   function ensureScan(progress) {
-    if(progress)scanProgress=progress;
+    if (scan.meshes.length) return Promise.resolve();
+    if (progress) scanProgress.add(progress);
     if (!scanRequest) {
-      scanRequest=loadScan(new URL(site.model, ROOT).href, ev=>scanProgress?.(ev), scan.uniforms)
+      scanRequest=loadScan(new URL(site.model, ROOT).href, ev=>{
+        for (const report of scanProgress) report(ev);
+      }, scan.uniforms)
         .then(data=>{
           const colour=averageTextureColor(data.maps);
           if(colour)stage.setGroundColor(colour);
@@ -134,18 +138,9 @@ async function main() {
           scan.maps=data.maps;
           scan.root.add(data.root);
         }).catch(err=>{scanRequest=null;throw err;})
-        .finally(()=>{scanProgress=null;});
+        .finally(()=>scanProgress.clear());
     }
     return scanRequest;
-  }
-  // Start the selected site's scan while its historical model builds. Share
-  // this request with Today and Compare. A failed prefetch remains retryable.
-  if(location.hash!=='#today'){
-    ensureScan().then(async()=>{
-      if(location.hash==='#today')return;
-      await warmTextures(renderer,scan.maps);
-      if(renderer.compileAsync)await renderer.compileAsync(scan.root,camera,scene);
-    }).catch(err=>console.warn('Background scan preparation skipped',err));
   }
   ui.loader.progress(.16, 'Building the court…');
   await new Promise(resolve=>requestAnimationFrame(resolve));
@@ -178,6 +173,7 @@ async function main() {
       restoration = null;
     }
   }
+  let initialScanFailed = false;
   if (!restoration || location.hash === '#today') {
     try {
       await ensureScan(ev=>{
@@ -185,12 +181,15 @@ async function main() {
         ui.loader.progress(ratio==null?null:.25+.63*ratio, 'Loading scan · '+formatMB(ev.loaded)+' MB');
       });
     } catch (err) {
-      if (evidence?.elements?.length) {
+      if (restoration) {
+        initialScanFailed = true;
+        ui.notify('Scan unavailable. Select Today to retry.');
+      } else if (evidence?.elements?.length) {
         ui.stillGuide(app, site, evidence, base);
         ui.notify('The scan couldn’t load. You can still explore the field guide.');
         ambience();
       } else ui.loader.fail('Couldn’t load this scan. Check your connection.',errText(err));
-      return;
+      if (!restoration) return;
     }
   }
   // Everything restored casts and receives the sun's shadow, except flames, see-through
@@ -240,7 +239,7 @@ async function main() {
     .filter((m) => restoration || m.id === 'today');
   const MODES = siteModes.map((m) => m.id);
   ui.setModes(siteModes);
-  const requestedMode = location.hash.slice(1);
+  const requestedMode = initialScanFailed ? 'glory' : location.hash.slice(1);
   const initialMode = MODES.includes(requestedMode) ? requestedMode : (MODES.includes('glory') ? 'glory' : MODES[0]);
   const sequence = document.querySelector('#sequence');
   const play = document.querySelector('#play-sequence');
@@ -279,12 +278,15 @@ async function main() {
           if(label)label.textContent='Loading scan · '+formatMB(ev.loaded)+' MB';
         });
       } catch(err){
-        if(ticket===selection)ui.notify('Scan unavailable. Select Today to retry.');
+        if(ticket===selection){
+          ui.notify('Scan unavailable. Select Today to retry.');
+          history.replaceState(null, '', `#${stage.mode}`);
+        }
         return;
       } finally {notice.remove();}
       if(ticket!==selection)return;
-      modes.set(m);
     }
+    modes.set(m);
     if(m==='today')comparison={mode:stage.mode,key:views.current};
     sequence.hidden = !timeline || m !== 'festival';
     if((m==='today')!==(stage.mode==='today'))walk.exit();
@@ -306,16 +308,10 @@ async function main() {
     history.replaceState(null,'',u);
   }
   sequence.hidden = !timeline || initialMode !== 'festival';
-  // In the camera's local frame +X is right and forward is -Z.
-  const source=new THREE.Vector3();
-  const focus=site.id==='mahanavami-dibba'?[-13,2,0]:[20,3,1];
-  ambience((point)=>{
-    if(renderer.xr.isPresenting||stage.mode==='today')return null;
-    source.fromArray(point || (stage.mode==='festival'?[-36,-5,0]:focus));
-    camera.worldToLocal(source);
-    return {pan:source.x/Math.max(1,Math.hypot(source.x,source.z)),distance:source.length()};
-  },timeline);
+  const audioToSite = new THREE.Matrix4();
+  const listener = {eye: new THREE.Vector3(), forward: new THREE.Vector3(), up: new THREE.Vector3()};
   modes.set(initialMode);
+  if(initialScanFailed) history.replaceState(null, '', `#${initialMode}`);
   stage.setMode(initialMode, { instant: true });
   restoration?.setMode(initialMode);
 
@@ -449,7 +445,7 @@ async function main() {
     const now = performance.now();
     const prev = lastTap;
     lastTap = null;
-    if (prev && now - prev.t < 350 && Math.hypot(x - prev.x, y - prev.y) < 40 && card.openId === prev.id) {
+    if (!ar.presenting && prev && now - prev.t < 350 && Math.hypot(x - prev.x, y - prev.y) < 40 && card.openId === prev.id) {
       lookCloser(prev.id);
       return;
     }
@@ -513,12 +509,24 @@ async function main() {
   const arControls = document.getElementById('ar-controls');
   const arHint = document.getElementById('ar-hint');
   const arRow = document.querySelector('.dock .row');
+  const arWorld = document.getElementById('ar-world');
+  const arFloorPoint = new THREE.Vector3();
+  let hasTrackedAR = false;
   const ar = createAR({
     stage,
     site,
     overlayRoot: document.getElementById('ui'),
     lampBridge,
     onInspect: inspect,
+    limit: app.walk?.limit,
+    floorAt(x, z, height) {
+      stage.monumentRoot.localToWorld(arFloorPoint.set(x, height, z));
+      const floor = walk.floorAt(arFloorPoint.x, arFloorPoint.z, arFloorPoint.y);
+      if (Number.isFinite(floor)) {
+        arFloorPoint.y = floor;
+        return stage.monumentRoot.worldToLocal(arFloorPoint).y;
+      }
+    },
     ui: {
       scaleInput: document.getElementById('ar-scale'),
       scaleOut: document.getElementById('ar-scale-out'),
@@ -538,13 +546,29 @@ async function main() {
       onExit() {
         cues.setAR(null);
         arControls.hidden = true;
-        arRow.querySelector('#ar-enter').hidden = false;
+        arRow.querySelector('#ar-enter').hidden = !hasTrackedAR;
         stage.setInsets(ui.measureInsets());
       },
     },
   });
-  document.getElementById('ar-enter').addEventListener('click', () => { walk.exit(); ar.enter(); });
+  document.getElementById('ar-enter').addEventListener('click', () => {
+    trail?.detach();
+    walk.exit();
+    ar.enter();
+  });
+  arWorld.hidden = !restoration;
+  arWorld.addEventListener('click', () => {
+    visitTools.stop();
+    trail?.detach();
+    walk.exit();
+    if (stage.mode === 'today') {
+      modes.set('glory');
+      setMode('glory');
+    }
+    ar.enterWorld(hasTrackedAR);
+  });
   arP.then((ok) => {
+    hasTrackedAR = ok;
     ui.setArAvailability(ok);
     if (ok) stage.setInsets(ui.measureInsets());
   });
@@ -583,7 +607,32 @@ async function main() {
 
   visitTools=visit({renderer,scene,camera,stage,scan,restoration,views,ensureScan,card,walk,ui,app});
   stage.setInsets(ui.measureInsets());
-  const trail = restoration && journey({site, stage, walk, ui, card, visitTools});
+  const trail = restoration && journey({site, stage, walk, ui, card, visitTools, setPeriod(mode) {
+    modes.set(mode);
+    setMode(mode);
+  }});
+  window.addEventListener('hashchange', () => {
+    const mode = location.hash.slice(1);
+    if (MODES.includes(mode)) {
+      trail?.detach();
+      setMode(mode);
+    }
+  });
+  const soundscape = ambience({
+    siteId: site.id,
+    readFrame() {
+      const trackedEye = renderer.xr.isPresenting ? renderer.xr.getCamera().cameras[0] : null;
+      const view = trackedEye || camera;
+      audioToSite.copy(stage.monumentRoot.matrixWorld).invert();
+      listener.eye.setFromMatrixPosition(view.matrixWorld).applyMatrix4(audioToSite);
+      listener.forward.set(0, 0, -1).transformDirection(view.matrixWorld).transformDirection(audioToSite);
+      listener.up.set(0, 1, 0).transformDirection(view.matrixWorld).transformDirection(audioToSite);
+      listener.mode = stage.mode;
+      listener.moving = Boolean(trail?.movingOnFoot || walk.active && !trail?.cameraDriven);
+      listener.timeline = timeline;
+      return listener;
+    },
+  });
   stage.lockInsets();
   canvas.addEventListener('webglcontextlost',e=>{
     e.preventDefault();
@@ -615,11 +664,11 @@ async function main() {
   renderer.setAnimationLoop((time, frame) => {
     const dt = Math.min(clock.getDelta(), 0.1);
     profile?.before();
+    ar.update(frame, dt);
     stage.update(dt);
     trail?.update(dt);
     if (walk.active) walk.update(dt);
-    else if (!renderer.xr.isPresenting) controls.update();
-    ar.update(frame, dt);
+    else if (!ar.presenting && !trail?.cameraDriven) controls.update();
     lampBridge.beforeUpdate();
     if (restoration) {
       const inXR = renderer.xr.isPresenting;
@@ -642,8 +691,9 @@ async function main() {
     scan.root.visible = scanAlpha > 0.02;
     restorationMats?.setEnvIntensity(stage.look.env);
     // Restored views get ambient occlusion where the device has room for it (src/app/fx.js).
-    if(!visitTools.render())fx.render(renderer.xr.isPresenting || stage.mode === 'today' || !restoration);
-    cues.update(renderer.xr.isPresenting); // after render: in AR, three updates the camera pose there
+    if(!visitTools.render())fx.render(ar.presenting || stage.mode === 'today' || !restoration);
+    soundscape?.update();
+    cues.update(ar.presenting); // after render: in XR, Three updates the camera pose there
     debug?.(dt);
     profile?.after();
   });

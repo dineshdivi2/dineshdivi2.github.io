@@ -1,14 +1,17 @@
 # Walking the two sites
 
 Open either reconstruction without a saved view. Drag to look, walk with WASD,
-arrows or the touch stick, or press Journey. Dragging takes over from the guide.
-The range control seeks along the approach. Map shows a linear route with
-distances projected along the main axis. Select a stop, then open Map for its
-evidence or compare it with the drone scan. The marker represents progress
-along that axis even if you walk sideways. Discover includes overhead views,
-mirror and parrot studies, and the tower. Orbit returns to the original tour.
-The festival clock is independent of walking. Share captures viewpoint and
-period, without freezing moving people or the ceremony.
+arrows or the touch stick. **Quick Highlights** lasts 37 seconds and
+**Cinematic Journey** lasts 86 seconds at Hampi or 87 at Belur at 1×. Both
+combine grounded walks with cuts to wider views and close-ups. Use **Next
+landmark**, pause, the position slider or the 0.5×–4× selector to change pace.
+Dragging takes over from the guide. **Detailed walk** keeps the continuous
+grounded route and measures the slider in metres. Map projects distance
+along the main approach axis. Select a stop, then open Map for its evidence
+or compare it with the drone scan. Discover includes overhead views, mirror
+and parrot studies, and the tower. The Hampi cinematic route ends at the
+festival overlook. The festival clock remains independently controllable.
+Share captures the viewpoint and period.
 
 ## Reading the reconstruction
 
@@ -43,11 +46,25 @@ hall beams have a separate mesh so floor queries skip them. The doorway
 test checks their clearance as well as tread rise. The route is a modern
 visitor itinerary. Free walking still has limited collision coverage.
 
-WebXR starts in tabletop mode. On a compatible device with DOM overlay,
-select 1:1 and tap the floor to place the near stair foot at real scale.
-Switching scale requires fresh placement. Stay stationary and keep clear of
-physical obstacles. This is a visual scale study, without geographic alignment
-or real-world occlusion. Physical tracking and device performance remain untested.
+**Tabletop AR** starts with transparent surroundings. Select **Use life-size**
+and tap the floor to align the near stair foot to that surface. Switching
+scales requires fresh placement. Hold and drag **Glide** to move relative to
+where the phone points. Precision, Walk, Explore and Fast run at 0.5, 1.5,
+5 and 12 m/s at life size, and 4, 10, 32 and 60 model m/s on a tabletop.
+Open **Landmarks and height** for named locations, height presets, ground
+following at life size and rotation. **Reset travel** returns to the original
+placement. **Place again** changes the anchor. Tap the model to inspect.
+
+**Immersive World** fills the view with the historical setting and uses the
+phone's tracked pose where WebXR allows the exit controls to stay on screen.
+In the regular browser view, turn a supported phone or drag the scene to
+look. Stay stationary and travel with the controls. Virtual glide can pass
+through geometry. Transparent AR offers surface placement. Geographic
+alignment and real-world occlusion are outside this implementation.
+Physical phone tracking and device performance remain untested.
+
+The original drone scan downloads when opening **Today** or **Compare**.
+Both views share the decoded scan for the rest of the visit.
 
 In Edge at 1024 × 640 with effects disabled for matched views, west stair
 changed from 145 calls and 628,304 submitted triangles to 148 and 715,372.

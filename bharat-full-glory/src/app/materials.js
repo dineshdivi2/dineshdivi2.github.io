@@ -361,7 +361,7 @@ export function weatherSurface(m, kind = m.map?.name.split(' ')[1], shelter = nu
         vec2 fineUv=surfaceUv+1.6*speck+.53*grain;
       #elif defined(OPEN_SOIL)
         // Exchange the sub-pixel mineral octave for grove-scale colour.
-        vec2 fineUv=stoneUv*.039+area*.23;
+        vec2 fineUv=mat2(.75,.66,-.66,.75)*stoneUv*vec2(.029,.051)+area*.12;
       #else
         vec2 fineUv=stoneUv*31.7+grain;
       #endif
@@ -382,11 +382,11 @@ export function weatherSurface(m, kind = m.map?.name.split(' ')[1], shelter = nu
         // provides high-frequency pits, rain traces and local polish.
         float seamWeight=(1.-smoothstep(.006,.046,abs(fine-.09)))*
           smoothstep(-.16,.16,grain)*(1.-smoothstep(.03,.14,surfaceFootprint));
-        diffuseColor.rgb*=vec3(.835,.857,.86)+area*vec3(.34,.32,.25)
+        diffuseColor.rgb*=vec3(.729,.801,.831)+area*vec3(.27,.26,.21)
           +speck*vec3(.23,.17,.105)+grain*.11+fine*.13*detail+seamWeight*.14;
       #elif defined(LAYERED_SCHIST)
         // Closely spaced layers in the darker west-facing masonry.
-        diffuseColor.rgb*=vec3(.78,.89,.98)+area*.31+speck*vec3(.25,.17,.12)
+        diffuseColor.rgb*=vec3(.801,.847,1.049)+area*.31+speck*vec3(.25,.17,.12)
           +grain*.09+fine*detail*vec3(.24,.30,.31)+wear*.065;
       #elif defined(DRESSED_GRANITE)
         // Fine dark inclusions and lighter warm crystals on a matte field.
@@ -400,7 +400,7 @@ export function weatherSurface(m, kind = m.map?.name.split(' ')[1], shelter = nu
         diffuseColor.rgb*=(1.+.16*area+.09*speck+.08*grain)
           *mix(vec3(1.015,1.04,1.07),vec3(.92,.819,.706),thinM);
       #elif defined(OPEN_SOIL)
-        diffuseColor.rgb*=1.+area*vec3(.38,.34,.29)+speck*.19+grain*.125+fine*vec3(.46,.37,.26);
+        diffuseColor.rgb*=1.+area*vec3(.21,.19,.16)+speck*.24+grain*.125+fine*vec3(.58,.42,.29);
       #else
         diffuseColor.rgb*=1.+area*vec3(.38,.34,.29)+speck*.19+grain*.125+fine*.14*detail-wear*.15;
       #endif
@@ -514,7 +514,7 @@ export function weatherSurface(m, kind = m.map?.name.split(' ')[1], shelter = nu
       #include <roughnessmap_fragment>
       #ifdef CARVED_SOAPSTONE
         // Retain the duller recesses from the relief's packed roughness map.
-        roughnessFactor=clamp(roughnessFactor+.12*speck+.06*grain-.083*seamWeight-.065,.29,1.);
+        roughnessFactor=clamp(roughnessFactor+.12*speck+.06*grain-.095*seamWeight-.104,.29,1.);
       #elif defined(LAYERED_SCHIST)
         roughnessFactor=clamp(roughnessFactor+.09*speck-.12*fine*detail,.45,1.);
       #elif defined(DRESSED_GRANITE)
@@ -552,6 +552,23 @@ export function weatherSurface(m, kind = m.map?.name.split(' ')[1], shelter = nu
         reflectedLight.indirectDiffuse += diffuseColor.rgb * RECIPROCAL_PI *
           hemisphereLights[0].skyColor * vec3(.29,.27,.245)*bounceM;
         reflectedLight.indirectSpecular *= (1.-.42*coverM)*(1.-.7*contactM);
+        #ifdef BELUR_COURT
+          // Open cross-hall (layout.frontHall). Occlude the cool sky
+          // towards its core and return a warmer strip of light from the
+          // sunlit paving outside the south and east openings.
+          vec2 bay=vFabric.xz-vec2(40.1,3.9);
+          vec2 edgeDist=abs(bay);
+          float opening=min(max(edgeDist.x-11.2,edgeDist.y-4.5),
+                            max(edgeDist.x-6.25,edgeDist.y-8.95));
+          float hall=(1.-smoothstep(-1.,.7,opening))*(1.-smoothstep(4.,4.65,vCourt.w));
+          float inside=hall*coverM;
+          reflectedLight.indirectDiffuse*=1.-.42*inside;
+          float returnM=max(smoothstep(-4.,4.,bay.y),smoothstep(2.,10.,bay.x));
+          vec3 southEast=viewMatrix[2].xyz*.79+viewMatrix[0].xyz*.61;
+          float sideM=max(dot(normal,southEast),0.);
+          reflectedLight.indirectDiffuse+=diffuseColor.rgb*RECIPROCAL_PI*
+            hemisphereLights[0].skyColor*vec3(1.98,1.08,.47)*hall*returnM*(sideM+.52*downM);
+        #endif
       #endif
       #if defined(BURNISHED_FACE) && NUM_HEMI_LIGHTS > 0
         // A broad reflected sky lobe, attenuated by surface roughness.

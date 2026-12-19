@@ -82,3 +82,7 @@ The revised Hampi supports use 8,574 triangles per near carving and 874 per dist
 ## Craft follow-up after `f27867f`
 
 The horse and elephant musculature and markings, the sculpted Belur bracket faces, the timber knee joints and market counter goods, the court fill light, the cloud and planting layout, and the festival lamp proxies are conjectural. They illustrate one possible appearance for these places and their inhabitants. The existing evidence classifications and source quotations still apply.
+
+## Living districts and light
+
+Hampi's dry skyline and Belur's more humid outlook use separate cloud density and atmospheric colour settings. The Hampi festival uses emissive window openings in the illustrative districts. The reconstruction still caps active festival lamps at six real lights. In Belur's front hall, the stone shader reduces overhead fill and approximates reflected light from paving outside the openings. Soapstone polish, atmospheric conditions, the timing and placement of distant lights and the strength of these reflections are artistic choices.
