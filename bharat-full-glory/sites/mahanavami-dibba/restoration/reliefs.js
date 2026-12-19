@@ -28,6 +28,8 @@ const programs = {
   southStudy: ['elephant', 'drum pair dancer', 'horse horse people'],
   chamberNorth: ['people pair people drum dancer pair', 'horse horse people elephant people horse', 'pair drum dancer dancer drum pair'],
   chamberSouth: ['dancer drum pair people pair dancer', 'elephantBack people horseBack horseBack people elephantBack', 'people pair drum dancer people pair'],
+  parapetNorth: ['horse horse people elephant horse people'],
+  parapetSouth: ['elephantBack elephantBack people horseBack horseBack people'],
   landingNorth: ['elephant horse horse people pair drum dancer', 'horse horse people elephant elephant people'],
   landingSouth: ['pair dancer drum people horseBack horseBack elephantBack elephantBack', 'people dancer pair drum dancer pair'],
 };
@@ -47,7 +49,7 @@ export function reliefBand(region, row, width, height, hasBake, sculpt = false) 
   });
   return {
     key, width, height, sculpt, panels,
-    course: region.startsWith('landing') ? (row ? 'return' : 'front')
+    course: region.startsWith('parapet') ? 'coping' : region.startsWith('landing') ? (row ? 'return' : 'front')
       : region.startsWith('chamber') ? 'interior'
       : region==='southStudy' ? (row===2 ? 'base' : 'lower')
       : ['upper','upper','middle','middle','lower'][row],
@@ -65,13 +67,13 @@ export function reliefGeometry(T, band, heightAt) {
   const { width, height, panels, sculpt } = band;
   // Sample the landing more finely along the profile. Thin out quiet
   // stretches of the bed while keeping both rows at every silhouette.
-  const segments = sculpt ? 61 : 1;
+  const segments = sculpt ? 69 : 1;
   const positions = [], uv = [], indices = [];
   for (const [j, panel] of panels.entries()) {
     let previous=[];
     for (let y = 0; y <= segments; y++) {
       const v=y/segments, row=[];
-      const u=x=>(panel.slot + (.5 + x/segments*127)/128)/8;
+      const u=x=>(panel.slot + (.5 + x/segments*191)/192)/8;
       const depths=Array.from({length:segments+1},(_,x)=>sculpt ? heightAt(u(x),v) : 0);
       for(let x=0;x<=segments;x++){
         if(x>1 && x<segments-1 && x%5 &&

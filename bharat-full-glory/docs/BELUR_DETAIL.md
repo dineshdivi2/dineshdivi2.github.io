@@ -10,9 +10,9 @@ From the court, face the door and look up on your left. The nearer figure raises
 
 ## Limits of the reading
 
-The two figures share a hand-built sectional profile with different hip offsets, bent knees, head turns, arm paths and attributes. The foliage, ornaments, folds and attendants are simplified. The attendants’ offerings and the monkey described in the mirror group are unresolved. The design leaves out inscriptions because a reading and stone location have yet to be verified. Other bays retain repeated figure studies.
+The two Blender bodies use individually posed leg, torso, shoulder and hand sections fused by voxel remeshing. The frontal studies follow the two YatrikaOne photographs linked above. For the parrot, the photograph and its caption place the bird on the viewer�s right, differing from the numbered sequence. The opposite wrist ends at the cuff as photographed. Its condition in 1870 remains unknown. The enlarged disc of hair, carved facial planes, girth of the limbs, finger positions and hanging ties are interpretations. The reverse surfaces are inferred. Run `blender -b -t 4 -P tools/belur_figures.py` from the repository root to regenerate the two runtime bodies. The faces, attributes and ornaments are generated in `madanika.js`. The foliage, ornaments, folds and attendants are simplified. The attendants’ offerings and the monkey described in the mirror group are unresolved. The design leaves out inscriptions because a reading and stone location have yet to be verified. Other bays retain repeated figure studies.
 
-The portal cornice projects 1.32 m in this model. To leave the two silhouettes visible, five progressively projecting courses extend from each pillar beneath a turned pedestal. The rear support continues to a horizontal bearing block at the eave. The stone lengths, course breaks and projection are construction hypotheses. These dimensions have no survey status.
+The portal cornice projects 1.32 m in this model. To leave the two silhouettes visible, five progressively projecting courses extend from each pillar beneath a turned pedestal. The rear support continues to a horizontal bearing block at the eave. The stone lengths, course breaks, projection and 117 mm shift of the L1a support along the screen to clear the portal are construction hypotheses. These dimensions have no survey status.
 
 For a geometry check, run the picking and door checks described in the repository. From a camera at (21.94, 6.38, 3.30), look at (20.26, 6.84, 2.96) for the mirror group. Move south to z = 5.90 for the bird. The face, torso and hand-held attribute should each select the same bracket in each view.
 
@@ -22,7 +22,7 @@ The turned wrists, open vine curls, asymmetric hem, coiled hair and details of t
 mirror rim and bird feathers are modelled interpretations. The elbow and wrist
 profiles run along curved axes. Each group remains one selectable stone figure.
 
-The doorway study retains the existing opening and outer dimensions. A deeper
+The doorway study retains the existing clear opening. Two banded shafts and their architrave project on either side following the [modern east view](https://yatrikaone.com/wp-content/uploads/travel/destination/India/Karnataka/Belur/ChennaKeshava/Entrance/East/E_17_1_987_1_east_entrance_1_rs_wm.jpg). Section, projection, finish and the junction with the older carved relief are interpretations. The turned collars, splayed corbels and inset ceiling panels of the lost Naganaikan Mantapam are comparative design choices. Its footprint remains based on Plate II. The lower shrine registers repeat anonymous figure and elephant studies. Their mouldings, spacing and poses have no individual attribution. A deeper
 throat behind the inner bead provides a physical return. The swept petals, wing
 feathers, muzzle, mane tips and leaf channels are interpolations in the Blender
 depth bake. Only the reveal and projecting courses model actual undercuts.

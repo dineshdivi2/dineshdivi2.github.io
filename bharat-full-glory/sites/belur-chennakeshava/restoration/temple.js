@@ -196,13 +196,84 @@ export function buildMainTemple(ctx) {
   }
   const railTop = J + RAIL_H;
 
-  for (const e of sanctumEdges) {
-    course(e,J,J+.5,.4,SOAP);
-    course(e,J+.5,J+.64,.32,SOAP_DARK);
-    course(e,J+.64,J+1.25,.32,SOAP);
-    course(e,J+1.25,J+1.37,.38,SOAP_DARK);
-    frieze(e,J+.05,.4,.4,'belurElephants');
-    frieze(e,J+.65,.6,.32,'belurPilasters',.4);
+  // Round the exposed star points with a fillet, a recessed neck and a
+  // second weathering course. Butt joints stop short of the mitred corners.
+  const reliefs=[],niches=[];
+  for(const e of sanctumEdges){
+    for(const [lo,hi,d,c] of [
+      [0,.062,.455,SOAP],[.062,.425,.377,'#9a9a92'],[.425,.46,.421,SOAP_DARK],
+      [.46,.498,.47,SOAP],[.498,.534,.445,SOAP_DARK],[.534,.591,.365,SOAP],
+      [.591,.615,.383,'#888a84'],[.615,.651,.418,SOAP],
+      [.651,1.195,.302,'#9a9b96'],[1.195,1.227,.384,SOAP_DARK],
+      [1.227,1.267,.45,SOAP],[1.267,1.307,.398,SOAP_DARK],
+      [1.307,1.37,.436,SOAP]
+    ])course(e,J+lo,J+hi,d,c);
+    const ry=Math.atan2(e.nx,e.nz);
+    for(const [d,y,pitch,items] of [[.373,.068,.434,reliefs],[.305,.659,.397,niches]]){
+      const [lo,hi]=limits(e,d,d+.095),count=Math.max(1,Math.round((hi-lo)/pitch));
+      if(hi-lo<.18)continue;
+      const step=(hi-lo)/count;
+      for(let i=0;i<count;i++){
+        const u=(lo+(i+.5)*step)/e.len;
+        items.push(mat(e.ax+(e.bx-e.ax)*u+e.nx*d,J+y,e.az+(e.bz-e.az)*u+e.nz*d,
+          0,ry,0,step/pitch,1,.93+.076*Math.sin(7*i+lo)));
+        if(i>0&&i%3===0){
+          const t=(lo+i*step)/e.len;
+          sb.add(box(.011,.32,.013),mat(e.ax+(e.bx-e.ax)*t+e.nx*d,J+y+.18,
+            e.az+(e.bz-e.az)*t+e.nz*d,0,ry),'#515452');
+        }
+      }
+    }
+  }
+  // True relief in the lower registers. The recess runs between the legs
+  // and under the trunk. Leave the existing narrative hall bands intact.
+  const animal=kit.builder(),niche=kit.builder();
+  function reliefPlate(builder,outline,z,depth,bevel,tint){
+    const shape=new THREE.Shape(outline.map(([x,y])=>new THREE.Vector2(x,y)));
+    const geo=new THREE.ExtrudeGeometry(shape,{depth,bevelSegments:1,bevelSize:bevel,bevelThickness:bevel});
+    builder.add(geo,mat(0,0,z),tint);
+  }
+  reliefPlate(animal,[[-.16,.038],[-.149,.119],[-.163,.194],[-.145,.257],
+    [-.112,.285],[-.036,.29],[.044,.269],[.093,.287],[.138,.269],
+    [.154,.222],[.153,.123],[.171,.087],[.184,.105],[.185,.066],[.149,.054],
+    [.124,.092],[.11,.164],[.077,.148],[.074,.081],[.095,.037],[.036,.037],
+    [.024,.13],[-.079,.116],[-.111,.073],[-.1,.037]],0,.044,.012,SOAP);
+  for(const x of [-.061,.092])animal.add(kit.segment(x,.15,.021,x+.014,.024,.018,.031,.024,6),null,SOAP_DARK);
+  reliefPlate(animal,[[.019,.251],[.058,.269],[.094,.241],[.071,.181],[.042,.174]],.049,.02,.01,SOAP);
+  animal.add(kit.segment(.117,.181,.048,.19,.144,.041,.013,.002),null,SOAP);
+  for(const [x,y,r] of [[-.046,.201,.041],[-.046,.199,.024]]){
+    animal.add(kit.torus(r,.005,4,10),mat(x,y,.056),SOAP);
+  }
+  animal.add(kit.sphere(.009,6,4),mat(.124,.229,.057),'#565750');
+  animal.add(kit.segment(-.158,.238,.021,-.189,.081,.02,.009,.006),null,SOAP_DARK);
+  // Small anonymous standing reliefs, kept within narrow architectural bays.
+  reliefPlate(niche,[[-.079,.039],[-.046,.137],[-.063,.2],[-.038,.27],
+    [-.096,.297],[-.092,.328],[-.046,.367],[.04,.363],[.09,.281],
+    [.061,.248],[.034,.279],[.052,.223],[.039,.155],[.073,.043],
+    [.029,.047],[.007,.121],[-.014,.048]],0,.046,.01,SOAP);
+  niche.add(kit.torus(.052,.009,4,10),mat(-.008,.347,.053,0,0,0,.73,1,1),SOAP);
+  niche.add(kit.torus(.043,.008,4,10),mat(-.003,.22,.051,0,0,.28,1,.53,1),SOAP);
+  niche.add(kit.sphere(1,8,6),mat(0,.406,.037,0,0,-.17,.042,.056,.052),SOAP);
+  for(const d of [-1,1]){
+    niche.add(kit.lathe([[.028,0],[.035,.056],[.019,.079],[.019,.373],
+      [.026,.395],[.036,.42],[.032,.447]],6),mat(d*.153,0,.044),SOAP);
+    niche.add(box(.396,.03,.113),mat(0,d<0?.015:.467,.048),SOAP_DARK);
+  }
+  niche.add(box(.255,.035,.135),mat(0,.504,.055),SOAP);
+  // Soften the broad planes of the die, then raise the shallow carvings
+  // out of the shadow of the cornice. No change to the ambient light.
+  for(const [b,items] of [[animal,reliefs],[niche,niches]]){
+    const relief=b.build(),{position,color,normal}=relief.attributes;
+    for(let i=0;i<position.count;i++){
+      const exposure=1+.82*THREE.MathUtils.smoothstep(position.getZ(i),.005,.068);
+      color.setXYZ(i,color.getX(i)*exposure,color.getY(i)*exposure,color.getZ(i)*exposure);
+      if(normal.getZ(i)>.99){
+        const nx=position.getX(i)*1.47,ny=(position.getY(i)-.182)*2.1;
+        const inv=1/Math.hypot(nx,ny,1);
+        normal.setXYZ(i,nx*inv,ny*inv,inv);
+      }
+    }
+    g.add(kit.instanced(relief,BM.soap,id,items));
   }
 
   // ---- screens, pillars and bracket figures ----
@@ -263,7 +334,8 @@ export function buildMainTemple(ctx) {
       screens++;
       for (const s of [-1, 1]) {
         const px = mx + ((bx - ax) / len) * s * (span / 2 - .31) + nx * 0.32;
-        const pz = mz + ((bz - az) / len) * s * (span / 2 - .31) + nz * 0.32;
+        const pz = mz + ((bz - az) / len) * s * (span / 2 - .31) + nz * 0.32
+          + (code==='L1' && s<0 ? .117 : 0);
         pillarM.push(mat(px, railTop, pz));
         bracketIds.push(code+(s<0?'a':'b'));
         const entrancePair=code==='L1';
@@ -329,12 +401,16 @@ export function buildMainTemple(ctx) {
       const F = mat(x - e.nx * 0.1, yb, z - e.nz * 0.1, 0, ry, 0, scaleX, 1, 1);
       const put = (geo, m, c) => frame.add(geo, F.clone().multiply(m), c);
       for(const d of [-1,1]){
-        put(kit.cyl(.058,.067,1.51,8),mat(d*.32,.84,.12),SOAP);
+        put(kit.lathe([[.089,.095],[.089,.18],[.068,.213],[.078,.302],
+          [.049,.344],[.054,1.233],[.078,1.331],[.074,1.374],[.055,1.405],
+          [.089,1.459],[.096,1.547],[.103,1.569]],8),mat(d*.32,0,.12),SOAP);
         put(kit.cyl(.053,.067,.86,6),mat(d*.29,2.84,.12),SOAP_DARK);
       }
       for(let i=0;i<4;i++)put(box(.69-i*.09,.163,.4-i*.047),mat(0,2.16+i*.16,.06),SOAP);
       put(kit.sphere(.16,8,4),mat(0,2.88,.1),SOAP);
-      put(box(0.74, 0.12, 0.42), mat(0, 0.04, 0), SOAP);
+      put(box(.816,.043,.503),mat(0,.011,0),SOAP_DARK);
+      put(box(.748,.075,.441),mat(0,.069,0),SOAP);
+      put(box(.862,.058,.503),mat(0,1.538,0),SOAP_DARK);
       put(box(0.84, 0.12, 0.46), mat(0, 1.62, 0), SOAP);
       put(kit.squarePyramid(), mat(0, 1.68, 0, 0, 0, 0, 0.36, 0.4, 0.18), SOAP);
     }

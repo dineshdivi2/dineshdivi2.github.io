@@ -1,7 +1,8 @@
 // Narasimhachar pp. 3–7, Plates X–XV. Layouts are readings of the
 // registers. Small, purpose-made reliefs, never facsimiles of a sculpture.
 import { carvedBay } from './bay.js';
-import { person, sculpt } from '../../../src/restoration/figures.js';
+import { carveFigure } from './madanika.js';
+import { person } from '../../../src/restoration/figures.js';
 
 const rows = {
   R1:['kesava','court','lions'], R3:['lakshmi','stride','gift'],
@@ -368,14 +369,11 @@ function sculptedForm(T,rows,folds=false){
 // by temple.js. Keep the base and the abacus square to their bearing planes.
 function entranceFigure({THREE:T,kit},mirror){
   const {mat,sphere,torus,segment,lathe}=kit;
-  const b=kit.builder(), side=mirror?1:-1;
+  const b=kit.builder();
   const oval=(x,y,z,w,h,d,c=PALE,rz=0,ry=0)=>
     b.add(sphere(1,9,6),mat(x,y,z,0,ry,rz,w,h,d),c);
   const rod=(a,q,r,t=r,c=MID)=>b.add(segment(...a,...q,r,t,9),null,c);
   const bead=(x,y,z,r,c=PALE)=>b.add(sphere(r,5,3),mat(x,y,z),c);
-  const ring=(x,y,z,r,t,c=PALE,rx=0,ry=0)=>
-    b.add(torus(r,t,5,20),mat(x,y,z,rx,ry),c);
-
   // Continuous sections along a curved axis. Transport the frame around
   // the elbow so the narrowing wrist does not introduce a twisted seam.
   function sweep(path,radii,colour,n=8){
@@ -398,14 +396,31 @@ function entranceFigure({THREE:T,kit},mirror){
     b.add(geo,null,colour);
   }
   // Support and stepped pediment behind the undercut silhouette.
-  rod([0,0,-.24],[0,1.78,-.062],.152,.193,DARK);
+  rod([0,0,-.24],[0,1.78,-.157],.127,.114,DARK);
   b.add(lathe([[0,-.079],[.334,-.079],[.356,-.047],[.326,-.024],
     [.304,-.019],[.316,.012],[.35,.039],[.35,.065],[0,.065]],24),
-    mat(0,0,-.08,-.26,0,0,1,1,.71),MID);
-  for(let i=-6;i<=6;i++)oval(.314*Math.sin(i*.23),.032,.223*Math.cos(i*.23)-.08,
+    mat(0,.006,.011,0,0,0,1.38,1,1.04),MID);
+  for(let i=-10;i<=10;i++)oval(.435*Math.sin(i*.15),.032,.325*Math.cos(i*.15)+.011,
     .042,.044,.031,PALE,i*.12);
   b.add(kit.box(.55,.098,.45),mat(0,1.81,-.043,-.26),MID);
   // Pierced branches, buds and curled leaves frame the headdress.
+  // Follow the edge through the shoulders to the foot. Alternate volutes
+  // curl inwards and outwards, bridging the stems behind the upper arm.
+  for(const d of [-1,1]){
+    for(let j=0;j<9;j++){
+      const cy=.52+.126*j,cx=.36+.083*Math.sin((cy-.55)*2.7)-.12*Math.max(0,cy-1.19);
+      const path=[],radii=[];
+      for(let k=0;k<=15;k++){
+        const r=.079*(1-k/18),a=k*.55;
+        path.push([d*(cx+r*Math.cos(a)),cy+r*Math.sin(a)*(j%2?1:-1),-.071+.018*Math.cos(a)]);
+        radii.push(.015-.008*k/15);
+      }
+      sweep(path,radii,MID,5);
+    }
+    sweep([[d*.32,.095,-.035],[d*.399,.405,-.053],[d*.422,.88,-.061],
+      [d*.447,1.217,-.054],[d*.382,1.49,-.055],[d*.204,1.665,-.05],[0,1.71,-.045]],
+      [.031,.032,.026,.026,.028,.029,.037],MID);
+  }
   for(const d of [-1,1]){
     let p=[d*.095,1.02,-.114];
     for(let j=1;j<=12;j++){
@@ -447,120 +462,10 @@ function entranceFigure({THREE:T,kit},mirror){
       [.166*d,1.003,-.066],[.215*d,1.117,-.055]],[.039,.044,.03,.019,.014],MID);
     for(let j=0;j<6;j++)leaf(.149*d,.49+.085*j,-.084,.092*d,.091,.95);
   }
-  // Offset standing leg and bent knee. Both feet bear on the pedestal.
-  for(const d of [-1,1]){
-    const x=.083*d,knee=x+(d===side ? .034 : .006)*side,z=d===side ? .147 : .05;
-    oval(x,.113,.103,.049,.04,.1,PALE,0,d*.32);
-    b.add(sculptedForm(T,[[.107,x,.034,.041,.05],[.164,x,.038,.039,.051],
-      [.295,knee,.065,.064,z*.78],[.404,knee,.059,.056,z],
-      [.49,knee,.066,.072,z],[.66,x+.046*side,.088,.085,.049],
-      [.813,x+.054*side,.096,.081,.034]]),null,PALE);
-    for(const y of [.155,.19])ring(x,y,.059,.045,.011,MID,Math.PI/2);
-  }
-  b.add(sculptedForm(T,[[.49,.026*side,.155,.106,.093],[.535,.03*side,.169,.117,.088],
-    [.679,.062*side,.178,.123,.042],[.773,.061*side,.179,.126,.031],
-    [.85,.046*side,.148,.105,.03]],true),null,MID);
-  b.add(sculptedForm(T,[[.79,.05*side,.155,.112,.031],[.869,.042*side,.126,.09,.035],
-    [.95,.007*side,.109,.083,.033],[1.025,-.02*side,.127,.095,.031],
-    [1.111,-.042*side,.166,.12,.046],[1.169,-.045*side,.176,.103,.033],
-    [1.216,-.04*side,.166,.085,.028],[1.258,-.037*side,.066,.066,.033],
-    [1.357,-.028*side,.059,.066,.049]]),null,PALE);
-  // Scalloped belt and nested strings of beads.
-  for(const [h,x,w,sag,z] of [[.819,.049,.164,.035,.164],[.776,.057,.179,.063,.177],
-    [1.238,-.044,.13,.163,.177],[1.249,-.042,.096,.104,.173]]){
-    for(let j=-10;j<=10;j++){
-      const a=j/10;
-      bead(x*side+a*w,h-sag*(1-a*a),z-.093*a*a,.014);
-    }
-  }
-  oval(.053*side,.737,.183,.035,.069,.021);
-  oval(-.044*side,1.073,.179,.028,.041,.017);
-  // Festooned girdle, hanging chain and layered fan of a pleated drape.
-  for(let k=-2;k<=2;k++){
-    const ax=.053*side+.061*k;
-    sweep([[ax-.032,.773,.151],[ax-.017,.702,.181],[ax,.687,.184],
-      [ax+.02,.7,.18],[ax+.032,.773,.151]],[.008,.007,.007,.007,.008],PALE,5);
-    bead(ax,.666,.178,.015);
-    for(let i=-1;i<=1;i++)bead(ax+.011*i,.649+.009*Math.abs(i),.18,.007);
-  }
-  for(let j=-4;j<=4;j++){
-    const x=.053*side+j*.011;
-    sweep([[x,.716,.169],[x-.027*side,.615,.194],[x-.038*side+j*.009,.501,.208],
-      [x-.053*side+j*.012,.44+.015*Math.abs(j),.196]],[.006,.009,.013,.004],j%2?MID:PALE,6);
-  }
-  // Face turns to the object. Ornaments and hair mass are carved in stone.
-  const face=mat(-.035*side,1.387,.069,.086,side*.484,-.071*side);
-  const head=(x,y,z,w,h,d,c=PALE,rz=0)=>b.add(sphere(1,11,7),
-    face.clone().multiply(mat(x,y,z,0,0,rz,w,h,d)),c);
-  head(0,.041,-.042,.129,.149,.12,MID);
-  head(-.086*side,.115,-.052,.088,.084,.092,MID);
-  b.add(sculpt(kit,'bracketFace'),face,PALE,'raw');
-  for(let i=0;i<5;i++){
-    b.add(torus(.078-.007*i,.009,5,16),
-      face.clone().multiply(mat(-.086*side,.129+i*.012,-.052,1.57,0,0,1,.94,1)),PALE);
-  }
-  // Recessed kohl line, gently raised eyelids and pierced ear pendants.
-  for(const d of [-1,1]){
-    for(const upper of [0,1,2]){
-      const arc=[];
-      for(let j=0;j<=8;j++){
-        const t=j/8,x=.014+.054*t, bow=Math.sin(Math.PI*t);
-        const z=.106-.023*t*t+.004*bow;
-        arc.push(new T.Vector3(d*x,-.007+.009*t+[0,.008,.022][upper]*bow,z));
-      }
-      const line=new T.TubeGeometry(new T.CatmullRomCurve3(arc),10,upper===1?.004:.0028,6,false);
-      b.add(line,face,upper===1?PALE:MID);
-    }
-    head(d*.041,-.001,.105,.005,.005,.004,DARK);
-    for(let k=-2;k<=2;k++)
-      head(d*(.112+.019*k),-.11+.006*k*k,.018,.009,.014,.009,k%2?PALE:MID);
-    head(d*.106,-.023,0,.022,.044,.018);
-    b.add(torus(.035,.011,5,15),face.clone().multiply(mat(.112*d,-.077,.012)),PALE);
-    head(.112*d,-.122,.013,.019,.027,.021);
-  }
-  for(let i=-6;i<=6;i++)head(.111*Math.sin(.23*i),.064+.009*Math.abs(i),
-    .112*Math.cos(.23*i),.016,.023,.019);
-  head(0,.048,.105,.011,.021,.009);
-
-  const arm=(shoulder,elbow,hand)=>{
-    const between=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
-    sweep([between(shoulder,elbow,-.16),shoulder,between(shoulder,elbow,.32),
-      between(shoulder,elbow,.84),elbow,between(elbow,hand,.26),
-      between(elbow,hand,.84),hand],[.016,.055,.059,.041,.043,.047,.028,.03],PALE,12);
-    rod(between(shoulder,elbow,.39),between(shoulder,elbow,.48),.061,.06,MID);
-    for(const t of [.68,.77,.86]){
-      const pt=k=>elbow.map((v,i)=>v+(hand[i]-v)*k);
-      rod(pt(t),pt(t+.055),.043,.043,MID);
-    }
-    oval(...hand,.042,.046,.037);
-  };
-  arm([-.175*side,1.197,.034],[-.291*side,1.045,.095],[-.128*side,.845,.133]);
-  if(mirror){
-    arm([.119,1.197,.037],[.251,1.039,.138],[.279,1.263,.24]);
-    rod([.28,1.224,.24],[.28,1.338,.24],.013);
-    oval(.28,1.407,.24,.087,.092,.019,MID,0,-.71);
-    ring(.28,1.407,.24,.088,.012,PALE,0,-.71);
-    ring(.266,1.407,.256,.071,.005,PALE,0,-.71);
-    for(let i=-1;i<=2;i++)oval(.269,1.255+i*.013,.269,.031,.008,.012,PALE,.12);
-    bead(.28,1.216,.24,.021);
-  }else{
-    arm([-.119,1.197,.037],[-.236,.992,.114],[-.296,1.208,.181]);
-    oval(-.305,1.297,.181,.045,.075,.041,PALE,-.362);
-    oval(-.31,1.29,.211,.027,.054,.015,MID,-.38);
-    bead(-.278,1.36,.18,.038);
-    bead(-.262,1.367,.211,.007,DARK);
-    sweep([[-.259,1.36,.18],[-.231,1.354,.18],[-.224,1.328,.18]],
-      [.019,.012,.001],PALE);
-    for(let j=-1;j<=1;j++){
-      const x=-.334+j*.013;
-      sweep([[x,1.293,.212],[x-.014,1.244,.201],[x-.059,1.14,.167],
-        [x-.065,1.111+j*j*.024,.16]],[.012,.012,.009,.001],j?PALE:MID,6);
-    }
-    for(let j=0;j<3;j++)oval(-.278+j*.011,1.22,.2+j*.006,.009,.027,.012,PALE,-.69);
-  }
+  carveFigure(kit,b,mirror);
   // Shorter subsidiary figures lean inward under the projection. These
   // are compositional studies, with no claim for their attributes.
-  for(const [x,h,z] of [[-.245,.368,.068],[.234,.394,.045],[.162,.256,.152]]){
+  for(const [x,h,z] of (mirror ? [[-.34,.403,.079],[.348,.381,.045],[-.381,.243,.146]] : [[-.351,.32,.072],[.343,.424,.05],[.27,.267,.156]])){
     const d=Math.sign(x), w=h*.16;
     const hip=x+.014*d, shoulder=x-.018*d;
     b.add(sculptedForm(T,[
@@ -591,22 +496,17 @@ function entranceFigure({THREE:T,kit},mirror){
     oval(.224*Math.sin(a),1.661,.167*Math.cos(a)-.063,.035,.072,.029,PALE,-a*.35,a);
   }
   for(let j=-7;j<=7;j++){
-    const a=j*.2;
-    const x=.304*Math.sin(a),z=.195*Math.cos(a)-.08;
+    const a=j*.21;
+    const x=.431*Math.sin(a),z=.332*Math.cos(a)+.01;
     leaf(x,.02,z,.026*Math.sin(a),.086,.87);
     bead(x,-.019,z,.013);
-  }
-  // Carved hem and hanging chain on the weight-bearing hip.
-  for(let i=-2;i<=2;i++){
-    const x=.134*side+i*.013;
-    sweep([[x,.77,.153],[x+.063*side,.67,.119],[x+.064*side,.565,.11],
-      [x+.034*side,.505,.139]],[.006,.01,.008,.004],i%2?MID:PALE,5);
   }
   // Subtle warm reflected light beneath the projecting eave. Bake only
   // the broad gradient into the existing colour channel of the two studies.
   const geo=b.build(), {position,color}=geo.attributes;
   for(let i=0;i<position.count;i++){
-    const w=1+.54*T.MathUtils.smoothstep(position.getY(i),.84,1.42);
+    const w=(.84+1.14*T.MathUtils.smoothstep(position.getZ(i),-.13,.22))
+      *(1+.17*T.MathUtils.smoothstep(position.getY(i),.84,1.42));
     color.setXYZ(i,color.getX(i)*w,color.getY(i)*w,color.getZ(i)*w);
   }
   return geo;
@@ -618,7 +518,7 @@ export function addSculptures(ctx,g,BM,matrices,ids,bracket){
   for(const code of studies){
     const index=ids.indexOf(code);
     if(index<0)continue;
-    const mesh=kit.instanced(entranceFigure(ctx,code==='L1a'),BM.soap,'main-temple',[matrices[index]]);
+    const mesh=kit.instanced(entranceFigure(ctx,code==='L1a'),BM.carved,'main-temple',[matrices[index]]);
     mesh.userData.details=[code];
     g.add(mesh);
   }
@@ -652,7 +552,7 @@ export function addPortal(ctx,g,BM,M,name){
   const add=(w,y,h,z,d,c)=>support.add(ctx.kit.box(w,h,d),M.clone().multiply(ctx.kit.mat(0,y,z)),c);
   add(3.17,3.21,6.42,-.18,1.57,DARK);
   add(3.38,5.48,.16,.43,1.37,MID);
-  add(3.59,5.61,.1,.47,1.5,PALE);
+  add(3.352,5.61,.1,.443,1.446,PALE);
   add(3.28,5.94,.56,.33,1.08,MID);
   add(3.54,6.28,.13,.45,1.47,PALE);
   add(3.71,6.39,.09,.48,1.68,MID);

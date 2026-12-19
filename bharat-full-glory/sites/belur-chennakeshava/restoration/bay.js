@@ -163,10 +163,37 @@ export function carvedBay(ctx,g,BM,M,bake){
   face.applyMatrix4(M);
   face.userData.detail='east';
   g.add(face);
-  const slab=kit.builder(),wood=kit.builder(),metal=kit.builder();
+  const slab=kit.builder(),wood=kit.builder(),metal=kit.builder(),posts=kit.builder();
   const {box,mat:at}=kit;
   const put=(b,geo,m,col)=>b.add(geo,M.clone().multiply(m),col);
   slab.add(reveal(THREE),M,'#aba997','raw');
+  // Two deeply turned engaged jambs in the modern east photograph.
+  // Retain the baked jamb figures outside their shafts. The stone courses
+  // return across the caps into a stepped lintel carrying the central panel.
+  const profile=[[.162,.658],[.162,.735],[.126,.763],[.127,.8],
+    [.144,.809],[.142,.848],[.112,.868],[.117,.918],[.131,.944],
+    [.149,1.07],[.155,1.164],[.169,1.172],[.169,1.208],[.148,1.228],
+    [.143,1.27],[.163,1.283],[.164,1.315],[.12,1.332],[.116,1.397],
+    [.127,1.461],[.124,1.896],[.147,1.95],[.151,1.993],[.143,2.001],
+    [.147,2.038],[.159,2.041],[.159,2.076],[.118,2.092],[.118,2.147],
+    [.142,2.156],[.144,2.183],[.12,2.196],[.119,2.238],[.154,2.263],
+    [.157,2.291],[.119,2.304],[.114,2.358],[.129,2.416],[.154,2.471],
+    [.158,2.51],[.132,2.534],[.119,2.571],[.12,2.694],[.14,2.757],
+    [.162,2.805],[.175,2.831],[.176,2.878],[.158,2.889],[.152,2.911],
+    [.171,2.922],[.176,2.956],[.135,2.968],[.129,3.003],[.146,3.042],
+    [.201,3.068],[.204,3.12]];
+  for(const d of [-1,1]){
+    put(posts,kit.lathe(profile,34),at(d*1.191,0,1.147),'#dcd8ce');
+    for(const [w,y,h,front] of [[.391,.076,.152,1.366],[.34,.386,.468,1.307],
+      [.383,.641,.054,1.354],[.428,3.164,.088,1.36],[.495,3.233,.05,1.436],
+      [.523,3.282,.048,1.41],[.59,3.342,.072,1.49],[.572,3.396,.036,1.45]])
+      put(posts,box(w,h,front-.991),at(d*1.191,y,(front+.991)/2),'#e5dfce');
+  }
+  for(const [y,h,front] of [[3.143,.038,1.144],[3.181,.033,1.185],
+    [3.236,.071,1.242],[3.291,.033,1.273],[3.335,.052,1.322]])
+    put(posts,box(1.989,h,front-.99),at(0,y,(front+.99)/2),'#e0ddce');
+  for(let j=-17;j<=17;j++)
+    put(posts,kit.sphere(.026,7,4),at(j*.053,3.231,1.242),'#fff8e4');
   // Separate bearing courses under the projected relief. Overhanging
   // throats cast genuine shadows below the winged figure at an oblique view.
   for(const [width,y,height,front,colour] of [
@@ -226,7 +253,7 @@ export function carvedBay(ctx,g,BM,M,bake){
   const hardware=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.59,roughness:.49});
   const darkWood=mats.timber.clone();
   darkWood.color.set('#b6cfda');
-  for(const [b,m] of [[slab,BM.soap],[wood,darkWood],[metal,hardware]]){
+  for(const [b,m] of [[slab,BM.soap],[posts,BM.carved],[wood,darkWood],[metal,hardware]]){
     const mesh=kit.mesh(b.build(),m,'main-temple');
     mesh.userData.detail='east';
     g.add(mesh);

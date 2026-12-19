@@ -27,6 +27,35 @@ export function anchorHall(g, L) {
   return g;
 }
 
+// One carved face, with folded petals opening out of a recessed annulus.
+// Paes's cross-timbers with flowers are a palace analogy. Neither the
+// profile nor the distribution of these bosses is known for the summit.
+export function flower(T,r,d,n=10) {
+  const p=[],uv=[],indices=[];
+  const sections=[[.001,.94,0],[.145,1,0],[.195,.76,0],[.213,.44,0],
+    [.34,.53,.31],[.62,.37,.53],[.8,.16,.56],[.904,.08,0],
+    [.932,.52,0],[1,.43,0],[1,0,0]];
+  const m=n*4;
+  for(const [j,[rad,h,ridge]] of sections.entries())for(let i=0;i<=m;i++){
+    const t=i/m*Math.PI*2;
+    const fold=Math.sin(t*n/2)**2;
+    const a=rad+ridge*(fold-.5)*.18;
+    const x=r*a*Math.cos(t), y=r*a*Math.sin(t);
+    p.push(x,y,d*(h+ridge*fold));
+    uv.push(x,y);
+    if(i&&j){
+      const k=j*(m+1)+i;
+      indices.push(k-m-2,k-1,k,k-m-2,k,k-m-1);
+    }
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(p,3));
+  g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  g.setIndex(indices);
+  g.computeVertexNormals();
+  return g;
+}
+
 function pillarPositions(L) {
   const out = [];
   const mid = (L.nx - 1) / 2;
@@ -121,13 +150,53 @@ export function buildPavilion(ctx) {
     const x = -L.px + i * L.bayX;
     tb.add(box(0.4, 0.35, D + 0.7), mat(x, ry + 0.625, 0), C.teak);
   }
-  tb.add(box(W + 0.9, 0.12, D + 0.9), mat(0, ry + 0.86, 0), C.teak);
+  tb.add(box(W + 0.9, 0.12, D + 0.9), mat(0, ry + 0.86, 0), '#816858');
+  // Open side bays. A housed joist lies between each pair of longitudinal
+  // girders. Its tenon shows at the outer plate. Board ends bear on joists.
+  // All depths refer to the same bearing plane at ry + .80.
+  for(const s of [-1,1])for(let i=1;i<3;i++){
+    const x=s*(i+.5)*L.bayX, clear=L.bayX-.40;
+    for(let j=0;j<L.nz-1;j++){
+      const z=-L.pz+(j+.5)*L.bayZ;
+      for(let k=0;k<10;k++){
+        const u=x+(k-4.5)*clear/10;
+        tb.add(box(clear/10-.009,.064,L.bayZ-.152),mat(u,ry+.768,z),
+          ['#dbb089','#edc69b','#f2d7b5','#c8a480'][(k*3+j+i)%4]);
+      }
+      for(let k=-1;k<=2;k++){
+        const v=z+k*L.bayZ/4;
+        tb.add(box(clear,.172,.158),mat(x,ry+.65,v),'#d7b591');
+        tb.add(box(clear,.037,.134),mat(x,ry+.547,v),'#e2bf96');
+        for(const end of [-1,1]){
+          const u=x+end*(clear/2-.119);
+          tb.add(box(.242,.08,.205),mat(u,ry+.526,v),'#a68060');
+          if(i===2 && end===s)
+            tb.add(box(.076,.094,.106),mat(u+s*.548,ry+.62,v),'#b78759');
+        }
+      }
+      for(const e of [-1,1]){
+        const face=z+e*(L.bayZ/2-.225);
+        tb.add(box(clear,.072,.061),mat(x,ry+.284,face-e*.019),'#e3c28c');
+        tb.add(box(clear,.055,.046),mat(x,ry+.044,face-e*.018),'#b48360');
+      }
+    }
+    for(const e of [-1,1]){
+      tb.add(box(.074,.096,D+.15),mat(x+e*(clear/2-.026),ry+.483,0),'#dcb387');
+    }
+  }
   // Deep sloping eave (chajja) on cantilevered rafters.
   const slabTop = ry + 1.32;
   const eTopX = L.px + 0.65;
   const eTopZ = L.pz + 0.65;
   const k = (L.px + 2.1) / eTopX;
   tb.add(kit.squareFrustum(k, true), mat(0, slabTop - 0.75, 0, 0, 0, 0, eTopX, 0.8, eTopZ), C.teak);
+  // Cut the underside separately. Back-face culling on the outer weather
+  // skin used to let visitors see blue sky between the eave rafters.
+  const lining=kit.squareFrustum(k,true);
+  const ix=lining.index.array;
+  for(let i=0;i<ix.length;i+=3)[ix[i],ix[i+1]]=[ix[i+1],ix[i]];
+  lining.computeVertexNormals();
+  tb.add(lining,mat(0,slabTop-.784,0,0,0,0,eTopX,.8,eTopZ),'#bb9466');
   // The painted cartouche strip needs a solid backing at the LOW edge
   // of the sloping roof. Tie it back into the beam grid at the soffit.
   const ex=eTopX*k, ez=eTopZ*k, lip=slabTop-1.15;
@@ -233,8 +302,8 @@ export function buildPavilion(ctx) {
       for(const side of [-1,1]){
         const at=(x,y,depth)=>pose.clone().multiply(mat(x,y,side*depth,Math.PI/2));
         paint.add(kit.cyl(.188,.188,.014,12),at(.645,-.691,.153),'#9f391e');
-        paint.add(kit.cyl(.135,.135,.023,12),at(.645,-.691,.163),'#cba049');
-        paint.add(kit.cyl(.064,.064,.047,8),at(.645,-.691,.18),'#632b1d');
+        paint.add(flower(THREE,.159,.051,8),pose.clone().multiply(
+          mat(.645,-.691,side*.161,0,side<0?Math.PI:0)),'#d1974f','raw');
         for(const x of [1.58,1.84]){
           bracket.add(kit.cyl(.035,.035,.037,6),at(x,-.326,.156),'#975447');
         }
@@ -316,9 +385,17 @@ export function buildPavilion(ctx) {
   g.add(kit.mesh(fascia.build(),mats.borderCartouche,id));
   g.add(kit.mesh(edge.build(),mats.plaster,id));
   const braces=kit.builder();
-  for(const {x,z} of pillarPositions(L)){
-    for(const d of [-1,1])braces.add(kit.segment(x,ry-.8,z,x+d*.93,ry+.1,z,.108,.135,8),null,C.teak);
+  // Twin bearing blocks sit across the bracket head and receive the
+  // longitudinal girder. Exposed dark shoulders separate beam from post.
+  for(const {x,z,j} of pillarPositions(L)){
     braces.add(box(.78,.12,.78),mat(x,ry+.015,z),C.ochre);
+    for(const side of [-1,1]){
+      if((!j && side<0)||(j===L.nz-1 && side>0))continue;
+      braces.add(box(.34,.45,.674),mat(x,ry+.225,z+side*.586),'#bc936e');
+      braces.add(box(.426,.08,.825),mat(x,ry+.41,z+side*.639),'#e4bb81');
+      braces.add(box(.416,.062,.72),mat(x,ry+.031,z+side*.606),'#efcb87');
+      braces.add(box(.407,.104,.13),mat(x,ry+.215,z+side*.628),'#e1af78');
+    }
   }
   g.add(kit.mesh(braces.build(),mats.timber,id));
 
@@ -400,9 +477,12 @@ export function buildElephantPillars(ctx) {
   const BLUE = '#2c4a8a';
 
   // Moulded pedestal, with a step forward for the elephant's feet.
-  tb.add(box(1.0, 0.16, 1.0), mat(0, 0.08, 0), C.teak);
-  tb.add(box(0.88, 0.12, 0.88), mat(0, 0.22, 0), C.ochre);
-  tb.add(box(0.76, 0.1, 0.76), mat(0, 0.33, 0), C.teak);
+  const foot=kit.builder();
+  const socket=kit.lathe([[.697,0],[.697,.089],[.661,.13],[.616,.132],[.616,.159],
+    [.575,.18],[.558,.234],[.572,.265],[.633,.301],[.633,.345],[.583,.367],[.534,.38]],4).toNonIndexed();
+  socket.computeVertexNormals();
+  foot.add(socket,mat(0,0,0,0,Math.PI/4),'#cebea6');
+  tb.add(box(.73,.036,.73),mat(0,.38,0),'#927869');
   tb.add(box(0.74, 0.38, 0.52), mat(0, 0.19, -0.6), C.teak);
   // Lower block; the elephant stands out of its front, facing the open side.
   tb.add(box(0.62, 1.3, 0.62), mat(0, 1.03, 0), C.teak);
@@ -434,12 +514,26 @@ export function buildElephantPillars(ctx) {
   tb.add(box(0.56, 0.55, 0.56), mat(0, s1 + 0.275, 0), C.teak);
   for (let k = 0; k < 4; k++) {
     const a = (k * Math.PI) / 2;
-    gb.add(cyl(0.19, 0.19, 0.03, 8), mat(Math.sin(a) * 0.285, s1 + 0.275, Math.cos(a) * 0.285, Math.PI / 2, 0, -a));
+    const face=mat(Math.sin(a)*.282,s1+.275,Math.cos(a)*.282,0,a);
+    cb.add(cyl(.212,.212,.018,16),face.clone().multiply(mat(0,0,.002,Math.PI/2)),'#762e20');
+    // Follow the pierced rim with a pigmented relief. A mirror-metal
+    // normal on the whole flower reflected a black horizon across its face.
+    cb.add(flower(THREE,.193,.072,8),face.clone().multiply(mat(0,0,.01)),'#e9a04d','raw');
   }
   // Capital: a flaring lotus bell and a square abacus, carved and gilt, the
   // leaf undersides painted red and blue (Paes, palace dance hall; analogy).
   const c0 = s1 + 0.55;
-  gb.add(kit.lathe([[0.22, c0], [0.2, c0 + 0.08], [0.27, c0 + 0.2], [0.42, c0 + 0.36], [0.44, c0 + 0.42]], 10), null);
+  const bell=kit.lathe([[.22,c0],[.225,c0+.086],[.273,c0+.18],[.36,c0+.24],
+    [.417,c0+.28],[.43,c0+.341],[.407,c0+.39],[.445,c0+.42]],48);
+  const ring=bell.attributes.position;
+  for(let i=0;i<ring.count;i++){
+    const x=ring.getX(i),z=ring.getZ(i);
+    const fold=.91+.086*Math.cos(12*Math.atan2(x,z));
+    ring.setXYZ(i,x*fold,ring.getY(i),z*fold);
+  }
+  bell.computeVertexNormals();
+  tb.add(bell,null,'#edb875');
+  gb.add(cyl(.442,.433,.035,24,true),mat(0,c0+.412,0),'#e9ba73');
   cb.add(cyl(0.3, 0.215, 0.1, 10, true), mat(0, c0 + 0.14, 0), RED);
   gb.add(box(0.92, 0.1, 0.92), mat(0, c0 + 0.47, 0));
   // Bracket arms in four directions: two stepped corbels each, with a
@@ -474,7 +568,12 @@ export function buildElephantPillars(ctx) {
   tb.add(box(0.5, armH, 0.5), mat(0, b0 + armH / 2, 0), C.teak);
   const positions = pillarPositions(L);
   const ms = positions.map((p) => mat(p.x, L.deckTop, p.z));
-  g.add(kit.instanced(tb.build(), mats.timber, id, ms));
+  // Turned and polished members have much less open grain relief than
+  // the sawn edges of the floor boards and overhead beams.
+  const turnedWood=mats.timber.clone();
+  turnedWood.normalScale.setScalar(.29);
+  g.add(kit.instanced(tb.build(), turnedWood, id, ms));
+  g.add(kit.instanced(foot.build(),mats.cutSchist,id,ms));
   g.add(kit.instanced(cb.build(), mats.paint, id, ms));
   g.add(kit.instanced(gb.build(), mats.gildingCarved, id, ms));
   // Keep the grey pigment opaque over most of the timber. Its pores and
@@ -551,7 +650,8 @@ export function buildClothHangings(ctx) {
     // Vary tension between adjacent suspension points. Keeping both
     // edges pinned also keeps cloth out of the post heads at every bay.
     const widths = 2*(L.nx-1);
-    const cloth = new THREE.PlaneGeometry(2*L.px-.36,L.bayZ-.42,widths*4,10);
+    // Confine festive ceiling cloth to the nave. The outer bays expose roof construction.
+    const cloth = new THREE.PlaneGeometry(2*L.bayX-.36,L.bayZ-.42,widths*4,10);
     const uv=cloth.attributes.uv;
     for(let i=0;i<uv.count;i++){
       const u=uv.getX(i), v=uv.getY(i);

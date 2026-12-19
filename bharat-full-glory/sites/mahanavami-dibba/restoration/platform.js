@@ -16,7 +16,7 @@
 
 import { groundOffset,HAMPI } from '../../../src/restoration/ground.js';
 import { friezeHeight } from '../../../src/restoration/textures.js';
-import { newGroup } from './architecture.js';
+import { newGroup, flower } from './architecture.js';
 import { reliefBand, reliefGeometry, southRelief, southNormals } from './reliefs.js';
 
 const GRANITE = '#d9cbb2'; // fresh dressed granite, warm grey-buff (designed)
@@ -136,7 +136,7 @@ export function buildStairProcession({ THREE, kit, mats, L }) {
   for (const [za, zb] of halves) {
     const north = za === F.z0;
     const region = north ? 'landingNorth' : 'landingSouth';
-    band(region, 0, zb-za, F.x0-.016, fy, (za+zb)/2, -Math.PI/2, SCHIST, BAND_H, true);
+    band(region, 0, zb-za, F.x0-.016, fy, (za+zb)/2, -Math.PI/2, '#9caeaa', BAND_H, true);
     const count = inventory.at(-1).panels.length;
     // A low register of scalloped mouldings. Paired pointed facets
     // lift the central ridge while the roots recede into a continuous bed.
@@ -161,11 +161,13 @@ export function buildStairProcession({ THREE, kit, mats, L }) {
       cut.add(box(.195,.068,b-a-.011),mat(F.x0-.095,fy+.033,(a+b)/2),SCHIST);
       cut.add(box(.109,.034,b-a-.008),mat(F.x0-.056,fy-.019,(a+b)/2),SCHIST_DARK);
     }
-    for(let i=0;i<=count;i++){
-      const z=za+i*(zb-za)/count;
-      cut.add(box(.058,.656,.024),mat(F.x0-.019,fy-.4,z),SCHIST_DARK);
-    }
-    for(const dy of [.02,.78])cut.add(box(.083,.033,zb-za),mat(F.x0-.022,fy-dy,(za+zb)/2),SCHIST);
+
+    for(const dy of [.015,.785])cut.add(box(.083,.025,zb-za),mat(F.x0-.022,fy-dy,(za+zb)/2),SCHIST);
+    // Follow the stepped profile over the landing with a smaller file of
+    // riders. The placement is illustrative, like the lower carving.
+    const regionKey=north?'parapetNorth':'parapetSouth';
+    const a=north?za:za+.5,b=north?zb-.5:zb;
+    band(regionKey,0,b-a,F.x0-.016,F.top+.54,(a+b)/2,-Math.PI/2,'#9fb1ae',.46);
     band(region, 1, fw, fcx, fy, north ? F.z0-.012 : F.z1+.012, north ? Math.PI : 0, SCHIST);
   }
   g.userData.reliefInventory = inventory;
@@ -247,20 +249,55 @@ export function buildRebuiltPlatform(ctx) {
     const d = zb - za;
     const cz = (za + zb) / 2;
     facing.add(box(fw, F.top - .22 - ground, d), mat(fcx, (F.top - .22 + ground) / 2, cz), SCHIST);
-    facing.add(box(fw + 0.3, 0.22, d + 0.15), mat(fcx, F.top - 0.11, cz + (za === F.z0 ? -0.075 : 0.075)), SCHIST_DARK);
+    cut.add(box(fw + 0.3, 0.22, d + 0.15), mat(fcx, F.top - 0.11, cz + (za === F.z0 ? -0.075 : 0.075)), SCHIST_DARK);
     // The landing base terminates against the bottom tier's projecting foot.
     const start=F.x0-.1, end=P.x0-P.tiers.at(-1).o-.12;
     facing.add(box(end-start, .3, d + .1), mat((start+end)/2, ground + .15, cz + (za === F.z0 ? -0.05 : 0.05)), SCHIST_DARK);
+  }
+  // A continuous draught under the cornice. The joint pattern changes
+  // with the depth of each course and returns down the side of the pier.
+  function course(x,za,zb,y,h,d,stoneLength,seed,warm=false){
+    const n=Math.round((zb-za)/stoneLength);
+    const tint=warm?['#e0c7a3','#cfb798','#e0c9a9','#d8bc97']
+      :['#9fa99a','#96a79d','#acb5a6','#a6b2a6'];
+    let a=za;
+    for(let i=1;i<=n;i++){
+      const b=i===n?zb:za+(zb-za)*i/n+.107*Math.sin(17*i+seed);
+      cut.add(ashlar(THREE,b-a-.008,h-.005,d,.013,i+seed),
+        mat(x,y,(a+b)/2,0,-Math.PI/2),tint[(i+seed)%4],'raw');
+      a=b;
+    }
+  }
+  // Across and around the west front of each tier, the leading lip is
+  // built of headers. The inset below throws the drip into relief.
+  for(const t of P.tiers){
+    const x=P.x0-t.o, a=P.z0-t.o-.18,b=P.z1+t.o+.18;
+    course(x-.163,a,b,t.top-.106,.21,.041,1.25,13,t.o===0);
+    course(x-.102,a+.056,b-.056,t.top-.345,.109,.059,1.56,7,t.o===0);
+    for(const [z,yaw] of [[a+.014,Math.PI],[b-.014,0]]){
+      for(let i=0;i<6;i++){
+        const u=x+.805+1.6*i;
+        cut.add(ashlar(THREE,1.59,.203,.036,.012,i+1),mat(u,t.top-.106,z,0,yaw),
+          i%2?GRANITE:GRANITE_DARK,'raw');
+      }
+    }
   }
   // Two stepped courses below the carved landing faces. Larger
   // stretchers sit directly above the foot moulding.
   for(const [za,zb] of halves){
     const cz=(za+zb)/2,d=zb-za;
+    course(F.x0-.128,za,zb,F.top-.111,.218,.047,1.04,7);
+    course(F.x0-.101,za,zb,F.top-.297,.138,.054,1.38,5);
+    course(F.x0-.011,za,zb,ground+1.669,.188,.097,.97,19);
+    course(F.x0-.106,za,zb,ground+1.368,.143,.086,1.15,10);
+    course(F.x0-.102,za,zb,ground+.161,.279,.07,1.33,8);
+    // Use the same continuous worked stone on the stepped drip and
+    // necking. Tiled masonry would split these mouldings mid-profile.
     for(const [y,h,w,c] of [[.35,.1,.27,SCHIST],[.47,.14,.18,SCHIST_DARK],
         [.58,.08,.13,SCHIST],[1.25,.09,.12,SCHIST_DARK],[1.37,.15,.16,SCHIST],
         [1.49,.09,.21,SCHIST_DARK],[1.57,.07,.135,SCHIST],[1.71,.11,.07,SCHIST_DARK],
         [2.66,.085,.13,SCHIST],[2.74,.065,.19,SCHIST_DARK]]){
-      facing.add(box(w,h,d),mat(F.x0-w*.55+.02,ground+y,cz),c);
+      cut.add(box(w,h,d),mat(F.x0-w*.55+.02,ground+y,cz),c);
     }
     for(const [y,h,n] of [[.91,.57,5],[1.63,.059,6]]){
       for(let i=0;i<n;i++){
@@ -308,7 +345,12 @@ export function buildRebuiltPlatform(ctx) {
       const colour=['#92a08e','#869789','#9ca590','#939f98','#949a87'][seed%5];
       const width=b-a-.007;
       const u=mat(edge+tread-trim,top-rise/2,scz+(a+b)/2,0,-Math.PI/2);
-      cut.add(ashlar(THREE,width,rise-.004,tread-trim+.015,.013,seed),u,colour,'raw');
+      // Leave a slightly abraded arris in the centre of the traffic lane
+      // and a rougher, shadowed fillet beneath the nosing on either side.
+      const nose=.011+.006*(.5+.5*Math.sin(seed*3.46))+(j===2?.006:0);
+      cut.add(ashlar(THREE,width,rise-.004,tread-trim+.015,nose,seed),u,colour,'raw');
+      cut.add(ashlar(THREE,width-.003,.039,.017,.006,seed),
+        mat(edge-.011,top-.039,scz+(a+b)/2,0,-Math.PI/2),j===2?'#a1ad9b':colour,'raw');
     }
   }
   // Cheek walls following the slope, with a post at the foot of each.
@@ -339,6 +381,13 @@ export function buildRebuiltPlatform(ctx) {
       }
       cut.add(kit.cyl(.042,.042,len,8),frame.clone().multiply(mat(0,.479,.03,0,0,Math.PI/2)),SCHIST);
     }
+    // A rebated sloping string with raised flowers
+    // at each foot. This is a designed termination of the model stair.
+    for(const end of [-1,1]){
+      const pose=mat(S.footX-.1,ground+.903,z+end*.37,0,end<0?Math.PI:0);
+      cut.add(flower(THREE,.189,.081,8),pose,'#a4b2a3','raw');
+    }
+    cut.add(flower(THREE,.187,.075,8),mat(S.footX-.46,ground+.903,z,0,-Math.PI/2),'#b8bfb2','raw');
     cut.add(box(.86,.32,.86),mat(S.footX-.1,ground+.16,z),SCHIST);
     cut.add(box(.76,.07,.76),mat(S.footX-.1,ground+1.38,z),SCHIST);
     const terminal=kit.lathe([[.51,.32],[.52,.393],[.46,.425],[.46,.48],
@@ -416,6 +465,46 @@ export function buildRebuiltPlatform(ctx) {
 export const ENCLOSURE = { x0: -58, x1: 38, z0: -36, z1: 34, wallH: 4.2, wallT: 0.9, gateZ: -0.5, gateW: 6 };
 
 export const VERANDAH = {depth:3.6, height:.5, inset:2.4};
+// The portal has individually modelled joints. A speckled granite map
+// without printed courses can therefore run around the whole turned jamb.
+// One source texel is about 4 mm. Flecks also dull the specular response.
+function gateGranite(T,stone) {
+  const m=stone.clone();
+  const n=256, colour=new Uint8Array(n*n*4);
+  const normal=colour.slice(), orm=colour.slice();
+  let state=192;
+  const rng=()=>((state=Math.imul(1664525,state)+1013904223|0)>>>0)/4294967296;
+  const strata=new Float32Array(16*16).map(()=>rng()-.5);
+  const field=(x,y)=>strata[((y&15)<<4)+(x&15)];
+  const mix=(a,b,t)=>a+(b-a)*t;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const i=4*(y*n+x), a=x>>4,b=y>>4,u=(x&15)/16,v=(y&15)/16;
+    const mass=mix(mix(field(a,b),field(a+1,b),u),mix(field(a,b+1),field(a+1,b+1),u),v);
+    const grain=rng(),dark=grain<.094;
+    const albedo=195+mass*34+(dark?-55:grain*33);
+    colour.set([albedo+4,albedo,albedo-5,255],i);
+    normal.set([108+rng()*40,107+rng()*42,252,255],i);
+    orm.set([dark?211:255,199+grain*42,0,255],i);
+  }
+  function map(source,data){
+    const t=new T.DataTexture(data,n,n);
+    t.name=source.name;
+    t.colorSpace=source.colorSpace;
+    t.wrapS=t.wrapT=T.RepeatWrapping;
+    t.generateMipmaps=true;
+    t.magFilter=T.LinearFilter;
+    t.minFilter=T.LinearMipmapLinearFilter;
+    t.anisotropy=4;
+    t.needsUpdate=true;
+    return t;
+  }
+  m.map=map(stone.map,colour);
+  m.normalMap=map(stone.normalMap,normal);
+  m.roughnessMap=m.aoMap=map(stone.roughnessMap,orm);
+  m.normalScale.setScalar(.74);
+  return m;
+}
+
 export function buildArenaEnclosure(ctx) {
   const { THREE, kit, mats, L } = ctx;
   const id = 'arena-enclosure';
@@ -562,7 +651,52 @@ export function buildArenaEnclosure(ctx) {
   }
   // Open leaves turn back into the reveals. Keep the threshold and
   // central passage clear. Ironwork and stepped surrounds are conjecture.
-  const fittings=kit.builder();
+  // Individual dressed units have continuous stone grain. Keep the
+  // texture that includes joints on broad, unarticulated masonry only.
+  const fittings=kit.builder(), dressed=kit.builder();
+  // Broken bond through the approach. Tread faces sit less than a
+  // centimetre above a continuous joint bed to preserve walking contacts.
+  function flags(x0,x1,z0,z1,y,rows){
+    const dz=(z1-z0)/rows;
+    for(let i=0;i<rows;i++){
+      let a=x0;
+      for(let j=0;a<x1;j++){
+        const seed=i*43+j;
+        const dx=1.34+.209*Math.cos(1.32*seed)+(j===0&&i%2?-.54:0);
+        const b=x1-a<dx+.52?x1:a+dx;
+        const z=z0+dz*(i+.5);
+        const c=['#ccbaa1','#d9c8ad','#d8c6a8','#d2bda4','#cdbba0'][seed%5];
+        dressed.add(ashlar(THREE,b-a-.009,dz-.009,.037,.009,seed),
+          mat((a+b)/2,y-.037,z,-Math.PI/2),c,'raw');
+        a=b;
+      }
+    }
+  }
+  flags(-78.3,-57,-3.5,2.5,ground+.046,8);
+  flags(-30.995,-26.43,-8,8,ground+.012,20);
+  // Raised, fluted stone corbels and folded leaves frame the plastered
+  // panels. The lobe profile recurs in the pendant under the lintel.
+  const niche=new THREE.Shape();
+  niche.moveTo(-.467,0);
+  niche.lineTo(-.467,.13);
+  niche.bezierCurveTo(-.37,.13,-.35,.31,-.287,.32);
+  niche.bezierCurveTo(-.127,.34,-.135,.52,0,.59);
+  niche.bezierCurveTo(.135,.52,.127,.34,.287,.32);
+  niche.bezierCurveTo(.35,.31,.37,.13,.467,.13);
+  niche.lineTo(.467,0);
+  niche.closePath();
+  const crest=new THREE.ExtrudeGeometry(niche,{depth:.128,curveSegments:5,
+    bevelSize:.012,bevelThickness:.015,bevelSegments:1});
+  const bracket=new THREE.Shape();
+  bracket.moveTo(0,0);
+  bracket.lineTo(.24,0);
+  bracket.bezierCurveTo(.4,.03,.38,.31,.558,.317);
+  bracket.bezierCurveTo(.86,.343,.63,.6,1.1,.63);
+  bracket.lineTo(1.13,.826);
+  bracket.lineTo(0,.826);
+  bracket.closePath();
+  const haunch=new THREE.ExtrudeGeometry(bracket,{depth:.366,curveSegments:6,
+    bevelSize:.021,bevelThickness:.017,bevelSegments:1}).translate(0,0,-.183);
   for(const x of [outer,E.x0]){
     for(const d of [-1,1]){
       const at=(u,y,v)=>mat(x+u,ground+y,E.gateZ+d*v);
@@ -600,12 +734,21 @@ export function buildArenaEnclosure(ctx) {
           [.389,4.32],[.441,4.41],[.416,4.5],[.281,4.64],[.296,4.74],
           [.325,4.79],[.421,4.84],[.494,4.99],[.494,5.18]],8).toNonIndexed();
         jamb.computeVertexNormals();
-        base.add(jamb,at(s*2.615,0,3.14).multiply(mat(0,0,0,0,Math.PI/8)),GRANITE);
-        for(const y of [1.35,4.96])pier(base,1,.2,1,2.61,y,3.14,GRANITE);
-        for(let j=0;j<6;j++){
-          const t=mat(x+s*2.49,ground+1.54+.642*j,E.gateZ+d*5.02,0,s*Math.PI/2);
-          base.add(ashlar(THREE,.42,.632,.27,.018,7*j+d),t,j%2?GRANITE:GRANITE_DARK,'raw');
+        dressed.add(jamb,at(s*2.615,0,3.14).multiply(mat(0,0,0,0,Math.PI/8)),GRANITE);
+        for(const y of [1.86,3.98]){
+          dressed.add(cyl(.381,.381,.057,8),at(s*2.615,y,3.14).multiply(mat(0,0,0,0,Math.PI/8)),GRANITE_DARK);
         }
+        const arm=at(s*2.64,4.842,2.96).multiply(mat(0,0,0,0,d*Math.PI/2));
+        dressed.add(haunch.clone(),arm,GRANITE);
+        dressed.add(kit.lathe([[.002,-.26],[.105,-.11],[.072,-.047],[.112,0]],12),
+          at(s*2.64,5.483,1.952),GRANITE_DARK);
+        for(let i=0;i<6;i++){
+          const sign=d*s;
+          const block=mat(x+s*2.563,ground+1.54+.642*i,E.gateZ+d*5.02,0,s*Math.PI/2);
+          dressed.add(ashlar(THREE,.427,.63,.204,.021,23*i+sign),block,i%3?GRANITE:GRANITE_DARK,'raw');
+        }
+        for(const y of [1.35,4.96])pier(base,1,.2,1,2.61,y,3.14,GRANITE);
+
         for(const v of [3.868,4.812]){
           pier(plaster,.184,3.49,.088,2.604,3.14,v,'#ffe9bf');
           pier(plaster,.112,3.49,.045,2.636,3.14,v-.064,'#ae5535');
@@ -613,12 +756,20 @@ export function buildArenaEnclosure(ctx) {
         // A recessed stone rosette within a framed dado.
         for(const y of [1.53,2.61,4.74])pier(base,.41,.113,1.17,2.54,y,4.36,GRANITE);
         const axis=at(s*2.58,2.08,4.34).multiply(mat(0,0,0,0,s*Math.PI/2));
-        base.add(new THREE.TorusGeometry(.342,.031,5,18),axis,GRANITE_DARK);
-        for(let k=0;k<10;k++){
-          const a=k*Math.PI/5;
-          base.add(kit.sphere(1,5,4),axis.clone().multiply(mat(.19*Math.cos(a),.19*Math.sin(a),.012,0,0,a,.122,.058,.062)),GRANITE);
+        dressed.add(flower(THREE,.375,.127,12),axis.clone().multiply(mat(0,0,-.033)),GRANITE,'raw');
+        const seat=at(s*2.548,4.041,4.34).multiply(mat(0,0,0,0,s*Math.PI/2));
+        dressed.add(crest.clone(),seat,GRANITE);
+        dressed.add(flower(THREE,.145,.055,8),seat.clone().multiply(mat(0,.168,.135)),GRANITE_DARK,'raw');
+        // Lime field framed by the reveal and a pair of slender jambs.
+        pier(plaster,.05,1.173,.762,2.56,3.363,4.34,'#ac5334');
+        pier(plaster,.047,1.048,.618,2.587,3.357,4.34,'#e8b87e');
+        for(const e of [-1,1]){
+          const v=4.34+e*.406;
+          dressed.add(kit.lathe([[.076,2.651],[.087,2.794],[.066,2.875],[.054,3.688],
+            [.086,3.794],[.058,3.86],[.103,3.989],[.113,4.056]],8),at(s*2.649,0,v),GRANITE);
         }
-        base.add(kit.sphere(.102,9,5),axis,GRANITE);
+        for(const y of [2.737,4.012])pier(dressed,.281,.107,1.054,2.614,y,4.34,GRANITE);
+        dressed.add(flower(THREE,.246,.079,10),axis.clone().multiply(mat(0,1.267,.027)),GRANITE,'raw');
         // Projecting capital carries the long beam.
         for(let j=0;j<3;j++){
           pier(base,.67+j*.08,.14,1.04+j*.34,2.42,5.23+j*.14,3.06-j*.15,GRANITE);
@@ -663,6 +814,7 @@ export function buildArenaEnclosure(ctx) {
     }
   }
   g.add(kit.mesh(fittings.build(),mats.paint,id));
+  g.add(kit.mesh(dressed.build(),gateGranite(THREE,mats.stone),id));
   const vDepth = VERANDAH.depth;
   const vPlinth = VERANDAH.height;
   const vPost = 2.6;
@@ -731,7 +883,7 @@ export function buildArenaEnclosure(ctx) {
   return g;
 }
 
-// Convert the Blender elevation into stone shading maps. Rows start at the foot.
+// Convert the authored elevation into stone shading maps. Rows start at the foot.
 function applyBake(T,material,data){
   const w=1536,h=192,N=w*h;
   const sample=(x,y)=>data[4*(Math.min(h-1,Math.max(0,y))*w+(x+w)%w)];
@@ -741,15 +893,23 @@ function applyBake(T,material,data){
     const dx=(sample(x-1,y)-sample(x+1,y))*.031;
     const dy=(sample(x,y-1)-sample(x,y+1))*.031;
     const scale=127/Math.hypot(1,dx,dy);
-    const grain=((Math.imul(i^(i>>>9),1597334677)>>>16)/65535-.5);
+    // A second avalanche avoids a diagonal lattice across the flat bed.
+    const hash=Math.imul(i^(i>>>9),1597334677);
+    const grain=(Math.imul(hash^(hash>>>15),2246822519)>>>16)/65535-.5;
     let pit=0;
     for(const d of [3,9])for(const side of [-d,d])
       pit+=Math.max(0,sample(x+side,y)-z)+Math.max(0,sample(x,y+side)-z);
     pit=Math.min(1,pit/440);
-    const tone=Math.min(252,177+z*.26-33*pit+grain*22+6*Math.sin(.04*x+.15*y));
-    colour.set([tone,tone+1,tone-3,255],k);
-    normal.set([128+dx*scale,128+dy*scale,128+scale,255],k);
-    orm.set([255-98*pit,222-z*.19+15*grain,0,255],k);
+    // Cut a bevel into each unit. The seam shadows and the chisel-scale
+    // discontinuities belong to the stone, not the performer silhouette.
+    const edge=Math.min(x%192,191-x%192,y,h-y-1);
+    const vein=Math.sin(.065*x+.19*y+1.4*Math.sin(.053*x));
+    const tone=Math.min(252,200+z*.105-47*pit+grain*31+5*vein-69*Math.max(0,1-edge*.34));
+    colour.set([tone,tone+1,tone-1,255],k);
+    const tool=grain*9;
+    normal.set([Math.min(255,Math.max(0,128+dx*scale+tool)),
+      Math.min(255,Math.max(0,128+dy*scale+tool*1.4)),128+scale,255],k);
+    orm.set([255-127*pit,237-z*.21+19*grain,0,255],k);
   }
   function texture(base,values){
     const t=new T.DataTexture(values,w,h);
@@ -770,7 +930,7 @@ function applyBake(T,material,data){
   return (u,v)=>{
     const x=Math.round(u*w),y=Math.round(v*(h-1));
     let sum=0;
-    for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++)sum+=sample(x+j,y+k);
-    return sum*.00039/25;
+    for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++)sum+=sample(x+j,y+k);
+    return sum*.000405/9;
   };
 }

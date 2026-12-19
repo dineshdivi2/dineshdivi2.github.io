@@ -36,7 +36,9 @@ export function belurMats(ctx) {
   };
   const decal = { polygonOffset: true, polygonOffsetFactor: -1, normalScale: 1.2, aoMapIntensity: 0.5 };
   const set = {
-    soap: make('soapstone'),
+    soap: make('soapstone',{color:0xdce2e1,normalScale:.76,roughness:.92}),
+    honed: make('soapstone',{color:0xd8dedb,normalScale:.42,roughness:.76}),
+    carved: make('soapstone',{color:0xe2e4e1,normalScale:.26,roughness:.8}),
     stucco: make('stucco'),
     belurElephants: make('belurElephants', { ...decal }),
     belurBead: make('belurBead', { ...decal }),
@@ -364,34 +366,84 @@ export function buildFrontHall(ctx) {
   const BM = belurMats(ctx);
   g.add(kit.mesh(sb.build(), BM.soap, id));
 
-  // The hall predates 1667, but its sections are inferred. Keep broad,
-  // planar members here, distinct from the turned Hoysala shrine pillars.
-  // The architraves clear the path by 3.15 m but are below the ray origin.
+  // Naganaikan Mantapam is lost. The square dies, partly faceted
+  // transition and quiet annular turning are an interpretation. The main
+  // temple has much taller, more complicated, fully turned outer pillars.
+  const tops=kit.builder(), coffers=[];
+  const ceiling=F.h-.51;
+  for(let i=-3;i<3;i++)for(let j=-1;j<=0;j++){
+    const x=F.cx+(i+.5)*dx,z=F.cz+(j+.5)*dz;
+    coffers.push(mat(x,ceiling,z,0,0,0,(dx-.38)/3.2,1,(dz-.46)/3.2));
+  }
+  // Recess the central field by stepping back towards the slab. Corners
+  // turn from square to octagonal, leaving a pendant on the centre axis.
+  for(const [side,drop,depth,w,yaw,c] of [
+    [3.18,.124,.123,.112,0,SOAP_DARK],[2.965,.148,.058,.064,0,SOAP],
+    [2.84,.093,.093,.12,0,SOAP_DARK],[2.59,.058,.054,.11,0,SOAP],
+    [1.858,.096,.093,.102,Math.PI/4,SOAP_DARK],
+    [1.664,.072,.072,.073,Math.PI/4,SOAP]
+  ]){
+    for(let k=0;k<4;k++)tops.add(box(side-w,depth,w),
+      mat(0,0,0,0,yaw+k*Math.PI/2).multiply(mat(w/2,depth/2-drop,(side-w)/2)),c);
+  }
+  tops.add(lathe([[0,-.25],[.084,-.21],[.138,-.158],[.14,-.136],[.116,-.122],
+    [.166,-.119],[.21,-.095],[.242,-.093],[.253,-.072],[.446,-.027],
+    [.553,-.042],[.568,-.072],[.596,-.072],[.61,-.043],[.669,-.043],[.68,.006]],32),null,SOAP);
+  for(let i=0;i<16;i++){
+    const petal=new THREE.PlaneGeometry(1,1,4,7),p=petal.attributes.position;
+    for(let k=0;k<p.count;k++){
+      const t=Math.floor(k/5)/7,u=k%5/2-1;
+      p.setXYZ(k,u*.094*Math.sin(Math.PI*t)**.73,-.086+.028*t-
+        (.03+.06*(1-Math.abs(u)))*Math.sin(t*Math.PI),.143+.405*t);
+    }
+    petal.computeVertexNormals();
+    tops.add(petal,mat(0,0,0,0,i*Math.PI/8),SOAP);
+  }
+  const soffit=kit.instanced(tops.build(),BM.soap,id,coffers);
+  soffit.userData.overhead=true;
+  g.add(soffit);
   const frame=kit.mesh(beams.build(),BM.soap,id);
   frame.userData.overhead=true;
   g.add(frame);
   const pb=kit.builder(), top=bearing-plinth;
   for(const [w,a,b,tint] of [
-    [.84,0,.12,SOAP_DARK],[.75,.12,.19,SOAP],[.66,.19,.25,SOAP_DARK],
-    [.57,.25,.95,SOAP],[.62,.95,1,SOAP_DARK],[.59,1,1.07,SOAP],
-    [.65,top-.41,top-.32,SOAP],[.72,top-.32,top-.24,SOAP_DARK]
+    [.86,0,.1,SOAP_DARK],[.802,.1,.143,SOAP],[.76,.143,.165,'#8d918c'],
+    [.725,.165,.218,SOAP],[.665,.218,.27,SOAP_DARK],
+    [.60,.27,.87,SOAP],[.652,.87,.918,SOAP_DARK],
+    [.61,.918,.949,'#999c98'],[.691,.949,1,SOAP],
+    [.647,1,1.072,SOAP_DARK],[.68,top-.46,top-.389,SOAP],
+    [.723,top-.389,top-.348,SOAP_DARK],[.78,top-.348,top-.29,SOAP]
   ])pb.add(box(w,b-a,w),mat(0,(a+b)/2,0),tint);
-  const shaft=lathe([[.29,1.06],[.29,1.10],[.263,1.15],[.228,2.12],
-    [.264,2.16],[.265,2.21],[.233,2.23],[.235,2.28],[.302,2.35],
-    [.342,2.46],[.338,2.52],[.263,2.59],[.257,2.64],[.324,2.67],
-    [.37,2.72],[.37,top-.4]],12);
-  const cut=shaft.toNonIndexed();
-  cut.computeVertexNormals();
-  pb.add(cut,null,SOAP);
-  for(const yaw of [0,Math.PI/2]){
-    // Splayed corbels cut back to the shaft below each architrave.
-    const block=box(1.52,yaw ? .235 : .24,.422), p=block.attributes.position;
-    for(let i=0;i<p.count;i++) if(p.getY(i)<0)p.setX(i,p.getX(i)*.56);
-    block.computeVertexNormals();
-    pb.add(block,mat(0,top-(yaw ? .1175 : .12),0,0,yaw),SOAP);
+  for(let k=0;k<4;k++){
+    const side=mat(0,0,0,0,k*Math.PI/2);
+    for(const d of [-1,1]){
+      pb.add(box(.038,.572,.032),side.clone().multiply(mat(.247*d,.57,.302)),SOAP_DARK);
+      pb.add(box(.463,.038,.039),side.clone().multiply(mat(0,.57+.247*d,.302)),SOAP);
+    }
+    // Curved stone brackets, shouldered into the bearing block above
+    // the bell. Ends are rebated beneath each architrave.
+    const section=new THREE.Shape([[-.18,0],[.29,0],[.366,.038],[.404,.096],
+      [.509,.154],[.613,.179],[.652,.166],[.723,.194],[.77,.255],
+      [.817,.255],[.817,.29],[-.18,.29]].map(([x,y])=>new THREE.Vector2(x,y)));
+    const block=new THREE.ExtrudeGeometry(section,{depth:.352,bevelSegments:1,
+      bevelThickness:.014,bevelSize:.014});
+    pb.add(block,side.clone().multiply(mat(0,top-.29,-.176)),SOAP);
   }
-  const pg=pb.build();
-  g.add(kit.instanced(pg, BM.soap, id, pillars.map((p) => p.m)));
+  const stem=lathe([[.32,1.067],[.316,1.124],[.264,1.169],[.243,1.219],
+    [.243,1.28],[.222,1.318],[.227,1.765],[.25,1.829],[.255,1.871]],12).toNonIndexed();
+  stem.computeVertexNormals();pb.add(stem,null,SOAP);
+  const turned=kit.builder();
+  const profile=[[.245,1.866],[.272,1.872],[.273,1.893],[.26,1.9],
+    [.262,1.933],[.208,1.945],[.207,1.964],[.256,1.976],[.263,1.997],
+    [.26,2.023],[.242,2.037],[.221,2.124],[.211,2.217],[.229,2.224],
+    [.232,2.247],[.201,2.258],[.201,2.288],[.239,2.307],[.276,2.352],
+    [.306,2.421],[.325,2.466],[.326,2.487],[.349,2.493],[.348,2.53],
+    [.263,2.541],[.246,2.567],[.254,2.591],[.295,2.612],
+    [.32,2.624],[.331,2.649],[.328,top-.46]];
+  turned.add(lathe(profile,32),null,SOAP);
+  const positions=pillars.map(p=>p.m);
+  g.add(kit.instanced(pb.build(),BM.soap,id,positions));
+  g.add(kit.instanced(turned.build(),BM.honed,id,positions));
   return g;
 }
 
