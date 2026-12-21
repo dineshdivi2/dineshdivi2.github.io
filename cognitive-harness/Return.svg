@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-labelledby="title desc">
+<title id="title">One correction. Two different outcomes.</title><desc id="desc">A reader asks if the pilot shipped. An unchanged log still supports a 9 am export. A corrected note only shows a scheduled launch. Return to paragraph two, keeping the time and reopening the claim of delivery.</desc>
+<rect width="900" height="650" fill="#f6f2e8"/>
+<g font-family="Arial,sans-serif" fill="#132f2c"><text x="48" y="53" font-size="17" letter-spacing="3">COGNITIVE HARNESS    /    FIG. 01</text>
+<text x="48" y="118" font-family="Georgia,serif" font-size="46">What survives the correction?</text>
+<path d="M48 151H852" stroke="#81938b"/>
+<text x="48" y="196" font-size="24">§ 2   “The plan was exported at 9 am. The pilot shipped.”</text>
+<text x="48" y="241" font-size="23" font-weight="bold" fill="#aa452d">Hold the question    /    Did anyone confirm delivery?</text>
+<path d="M225 264V300M659 264V300M225 470V512H659V470M442 512V544" stroke="#174c46" fill="none" stroke-width="2.5"/>
+<rect x="48" y="300" width="376" height="170" rx="6" fill="#dfebe3"/><rect x="448" y="300" width="404" height="170" rx="6" fill="#f3dfd0"/>
+<g font-size="17" letter-spacing="2" font-weight="bold"><text x="73" y="339" fill="#0a6054">01    /    KEEP</text><text x="473" y="339" fill="#96361e">02    /    REOPEN</text></g>
+<g font-size="28" font-family="Georgia,serif"><text x="73" y="388">Export log · 09:00</text><text x="473" y="388">Launch · scheduled</text></g>
+<g font-size="21"><text x="73" y="434">The time still holds.</text><text x="473" y="434">Delivery remains unknown.</text></g>
+<rect x="48" y="543" width="804" height="70" fill="#133e39" rx="6"/><text x="75" y="586" font-size="24" fill="#fffaf0">Return to § 2    /    Revise only the second sentence.</text></g></svg>
