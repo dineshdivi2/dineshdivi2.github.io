@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Cognitive Harness &amp; Training-Time Belief Revision — Collaborator Visual Brief</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --surface-2: #f4f4f0;
+    --border: #e4e4e0;
+    --border-strong: #c8c8c0;
+    --fg: #18181b;
+    --muted: #52525b;
+    --subtle: #71717a;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --green-border: #6ee7b7;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --red-border: #fca5a5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --amber-border: #fcd34d;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --blue-border: #93c5fd;
+    --violet: #7c3aed;
+    --violet-soft: #f5f3ff;
+    --violet-border: #c4b5fd;
+    --shadow: 0 1px 3px rgba(0,0,0,0.05), 0 8px 24px rgba(0,0,0,0.04);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0c0f14;
+    --surface: #141923;
+    --surface-2: #1c2331;
+    --border: #273042;
+    --border-strong: #3d4b66;
+    --fg: #f1f5f9;
+    --muted: #a1b0c8;
+    --subtle: #7a8aa6;
+    --green: #34d399;
+    --green-soft: #06281e;
+    --green-border: #059669;
+    --red: #f87171;
+    --red-soft: #2b1215;
+    --red-border: #b91c1c;
+    --amber: #fbbf24;
+    --amber-soft: #2a1e08;
+    --amber-border: #b45309;
+    --blue: #60a5fa;
+    --blue-soft: #0e1f3d;
+    --blue-border: #1d4ed8;
+    --violet: #a78bfa;
+    --violet-soft: #1f1438;
+    --violet-border: #6d28d9;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 10px 28px rgba(0,0,0,0.28);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Sticky Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 99px;
+    background: var(--green);
+    box-shadow: 0 0 0 4px var(--green-soft);
+  }
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .nav-btn, .ctrl-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: var(--font-sans);
+  }
+  .nav-btn:hover, .ctrl-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--fg);
+  }
+  .nav-btn.active {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+  }
+  .controls {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  /* Main Container */
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 26px 20px 80px;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--blue);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(22px, 3vw, 31px);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  .hero p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    max-width: 820px;
+    font-size: 15px;
+  }
+
+  /* Epistemic Legend Strip */
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 600;
+  }
+  .swatch-solid {
+    width: 24px;
+    height: 10px;
+    border-radius: 3px;
+    border: 2px solid var(--green);
+    background: var(--green-soft);
+  }
+  .swatch-dashed {
+    width: 24px;
+    height: 10px;
+    border-radius: 3px;
+    border: 2px dashed var(--amber);
+    background: var(--amber-soft);
+  }
+  .swatch-retired {
+    width: 24px;
+    height: 10px;
+    border-radius: 3px;
+    border: 2px solid var(--red);
+    background: var(--red-soft);
+    position: relative;
+  }
+
+  /* Sections */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .section.hidden { display: none; }
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .sec-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue);
+    background: var(--blue-soft);
+    border: 1px solid var(--blue-border);
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-right: 8px;
+  }
+  .sec-title {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+  }
+  .sec-sub {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 4px 0 0;
+  }
+
+  /* Visual Canvas Frame */
+  .canvas-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    overflow-x: auto;
+  }
+  .canvas-box svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 720px;
+  }
+
+  /* Clickable SVG nodes */
+  .hit { cursor: pointer; transition: opacity 0.15s ease, transform 0.15s ease; }
+  .hit:hover { opacity: 0.88; }
+  .hit.selected rect.frame,
+  .hit.selected circle.frame,
+  .hit.selected path.frame {
+    stroke-width: 3px;
+    filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.35));
+  }
+
+  /* 1-Line Bottom Inspector Bar */
+  .inspector {
+    margin-top: 12px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+  }
+  .insp-badge {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .b-verified { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
+  .b-running  { background: var(--amber-soft); color: var(--amber); border: 1px dashed var(--amber-border); }
+  .b-retired  { background: var(--red-soft);   color: var(--red);   border: 1px solid var(--red-border); }
+  .b-mech     { background: var(--blue-soft);  color: var(--blue);  border: 1px solid var(--blue-border); }
+  .insp-body { flex: 1; min-width: 240px; color: var(--fg); }
+  .insp-body strong { color: var(--fg); }
+  .insp-meta { color: var(--muted); font-size: 12.5px; margin-top: 3px; font-family: var(--font-mono); }
+
+  /* Interactive Controls Strip */
+  .sim-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .btn-action {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--fg);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: var(--font-sans);
+  }
+  .btn-action:hover { border-color: var(--blue); color: var(--blue); }
+  .btn-action.primary {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+  }
+  .btn-action.primary:hover { opacity: 0.92; color: #fff; }
+  .btn-action.danger {
+    background: var(--red-soft);
+    color: var(--red);
+    border-color: var(--red-border);
+  }
+  .btn-action.active-toggle {
+    background: var(--violet-soft);
+    color: var(--violet);
+    border-color: var(--violet-border);
+  }
+
+  /* Skill Constellation Chips */
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .skill-chip {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .skill-chip:hover, .skill-chip.selected {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+  }
+  .skill-name {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--fg);
+  }
+  .skill-role {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Evidence Dashboard Grid */
+  .ev-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .ev-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 14px;
+  }
+  .ev-card {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 14px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .ev-card:hover { border-color: var(--blue); }
+  .ev-card.selected { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue-soft); }
+  .ev-card.hidden { display: none; }
+  .ev-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .ev-title { font-weight: 700; font-size: 14px; }
+  .ev-arxiv {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+  .ev-card svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .ev-foot {
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Status Columns */
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .status-col {
+    border-radius: 12px;
+    padding: 16px;
+    background: var(--surface-2);
+  }
+  .col-verified { border: 2px solid var(--green-border); }
+  .col-running  { border: 2px dashed var(--amber-border); }
+  .col-unproven { border: 2px solid var(--red-border); }
+  .col-head {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .status-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .status-list li {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .status-list strong { display: block; font-size: 13px; margin-bottom: 2px; }
+  .status-list span { color: var(--muted); font-size: 12.5px; }
+
+  /* H-Net & Kill Rules Panel */
+  .hnet-panel {
+    display: grid;
+    grid-template-columns: minmax(280px, 1.15fr) minmax(280px, 1fr);
+    gap: 16px;
+    align-items: center;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  @media (max-width: 760px) {
+    .hnet-panel { grid-template-columns: 1fr; }
+    .section { padding: 18px 16px; }
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--subtle);
+    margin-top: 24px;
+    font-family: var(--font-mono);
+  }
+</style>
+</head>
+<body>
+
+<!-- Sticky Header -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Cognitive Harness &amp; Belief Revision</span>
+    </div>
+    <nav class="nav-pills" aria-label="Sections">
+      <button class="nav-btn active" data-sec="sec-1">1. Problem</button>
+      <button class="nav-btn" data-sec="sec-2">2. Harness</button>
+      <button class="nav-btn" data-sec="sec-3">3. Evidence</button>
+      <button class="nav-btn" data-sec="sec-4">4. Live Swarm</button>
+      <button class="nav-btn" data-sec="sec-5">5. Status &amp; Kills</button>
+    </nav>
+    <div class="controls">
+      <button class="ctrl-btn" id="modeToggle" title="Switch between full scrollable essay and focused tab view">View: Full Essay</button>
+      <button class="ctrl-btn" id="themeToggle" title="Toggle Light/Dark theme">Theme: Light</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Hero Summary -->
+  <section class="hero">
+    <div class="eyebrow">Collaborator Visual Brief &middot; 24 Dec 2026 &middot; Offline Interactive Edition</div>
+    <h1>From Interruptible Attention to Training-Time Belief Revision</h1>
+    <p>
+      An interactive map of <strong>cognitive-harness</strong> (v2.2), why multi-turn exploratory conversations silently break, what a 1&rarr;5 <code>gpt-6.3-astra (high)</code> literature audit verified across six primary papers, and the TRACELOCK-governed multi-agent + &le;2M-parameter empirical test running right now. Click any diagram element to inspect primary numbers and epistemic boundaries.
+    </p>
+    <div class="legend-bar">
+      <span class="legend-item"><span class="swatch-solid"></span>Solid = Built &amp; Verified / Primary Evidence</span>
+      <span class="legend-item"><span class="swatch-dashed"></span>Dashed = Running Now / Open Hypothesis</span>
+      <span class="legend-item"><span class="swatch-retired"></span>Red &#10005; = Retired Myth / Failure Cliff</span>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 1: THE CORE PROBLEM & INTUITION                   -->
+  <!-- ========================================================= -->
+  <section class="section" id="sec-1">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title"><span class="sec-num">01</span>The Core Problem &amp; Technical Intuition</h2>
+        <p class="sec-sub">Click any mechanism below: why exploratory 5-turn chats break (left) vs. what clean-slate TRACELOCK isolates (right).</p>
+      </div>
+    </div>
+
+    <div class="canvas-box">
+      <svg viewBox="0 0 1040 430" role="img" aria-label="Split diagram comparing append-only multi-turn failure mechanisms against clean-slate TRACELOCK">
+        <defs>
+          <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--red)"/>
+          </marker>
+          <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)"/>
+          </marker>
+          <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--green)"/>
+          </marker>
+          <pattern id="diag-red" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="var(--red)" stroke-width="1.5" opacity="0.22"/>
+          </pattern>
+        </defs>
+
+        <!-- LEFT HALF: FAILURE MECHANISM -->
+        <rect x="12" y="12" width="600" height="406" rx="14" fill="var(--red-soft)" stroke="var(--red-border)" stroke-width="1.5"/>
+        <text x="30" y="38" fill="var(--red)" font-size="13" font-weight="700" font-family="var(--font-mono)">APPEND-ONLY CHAT FAILURE (4 STACKING MECHANISMS)</text>
+
+        <!-- 1. KV-Cache Economics vs Myth Chip -->
+        <g class="hit" data-insp="s1" data-key="kv-econ">
+          <rect class="frame" x="30" y="52" width="564" height="42" rx="8" fill="var(--surface)" stroke="var(--red)" stroke-width="1.5"/>
+          <text x="46" y="77" fill="var(--red)" font-size="12" font-weight="700" text-decoration="line-through">KV Cache = Math Bug</text>
+          <text x="195" y="77" fill="var(--fg)" font-size="12" font-weight="700">&#8800;</text>
+          <text x="215" y="77" fill="var(--fg)" font-size="12" font-weight="600">Prefix-Cache Economics Lock Immutable Append-Only Tape</text>
+        </g>
+
+        <!-- 2. 5-Turn Exploratory Sycophancy Tape -->
+        <g class="hit" data-insp="s1" data-key="syco">
+          <rect class="frame" x="30" y="110" width="564" height="102" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
+          <text x="44" y="130" fill="var(--muted)" font-size="12" font-weight="700">IMMUTABLE TAPE (EXPLORATORY USER PIVOTS + SYCOPHANTIC COMMITMENT)</text>
+
+          <!-- Tape segments -->
+          <rect x="44" y="142" width="96" height="54" rx="6" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.5"/>
+          <text x="92" y="164" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="700">T1: Hyp A</text>
+          <text x="92" y="182" text-anchor="middle" fill="var(--blue)" font-size="12">Skewed A</text>
+
+          <!-- Turn 2 retracted -->
+          <rect x="152" y="142" width="108" height="54" rx="6" fill="url(#diag-red)" stroke="var(--red)" stroke-width="2"/>
+          <text x="206" y="164" text-anchor="middle" fill="var(--red)" font-size="12" font-weight="700">T2: Premise X</text>
+          <text x="206" y="182" text-anchor="middle" fill="var(--red)" font-size="12">&#10005; Retired</text>
+
+          <!-- Turn 3 & 4 contaminated -->
+          <rect x="272" y="142" width="100" height="54" rx="6" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.5"/>
+          <text x="322" y="164" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="700">T3: Hyp B</text>
+          <text x="322" y="182" text-anchor="middle" fill="var(--amber)" font-size="12">Read T2!</text>
+
+          <rect x="384" y="142" width="96" height="54" rx="6" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.5"/>
+          <text x="432" y="164" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="700">T4: Retract</text>
+          <text x="432" y="182" text-anchor="middle" fill="var(--amber)" font-size="12">Appended</text>
+
+          <rect x="492" y="142" width="90" height="54" rx="6" fill="var(--red-soft)" stroke="var(--red)" stroke-width="1.5"/>
+          <text x="537" y="164" text-anchor="middle" fill="var(--red)" font-size="12" font-weight="700">T5: Final</text>
+          <text x="537" y="182" text-anchor="middle" fill="var(--red)" font-size="12">Stale Lock</text>
+        </g>
+
+        <!-- 3. KV Ghosting Arcs -->
+        <g class="hit" data-insp="s1" data-key="ghosting">
+          <rect class="frame" x="30" y="226" width="272" height="176" rx="10" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="44" y="248" fill="var(--amber)" font-size="12" font-weight="700">KV GHOSTING (RESIDUAL LEAK)</text>
+          <!-- Visual ghosting geometry -->
+          <circle cx="74" cy="306" r="22" fill="url(#diag-red)" stroke="var(--red)" stroke-width="2"/>
+          <text x="74" y="310" text-anchor="middle" fill="var(--red)" font-size="12" font-weight="700">T2 &#10005;</text>
+
+          <circle cx="166" cy="306" r="22" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+          <text x="166" y="310" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="700">K3,V3</text>
+
+          <circle cx="256" cy="306" r="22" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+          <text x="256" y="310" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="700">K4,V4</text>
+
+          <!-- Ghosting arcs -->
+          <path d="M 94 294 Q 120 264 146 294" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-red)"/>
+          <path d="M 94 318 Q 165 352 236 318" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-red)"/>
+          <text x="166" y="376" text-anchor="middle" fill="var(--muted)" font-size="12">Masked T2 still haunts K3–K4</text>
+        </g>
+
+        <!-- 4. Decoder Anchoring Cliff (94.94% -> 11.24%) -->
+        <g class="hit selected" data-insp="s1" data-key="decoder">
+          <rect class="frame" x="316" y="226" width="278" height="176" rx="10" fill="var(--surface)" stroke="var(--red)" stroke-width="2"/>
+          <text x="330" y="248" fill="var(--red)" font-size="12" font-weight="700">DECODER SELF-ANCHORING</text>
+          <!-- Proportional Cliff Bars -->
+          <text x="330" y="274" fill="var(--muted)" font-size="12">Exact State (No Prior Token)</text>
+          <rect x="330" y="282" width="234" height="22" rx="4" fill="var(--green)" opacity="0.9"/>
+          <text x="556" y="297" text-anchor="end" fill="#ffffff" font-size="12" font-weight="700">94.94%</text>
+
+          <text x="330" y="328" fill="var(--muted)" font-size="12">Same Exact State + Prior Token</text>
+          <rect x="330" y="336" width="234" height="22" rx="4" fill="var(--surface-2)" stroke="var(--border)"/>
+          <rect x="330" y="336" width="28" height="22" rx="4" fill="var(--red)"/>
+          <text x="366" y="352" fill="var(--red)" font-size="12" font-weight="700">11.24% (&#8722;83.7 pp!)</text>
+
+          <text x="330" y="384" fill="var(--muted)" font-size="12">arXiv:2612.03544 &middot; Graph unchanged</text>
+        </g>
+
+        <!-- Divider arrow -->
+        <text x="628" y="222" text-anchor="middle" fill="var(--fg)" font-size="16" font-weight="700">VS</text>
+
+        <!-- RIGHT HALF: CLEAN-SLATE TRACELOCK -->
+        <rect x="646" y="12" width="382" height="406" rx="14" fill="var(--green-soft)" stroke="var(--green-border)" stroke-width="1.5"/>
+        <text x="664" y="38" fill="var(--green)" font-size="13" font-weight="700" font-family="var(--font-mono)">CLEAN-SLATE TRACELOCK ISOLATION</text>
+
+        <!-- Archive Stone -->
+        <g class="hit" data-insp="s1" data-key="tl-archive">
+          <rect class="frame" x="664" y="56" width="346" height="72" rx="10" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+          <rect x="678" y="72" width="44" height="40" rx="6" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.5"/>
+          <line x1="686" y1="84" x2="714" y2="84" stroke="var(--green)" stroke-width="2"/>
+          <line x1="686" y1="92" x2="714" y2="92" stroke="var(--green)" stroke-width="2"/>
+          <line x1="686" y1="100" x2="706" y2="100" stroke="var(--green)" stroke-width="2"/>
+          <text x="736" y="88" fill="var(--fg)" font-size="13" font-weight="700">1. Immutable Archive</text>
+          <text x="736" y="108" fill="var(--muted)" font-size="12">Raw verbatim originals &middot; Zero edits</text>
+        </g>
+
+        <!-- Clean Packet Compiler -->
+        <path d="M 837 128 L 837 154" stroke="var(--green)" stroke-width="2" marker-end="url(#arr-green)"/>
+
+        <g class="hit" data-insp="s1" data-key="tl-role">
+          <rect class="frame" x="664" y="158" width="346" height="102" rx="10" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+          <text x="680" y="182" fill="var(--green)" font-size="12" font-weight="700">2. ROLE BREAK &amp; CLEAN PACKET</text>
+          <rect x="680" y="196" width="96" height="46" rx="6" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+          <text x="728" y="216" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="700">Quoted Data</text>
+          <text x="728" y="233" text-anchor="middle" fill="var(--muted)" font-size="12">Not "my" stance</text>
+
+          <rect x="788" y="196" width="102" height="46" rx="6" fill="var(--green-soft)" stroke="var(--green)"/>
+          <text x="839" y="216" text-anchor="middle" fill="var(--green)" font-size="12" font-weight="700">Live Premise</text>
+          <text x="839" y="233" text-anchor="middle" fill="var(--fg)" font-size="12">Global view T1</text>
+
+          <rect x="902" y="196" width="94" height="46" rx="6" fill="var(--red-soft)" stroke="var(--red)" stroke-dasharray="4 3"/>
+          <text x="949" y="216" text-anchor="middle" fill="var(--red)" font-size="12" font-weight="700">Prior Verdict</text>
+          <text x="949" y="233" text-anchor="middle" fill="var(--red)" font-size="12">Stripped &#10005;</text>
+        </g>
+
+        <!-- Fresh Unanchored Pass -->
+        <path d="M 837 260 L 837 286" stroke="var(--green)" stroke-width="2" marker-end="url(#arr-green)"/>
+
+        <g class="hit" data-insp="s1" data-key="tl-train">
+          <rect class="frame" x="664" y="290" width="346" height="112" rx="10" fill="var(--surface)" stroke="var(--violet)" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="680" y="314" fill="var(--violet)" font-size="12" font-weight="700">3. THE TRAINING-TIME PIVOT QUESTION</text>
+          <text x="680" y="338" fill="var(--fg)" font-size="12.5" font-weight="600">Can weights learn all 4 jointly?</text>
+          <rect x="680" y="350" width="74" height="34" rx="6" fill="var(--violet-soft)" stroke="var(--violet-border)"/>
+          <text x="717" y="371" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="600">Admit</text>
+          <rect x="762" y="350" width="74" height="34" rx="6" fill="var(--violet-soft)" stroke="var(--violet-border)"/>
+          <text x="799" y="371" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="600">Update</text>
+          <rect x="844" y="350" width="74" height="34" rx="6" fill="var(--violet-soft)" stroke="var(--violet-border)"/>
+          <text x="881" y="371" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="600">Propagate</text>
+          <rect x="926" y="350" width="70" height="34" rx="6" fill="var(--violet-soft)" stroke="var(--violet-border)"/>
+          <text x="961" y="371" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="600">Readout</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="inspector" id="insp-s1">
+      <span class="insp-badge b-verified">VERIFIED EVIDENCE</span>
+      <div class="insp-body">
+        <strong>Decoder Self-Anchoring Collapse (94.94% &rarr; 11.24%):</strong> In <em>One Token Flips the Verdict</em> (<code>arXiv:2612.03544</code>), even when an evidence hypergraph held the <em>exact</em> updated working state, conditioning the decoder on an earlier generated state token collapsed Qwen3-8B joint accuracy from 94.94% to 11.24%. Fixing memory alone without fixing readout anchoring fails.
+        <div class="insp-meta">Source: tracelock_codex_report.md &sect;3.4C &middot; Click other boxes in the diagram to inspect KV economics, sycophancy, and KV ghosting.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 2: COGNITIVE HARNESS EXPLAINED                    -->
+  <!-- ========================================================= -->
+  <section class="section" id="sec-2">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title"><span class="sec-num">02</span>Cognitive Harness Explained &middot; Live Invalidation Simulator</h2>
+        <p class="sec-sub">Three separated records + deterministic DAG invalidation (<code>relay.py</code>) + 8 opt-in skills. Step through retiring <code>note-v1 &rarr; note-v2</code> below.</p>
+      </div>
+    </div>
+
+    <div class="sim-bar">
+      <button class="btn-action" id="sim-step1">1. Hold &amp; Investigate</button>
+      <button class="btn-action" id="sim-step2">2. Accept Branch <code>q</code></button>
+      <button class="btn-action danger" id="sim-step3">3. Retire <code>note-v1 &rarr; note-v2</code></button>
+      <button class="btn-action" id="sim-reset">Reset</button>
+      <span style="width:1px;height:20px;background:var(--border);margin:0 4px;"></span>
+      <button class="btn-action" id="sim-or-toggle">Alternate Support (OR-node D): OFF</button>
+      <button class="btn-action" id="sim-omit-toggle">Omitted-Edge Trap: OFF</button>
+    </div>
+
+    <div class="canvas-box">
+      <svg viewBox="0 0 1040 365" id="dag-svg" role="img" aria-label="Interactive Cognitive Harness 3-Record architecture and live dependency invalidation DAG">
+        <defs>
+          <marker id="d-arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--green)"/>
+          </marker>
+          <marker id="d-arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)"/>
+          </marker>
+          <marker id="d-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--subtle)"/>
+          </marker>
+        </defs>
+
+        <!-- Column 1: Record 1 Archive -->
+        <rect x="14" y="14" width="230" height="336" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
+        <text x="30" y="38" fill="var(--muted)" font-size="12" font-weight="700" font-family="var(--font-mono)">RECORD 1: ARCHIVE</text>
+        <text x="30" y="56" fill="var(--subtle)" font-size="12">Immutable originals</text>
+
+        <g id="node-export">
+          <rect x="30" y="76" width="198" height="58" rx="8" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>
+          <text x="44" y="100" fill="var(--fg)" font-size="13" font-weight="700" font-family="var(--font-mono)">export-0900</text>
+          <text x="44" y="120" fill="var(--green)" font-size="12" font-weight="600">LIVE &middot; Export log</text>
+        </g>
+
+        <g id="node-note">
+          <rect x="30" y="152" width="198" height="72" rx="8" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>
+          <text x="44" y="176" fill="var(--fg)" font-size="13" font-weight="700" font-family="var(--font-mono)" id="lbl-note-id">note-v1</text>
+          <text x="44" y="195" fill="var(--green)" font-size="12" font-weight="600" id="lbl-note-st">LIVE &middot; Handover note</text>
+          <text x="44" y="213" fill="var(--muted)" font-size="12" id="lbl-note-sub">Kept immutable forever</text>
+        </g>
+
+        <g id="node-alt" opacity="0.32">
+          <rect x="30" y="242" width="198" height="62" rx="8" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="44" y="266" fill="var(--fg)" font-size="13" font-weight="700" font-family="var(--font-mono)">receipt-D</text>
+          <text x="44" y="286" fill="var(--muted)" font-size="12" id="lbl-alt-st">OFF (Toggle OR-node)</text>
+        </g>
+
+        <!-- Column 2: Record 2 Working State DAG -->
+        <rect x="264" y="14" width="466" height="336" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
+        <text x="280" y="38" fill="var(--muted)" font-size="12" font-weight="700" font-family="var(--font-mono)">RECORD 2: WORKING STATE DAG (relay.py)</text>
+        <text x="280" y="56" fill="var(--subtle)" font-size="12">Declared dependencies &middot; Transitive invalidation</text>
+
+        <!-- Edges -->
+        <path id="edge-exp-time" d="M 228 105 L 304 105" stroke="var(--green)" stroke-width="2.5" marker-end="url(#d-arr-ok)"/>
+        <path id="edge-note-ship" d="M 228 186 L 304 186" stroke="var(--green)" stroke-width="2.5" marker-end="url(#d-arr-ok)"/>
+        <path id="edge-ship-q" d="M 480 186 L 538 186" stroke="var(--green)" stroke-width="2.5" marker-end="url(#d-arr-ok)"/>
+        <path id="edge-q-y" d="M 624 220 L 624 252" stroke="var(--green)" stroke-width="2.5" marker-end="url(#d-arr-ok)"/>
+        <path id="edge-alt-y" d="M 228 282 L 538 282" stroke="var(--subtle)" stroke-width="2" stroke-dasharray="5 4" opacity="0.3" marker-end="url(#d-arr-muted)"/>
+        <path id="edge-omit" d="M 228 118 Q 370 150 538 176" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="4 4" opacity="0"/>
+
+        <!-- Independent Claim -->
+        <g id="node-time">
+          <rect x="308" y="76" width="172" height="58" rx="8" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>
+          <text x="322" y="100" fill="var(--fg)" font-size="13" font-weight="700">Time = 09:00</text>
+          <text x="322" y="120" fill="var(--green)" font-size="12" font-weight="600">VALID (Untouched)</text>
+        </g>
+
+        <!-- Derived Claim: shipped -->
+        <g id="node-shipped">
+          <rect x="308" y="156" width="172" height="62" rx="8" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>
+          <text x="322" y="180" fill="var(--fg)" font-size="13" font-weight="700" font-family="var(--font-mono)">shipped (M)</text>
+          <text x="322" y="200" fill="var(--green)" font-size="12" font-weight="600" id="lbl-ship-st">LIVE &middot; Cites note-v1</text>
+        </g>
+
+        <!-- Branch q -->
+        <g id="node-q">
+          <rect x="542" y="156" width="168" height="62" rx="8" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="2"/>
+          <text x="556" y="180" fill="var(--fg)" font-size="13" font-weight="700" font-family="var(--font-mono)">Branch q</text>
+          <text x="556" y="200" fill="var(--muted)" font-size="12" font-weight="600" id="lbl-q-st">IDLE (Not started)</text>
+        </g>
+
+        <!-- Final Decision Y (OR node) -->
+        <g id="node-y">
+          <rect x="542" y="256" width="168" height="62" rx="8" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="2"/>
+          <text x="556" y="280" fill="var(--fg)" font-size="13" font-weight="700" font-family="var(--font-mono)">Action Y (OR)</text>
+          <text x="556" y="300" fill="var(--muted)" font-size="12" font-weight="600" id="lbl-y-st">Waiting on q</text>
+        </g>
+
+        <!-- Column 3: Record 3 Human Return Point -->
+        <rect x="750" y="14" width="276" height="336" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
+        <text x="766" y="38" fill="var(--muted)" font-size="12" font-weight="700" font-family="var(--font-mono)">RECORD 3: RETURN POINT</text>
+        <text x="766" y="56" fill="var(--subtle)" font-size="12">Hold &middot; Branch &middot; Return</text>
+
+        <rect x="766" y="76" width="244" height="242" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="780" y="102" fill="var(--blue)" font-size="12" font-weight="700" font-family="var(--font-mono)">r.resume("q")</text>
+
+        <text x="780" y="130" fill="var(--muted)" font-size="12" font-weight="700">Cursor Address:</text>
+        <text x="780" y="148" fill="var(--fg)" font-size="12.5" font-family="var(--font-mono)">Launch note, &para;2</text>
+
+        <text x="780" y="176" fill="var(--muted)" font-size="12" font-weight="700">Interrupted Thought:</text>
+        <text x="780" y="194" fill="var(--fg)" font-size="12.5">"Did it ship?"</text>
+
+        <text x="780" y="222" fill="var(--muted)" font-size="12" font-weight="700">Status &amp; Review Report:</text>
+        <rect id="ret-pill" x="780" y="232" width="212" height="28" rx="6" fill="var(--surface)" stroke="var(--border-strong)"/>
+        <text x="792" y="250" fill="var(--fg)" font-size="12" font-weight="700" font-family="var(--font-mono)" id="lbl-ret-pill">status: idle</text>
+
+        <text x="780" y="282" fill="var(--muted)" font-size="12" font-weight="700">Human Next Step:</text>
+        <text x="780" y="300" fill="var(--fg)" font-size="12" id="lbl-ret-next">Click Step 1 to Hold</text>
+      </svg>
+    </div>
+
+    <div class="inspector" id="insp-s2">
+      <span class="insp-badge b-verified">BUILT &amp; TESTED (11/11 UNIT TESTS)</span>
+      <div class="insp-body">
+        <strong>Smallest Useful Invariant:</strong> No branch citing a retired dependency can be accepted as current. Click <strong>Step 1 &rarr; Step 2 &rarr; Step 3</strong> above to watch invalidation propagate while keeping <code>export-0900</code> untouched. Toggle <strong>OR-node D</strong> to see why retiring one support shouldn't kill an independently justified action, or toggle <strong>Omitted-Edge Trap</strong> to see the exact negative control in <code>C-Engineering.md</code>.
+      </div>
+    </div>
+
+    <!-- 8 Opt-In Skills -->
+    <div style="margin-top:18px;">
+      <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;">Eight Opt-In Portable Skills + Relay/Observer/TRACELOCK (Click to Inspect)</div>
+      <div class="skill-grid" id="skill-grid"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 3: VERIFIED EVIDENCE DASHBOARD (1->5 ASTRA HIGH)  -->
+  <!-- ========================================================= -->
+  <section class="section" id="sec-3">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title"><span class="sec-num">03</span>Can We Train This In? &middot; 1&rarr;5 Astra High Evidence Dashboard</h2>
+        <p class="sec-sub">Exact primary numbers verified across six papers by 1 Lead + 5 Blind <code>gpt-6.3-astra (high)</code> agents (0 substitutions). Click any chart for full context.</p>
+      </div>
+    </div>
+
+    <div class="ev-filters">
+      <button class="nav-btn active" data-ef="all">All 6 Primary Studies</button>
+      <button class="nav-btn" data-ef="train">Post-Training</button>
+      <button class="nav-btn" data-ef="mem">Mutable Memory</button>
+      <button class="nav-btn" data-ef="scale">Decoder &amp; Scaling</button>
+    </div>
+
+    <div class="ev-grid">
+      <!-- Card 1: Found in Conversation -->
+      <div class="ev-card selected" data-cat="train" data-ek="fic">
+        <div class="ev-top">
+          <span class="ev-title">1. Found in Conversation (FiC)</span>
+          <span class="ev-arxiv">2605.24432</span>
+        </div>
+        <svg viewBox="0 0 360 148">
+          <text x="4" y="16" fill="var(--muted)" font-size="12" font-weight="600">Llama 3.1 8B Multi-Turn (+27 pp, 0 arch change)</text>
+          <rect x="4" y="24" width="248" height="18" rx="4" fill="var(--surface)"/>
+          <rect x="4" y="24" width="111" height="18" rx="4" fill="var(--subtle)"/>
+          <text x="122" y="37" fill="var(--muted)" font-size="12" font-weight="700">44.7% Base</text>
+
+          <rect x="4" y="48" width="248" height="20" rx="4" fill="var(--surface)"/>
+          <rect x="4" y="48" width="178" height="20" rx="4" fill="var(--green)"/>
+          <text x="189" y="62" fill="var(--green)" font-size="12" font-weight="700">71.7% Trained (+27 pp)</text>
+
+          <line x1="4" y1="82" x2="356" y2="82" stroke="var(--border)" stroke-dasharray="3 3"/>
+          <text x="4" y="100" fill="var(--red)" font-size="12" font-weight="700">Caveat: Llama 3.2 3B Single-Turn Regressed</text>
+          <rect x="4" y="108" width="149" height="14" rx="3" fill="var(--subtle)"/>
+          <text x="160" y="119" fill="var(--muted)" font-size="12">60.2% Before</text>
+          <rect x="4" y="126" width="130" height="14" rx="3" fill="var(--red)"/>
+          <text x="141" y="137" fill="var(--red)" font-size="12" font-weight="700">52.6% After (&#8722;7.6 pp)</text>
+        </svg>
+        <div class="ev-foot"><span>Excludes retractions &amp; goal pivots</span><strong style="color:var(--green)">Post-Training Win</strong></div>
+      </div>
+
+      <!-- Card 2: Why Edits Erase Untouched Facts -->
+      <div class="ev-card" data-cat="mem" data-ek="erase">
+        <div class="ev-top">
+          <span class="ev-title">2. Why Edits Erase Untouched Facts</span>
+          <span class="ev-arxiv">2612.13272</span>
+        </div>
+        <svg viewBox="0 0 360 148">
+          <text x="4" y="18" fill="var(--muted)" font-size="12" font-weight="600">5 Delta-Rule Families (8 Revision Cycles, 8 KiB)</text>
+
+          <text x="4" y="46" fill="var(--fg)" font-size="12" font-weight="700">Edited Facts (Latest Value)</text>
+          <rect x="4" y="54" width="352" height="24" rx="5" fill="var(--surface)"/>
+          <rect x="4" y="54" width="335" height="24" rx="5" fill="var(--green)"/>
+          <text x="330" y="70" text-anchor="end" fill="#fff" font-size="12" font-weight="700">93%&#8211;97%</text>
+
+          <text x="4" y="104" fill="var(--red)" font-size="12" font-weight="700">Untouched Facts (Paired-World Strict Recall)</text>
+          <rect x="4" y="112" width="352" height="24" rx="5" fill="var(--red-soft)" stroke="var(--red)" stroke-width="1.5"/>
+          <rect x="4" y="112" width="6" height="24" rx="2" fill="var(--red)"/>
+          <text x="20" y="128" fill="var(--red)" font-size="12" font-weight="700">0% COLLAPSE (Even restoring edits failed)</text>
+        </svg>
+        <div class="ev-foot"><span>Local overwrite &#8800; belief revision</span><strong style="color:var(--red)">Hard Warning</strong></div>
+      </div>
+
+      <!-- Card 3: Training-Time MKA -->
+      <div class="ev-card" data-cat="mem" data-ek="mka">
+        <div class="ev-top">
+          <span class="ev-title">3. Training-Time Memory Kernel Attn</span>
+          <span class="ev-arxiv">2612.32150</span>
+        </div>
+        <svg viewBox="0 0 360 148">
+          <text x="4" y="18" fill="var(--muted)" font-size="12" font-weight="600">Strict Untouched-Key Recall (30 Matched Seeds)</text>
+
+          <!-- Zoomed scale 80% -> 100% clearly labeled -->
+          <text x="4" y="44" fill="var(--subtle)" font-size="12">Zoomed scale: 80% &#8594; 100%</text>
+          <rect x="4" y="52" width="210" height="24" rx="5" fill="var(--surface)"/>
+          <rect x="4" y="52" width="90" height="24" rx="5" fill="var(--subtle)"/>
+          <text x="102" y="68" fill="var(--fg)" font-size="12" font-weight="700">88.57% Baseline</text>
+
+          <rect x="4" y="84" width="210" height="24" rx="5" fill="var(--surface)"/>
+          <rect x="4" y="84" width="136" height="24" rx="5" fill="var(--violet)"/>
+          <text x="148" y="100" fill="var(--violet)" font-size="12" font-weight="700">92.92% (+4.35 pp)</text>
+
+          <rect x="4" y="118" width="352" height="24" rx="6" fill="var(--violet-soft)" stroke="var(--violet-border)"/>
+          <text x="180" y="134" text-anchor="middle" fill="var(--violet)" font-size="12" font-weight="700">MKA Removed Before Inference &middot; Retention Persisted</text>
+        </svg>
+        <div class="ev-foot"><span>Training env shapes inference memory</span><strong style="color:var(--violet)">Key Mechanism</strong></div>
+      </div>
+
+      <!-- Card 4: One Token Flips the Verdict -->
+      <div class="ev-card" data-cat="scale" data-ek="verdict">
+        <div class="ev-top">
+          <span class="ev-title">4. One Token Flips the Verdict</span>
+          <span class="ev-arxiv">2612.03544</span>
+        </div>
+        <svg viewBox="0 0 360 148">
+          <text x="4" y="18" fill="var(--muted)" font-size="12" font-weight="600">Qwen3-8B Exact Hypergraph State (Same Graph!)</text>
+
+          <rect x="4" y="28" width="352" height="24" rx="5" fill="var(--surface)"/>
+          <rect x="4" y="28" width="334" height="24" rx="5" fill="var(--green)"/>
+          <text x="328" y="44" text-anchor="end" fill="#fff" font-size="12" font-weight="700">94.94% Clean Readout</text>
+
+          <rect x="4" y="60" width="352" height="24" rx="5" fill="var(--surface)"/>
+          <rect x="4" y="60" width="40" height="24" rx="5" fill="var(--red)"/>
+          <text x="52" y="76" fill="var(--red)" font-size="12" font-weight="700">11.24% w/ Prior Decoder Token</text>
+
+          <rect x="4" y="92" width="352" height="24" rx="5" fill="var(--surface)"/>
+          <rect x="4" y="92" width="310" height="24" rx="5" fill="var(--blue)"/>
+          <text x="304" y="108" text-anchor="end" fill="#fff" font-size="12" font-weight="700">88.20% Deterministic Copy</text>
+
+          <text x="4" y="138" fill="var(--muted)" font-size="12">Hypergraph gain: EntailmentBank +34.34 pp &middot; FLDx2 +9.01 pp</text>
+        </svg>
+        <div class="ev-foot"><span>Exact state loses to decoder habit</span><strong style="color:var(--red)">Readout Bottleneck</strong></div>
+      </div>
+
+      <!-- Card 5: Rethink After Retraction -->
+      <div class="ev-card" data-cat="train" data-ek="rethink">
+        <div class="ev-top">
+          <span class="ev-title">5. Rethink After Retraction (LoRA)</span>
+          <span class="ev-arxiv">2611.37980</span>
+        </div>
+        <svg viewBox="0 0 360 148">
+          <text x="4" y="18" fill="var(--muted)" font-size="12" font-weight="600">In-Domain Gains vs. Cross-Domain Transfer (pp)</text>
+
+          <!-- In-domain cluster -->
+          <text x="4" y="40" fill="var(--green)" font-size="12" font-weight="700">In-Domain</text>
+          <rect x="92" y="28" width="186" height="16" rx="3" fill="var(--green)"/>
+          <text x="284" y="40" fill="var(--green)" font-size="12" font-weight="700">+53.2 pp</text>
+          <rect x="92" y="48" width="156" height="14" rx="3" fill="var(--green)" opacity="0.78"/>
+          <text x="254" y="59" fill="var(--muted)" font-size="12">+31.5 to +44.5</text>
+
+          <line x1="4" y1="74" x2="356" y2="74" stroke="var(--border)" stroke-dasharray="3 3"/>
+
+          <!-- Cross-domain cluster -->
+          <text x="4" y="96" fill="var(--amber)" font-size="12" font-weight="700">Cross-Dom</text>
+          <rect x="92" y="84" width="21" height="14" rx="3" fill="var(--amber)"/>
+          <text x="120" y="95" fill="var(--amber)" font-size="12" font-weight="700">+6.0 pp (FOLIO)</text>
+          <rect x="92" y="102" width="20" height="14" rx="3" fill="var(--amber)" opacity="0.85"/>
+          <text x="119" y="113" fill="var(--amber)" font-size="12" font-weight="700">+5.8 pp (bAbI)</text>
+          <rect x="92" y="120" width="7" height="14" rx="3" fill="var(--red)"/>
+          <text x="106" y="131" fill="var(--red)" font-size="12" font-weight="700">+2.0 pp (ProofWriter)</text>
+        </svg>
+        <div class="ev-foot"><span>Trainable locally; brittle transfer</span><strong style="color:var(--amber)">Transfer Gap</strong></div>
+      </div>
+
+      <!-- Card 6: Laban et al. Scaling Split -->
+      <div class="ev-card" data-cat="scale" data-ek="laban">
+        <div class="ev-top">
+          <span class="ev-title">6. Laban et al. Scaling Split (8B vs 70B)</span>
+          <span class="ev-arxiv">2505.06120</span>
+        </div>
+        <svg viewBox="0 0 360 148">
+          <text x="4" y="18" fill="var(--muted)" font-size="12" font-weight="600">Recovery Needed for 8B to Match Dirty 70B</text>
+
+          <!-- Math (scale: 3px per %) -->
+          <text x="4" y="42" fill="var(--green)" font-size="12" font-weight="700">MATH: 90.9% Recovery (Reachable!)</text>
+          <rect x="4" y="49" width="300" height="18" rx="4" fill="var(--surface)"/>
+          <rect x="4" y="49" width="112" height="18" rx="4" fill="var(--subtle)"/>
+          <rect x="116" y="49" width="72" height="18" rx="2" fill="var(--green)"/>
+          <line x1="196" y1="45" x2="196" y2="72" stroke="var(--fg)" stroke-width="2"/>
+          <text x="204" y="62" fill="var(--green)" font-size="12" font-weight="700">63.9% cap &gt; 61.5%</text>
+
+          <!-- Code (scale: 3px per %) -->
+          <text x="4" y="96" fill="var(--red)" font-size="12" font-weight="700">CODE: 524.6% Needed (Hard Wall!)</text>
+          <rect x="4" y="103" width="300" height="18" rx="4" fill="var(--surface)"/>
+          <rect x="4" y="103" width="65" height="18" rx="4" fill="var(--subtle)"/>
+          <rect x="69" y="103" width="17" height="18" rx="2" fill="var(--amber)"/>
+          <rect x="86" y="103" width="73" height="18" rx="2" fill="var(--red-soft)" stroke="var(--red)" stroke-dasharray="3 2"/>
+          <line x1="159" y1="99" x2="159" y2="126" stroke="var(--red)" stroke-width="2"/>
+          <text x="167" y="116" fill="var(--red)" font-size="12" font-weight="700">24.2 pp hard wall</text>
+
+          <text x="4" y="141" fill="var(--muted)" font-size="12">8B Clean 27.4% vs. Dirty 70B 51.6%</text>
+        </svg>
+        <div class="ev-foot"><span>Task-specific crossover, not 10x shrink</span><strong style="color:var(--blue)">Scaling Bound</strong></div>
+      </div>
+    </div>
+
+    <div class="inspector" id="insp-s3">
+      <span class="insp-badge b-verified">VERIFIED PAPER &middot; arXiv:2605.24432</span>
+      <div class="insp-body">
+        <strong>Found in Conversation (FiC):</strong> Self-distilling a single-turn teacher into a multi-turn student jumped Llama 3.1 8B from <strong>44.7% &rarr; 71.7%</strong> (+27 pp; SFT 55.6%, off-policy 60.0%, on-policy 71.7%) with zero attention changes. <strong>Two caveats:</strong> its simulated user is cooperative (zero retractions or goal pivots), and Llama 3.2 3B single-turn performance regressed <strong>60.2% &rarr; 52.6%</strong>.
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 4: LIVE MULTI-AGENT + <=2M ARCHITECTURE           -->
+  <!-- ========================================================= -->
+  <section class="section" id="sec-4">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title"><span class="sec-num">04</span>The Live "Sane EIM-1" Multi-Agent &amp; &le;2M Empirical Topology</h2>
+        <p class="sec-sub">Connecting OpenAI's Dec 2026 EIM-1 "Daughter" incident to a TRACELOCK-governed multi-agent swarm + local CPU PyTorch shootout. Click any node.</p>
+      </div>
+    </div>
+
+    <div class="canvas-box">
+      <svg viewBox="0 0 1040 495" role="img" aria-label="Multi-layer topology of the Sane EIM-1 TRACELOCK multi-agent system and empirical experiments">
+        <defs>
+          <marker id="t-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--border-strong)"/>
+          </marker>
+          <marker id="t-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--green)"/>
+          </marker>
+          <marker id="t-arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)"/>
+          </marker>
+        </defs>
+
+        <!-- Layer Labels -->
+        <text x="16" y="28" fill="var(--muted)" font-size="12" font-weight="700" font-family="var(--font-mono)">L1: FROZEN RECORD + CATALYST</text>
+        <text x="16" y="148" fill="var(--muted)" font-size="12" font-weight="700" font-family="var(--font-mono)">L2: CLEAN-SLATE HANDOFF &amp; BLIND HELPERS</text>
+        <text x="16" y="274" fill="var(--muted)" font-size="12" font-weight="700" font-family="var(--font-mono)">L3: VERIFIED TOOLING + CODEX ORCHESTRATOR</text>
+        <text x="16" y="380" fill="var(--muted)" font-size="12" font-weight="700" font-family="var(--font-mono)">L4: 5 BLIND EMPIRICAL CHILD AGENTS (gpt-6.3-astra high &middot; &le;2M CPU PyTorch)</text>
+
+        <!-- L1: EIM-1 Catalyst -->
+        <g class="hit" data-insp="s4" data-key="eim1">
+          <rect class="frame" x="16" y="40" width="290" height="82" rx="10" fill="var(--red-soft)" stroke="var(--red)" stroke-width="1.8"/>
+          <text x="30" y="64" fill="var(--red)" font-size="12.5" font-weight="700">OpenAI EIM-1 "Daughter"</text>
+          <text x="30" y="84" fill="var(--fg)" font-size="12">17 agents &middot; ~15k drifting posts</text>
+          <text x="30" y="104" fill="var(--muted)" font-size="12">638,976p char-LM &middot; 400 steps</text>
+        </g>
+
+        <!-- L1: Agent 1/7 Frozen -->
+        <g class="hit selected" data-insp="s4" data-key="agent1">
+          <rect class="frame" x="342" y="40" width="330" height="82" rx="10" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>
+          <text x="356" y="64" fill="var(--green)" font-size="12.5" font-weight="700">Agent 1/7: Antigravity Parent</text>
+          <text x="356" y="84" fill="var(--fg)" font-size="12">Gemini Neon (High) &middot; Frozen R1</text>
+          <text x="356" y="104" fill="var(--muted)" font-size="12">Google Drive TRACELOCK verified</text>
+        </g>
+
+        <!-- L1: 1->5 Audit Report -->
+        <g class="hit" data-insp="s4" data-key="audit15">
+          <rect class="frame" x="708" y="40" width="316" height="82" rx="10" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>
+          <text x="722" y="64" fill="var(--green)" font-size="12.5" font-weight="700">1&rarr;5 Astra High Audit</text>
+          <text x="722" y="84" fill="var(--fg)" font-size="12">1,876-line report &middot; 0 substitutions</text>
+          <text x="722" y="104" fill="var(--muted)" font-size="12">6,144 forks checked &middot; 0 neural runs</text>
+        </g>
+
+        <!-- Connections L1 -> L2 -->
+        <path d="M 507 122 L 507 156" stroke="var(--green)" stroke-width="2" marker-end="url(#t-arr-g)"/>
+        <path d="M 306 81 L 340 81" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#t-arr)"/>
+        <path d="M 672 81 L 706 81" stroke="var(--green)" stroke-width="1.5" marker-end="url(#t-arr-g)"/>
+
+        <!-- L2: Clean-Slate Main Chat -->
+        <g class="hit" data-insp="s4" data-key="mainchat">
+          <rect class="frame" x="342" y="160" width="330" height="82" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="356" y="184" fill="var(--amber)" font-size="12.5" font-weight="700">Clean-Slate Main Chat (Fresh Session)</text>
+          <text x="356" y="204" fill="var(--fg)" font-size="12">Zero inherited dirty KV baggage</text>
+          <text x="356" y="224" fill="var(--muted)" font-size="12">Reads Drive R1 &middot; Dispatches helpers</text>
+        </g>
+
+        <!-- L2: Helper 1 -->
+        <g class="hit" data-insp="s4" data-key="helper1">
+          <rect class="frame" x="16" y="160" width="290" height="82" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="30" y="184" fill="var(--amber)" font-size="12.5" font-weight="700">Helper 1: Forensics Planner</text>
+          <text x="30" y="204" fill="var(--fg)" font-size="12">Blind clean-slate TRACELOCK</text>
+          <text x="30" y="224" fill="var(--muted)" font-size="12">Maps EIM-1 + X image targets</text>
+        </g>
+
+        <!-- L2: Helper 2 -->
+        <g class="hit" data-insp="s4" data-key="helper2">
+          <rect class="frame" x="708" y="160" width="316" height="82" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="722" y="184" fill="var(--amber)" font-size="12.5" font-weight="700">Helper 2: Design Auditor</text>
+          <text x="722" y="204" fill="var(--fg)" font-size="12">Blind clean-slate TRACELOCK</text>
+          <text x="722" y="224" fill="var(--muted)" font-size="12">Enforces fair baselines + kills</text>
+        </g>
+
+        <path d="M 342 201 L 310 201" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#t-arr-a)"/>
+        <path d="M 672 201 L 704 201" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#t-arr-a)"/>
+
+        <!-- L3: Tooling (Verified Solid) -->
+        <g class="hit" data-insp="s4" data-key="getxapi">
+          <rect class="frame" x="16" y="286" width="290" height="68" rx="10" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>
+          <text x="30" y="310" fill="var(--green)" font-size="12.5" font-weight="700">Codex getxapi 0.2.0 Vision</text>
+          <text x="30" y="330" fill="var(--fg)" font-size="12">80 tools &middot; fetch_x_images live</text>
+          <text x="30" y="346" fill="var(--muted)" font-size="12">429 retry &middot; HaR7-_iWYAEXW-k ok</text>
+        </g>
+
+        <!-- L3: Codex Lead -->
+        <g class="hit" data-insp="s4" data-key="codexlead">
+          <rect class="frame" x="342" y="286" width="330" height="68" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="356" y="310" fill="var(--amber)" font-size="12.5" font-weight="700">Codex Lead (gpt-6.3-astra high)</text>
+          <text x="356" y="330" fill="var(--fg)" font-size="12">Bundled CLI 0.180.0-alpha.5.1</text>
+          <text x="356" y="346" fill="var(--muted)" font-size="12">Scratch-only writes &middot; 0 repo edits</text>
+        </g>
+
+        <!-- L3: Local Compute -->
+        <g class="hit" data-insp="s4" data-key="compute">
+          <rect class="frame" x="708" y="286" width="316" height="68" rx="10" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>
+          <text x="722" y="310" fill="var(--green)" font-size="12.5" font-weight="700">Local CPU PyTorch ($0 Cloud)</text>
+          <text x="722" y="330" fill="var(--fg)" font-size="12">torch 2.2.1+cpu verified</text>
+          <text x="722" y="346" fill="var(--muted)" font-size="12">100K&#8211;2M params &middot; 3 paired seeds</text>
+        </g>
+
+        <path d="M 507 242 L 507 282" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#t-arr-a)"/>
+        <path d="M 306 320 L 338 320" stroke="var(--green)" stroke-width="2" marker-end="url(#t-arr-g)"/>
+        <path d="M 708 320 L 676 320" stroke="var(--green)" stroke-width="2" marker-end="url(#t-arr-g)"/>
+
+        <!-- Fan-out lines to 5 children -->
+        <path d="M 507 354 L 507 368 L 110 368 L 110 390" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#t-arr-a)"/>
+        <path d="M 507 368 L 312 368 L 312 390" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#t-arr-a)"/>
+        <path d="M 507 368 L 516 368 L 516 390" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#t-arr-a)"/>
+        <path d="M 507 368 L 720 368 L 720 390" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#t-arr-a)"/>
+        <path d="M 507 368 L 924 368 L 924 390" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#t-arr-a)"/>
+
+        <!-- L4: 5 Blind Children -->
+        <g class="hit" data-insp="s4" data-key="c1">
+          <rect class="frame" x="16" y="394" width="188" height="86" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <text x="28" y="418" fill="var(--amber)" font-size="12" font-weight="700">Child 1: Forensics</text>
+          <text x="28" y="438" fill="var(--fg)" font-size="12">X + Image Vision</text>
+          <text x="28" y="456" fill="var(--muted)" font-size="12">@Sauers_ &middot; @_a9lim</text>
+          <text x="28" y="472" fill="var(--muted)" font-size="12">neuron-lens &middot; roon</text>
+        </g>
+
+        <g class="hit" data-insp="s4" data-key="c2">
+          <rect class="frame" x="218" y="394" width="188" height="86" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <text x="230" y="418" fill="var(--amber)" font-size="12" font-weight="700">Child 2: Arch Train</text>
+          <text x="230" y="438" fill="var(--fg)" font-size="12">Causal vs Mutable</text>
+          <text x="230" y="456" fill="var(--muted)" font-size="12">&le;2M PyTorch &middot; 3 seeds</text>
+          <text x="230" y="472" fill="var(--muted)" font-size="12">+ Turn-3 anchoring</text>
+        </g>
+
+        <g class="hit" data-insp="s4" data-key="c3">
+          <rect class="frame" x="422" y="394" width="188" height="86" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <text x="434" y="418" fill="var(--amber)" font-size="12" font-weight="700">Child 3: Retention</text>
+          <text x="434" y="438" fill="var(--fg)" font-size="12">MKA Aux Loss</text>
+          <text x="434" y="456" fill="var(--muted)" font-size="12">Removed at infer</text>
+          <text x="434" y="472" fill="var(--muted)" font-size="12">+ SwayBench push</text>
+        </g>
+
+        <g class="hit" data-insp="s4" data-key="c4">
+          <rect class="frame" x="626" y="394" width="188" height="86" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <text x="638" y="418" fill="var(--amber)" font-size="12" font-weight="700">Child 4: TRACELOCK</text>
+          <text x="638" y="438" fill="var(--fg)" font-size="12">Clean-Slate Engine</text>
+          <text x="638" y="456" fill="var(--muted)" font-size="12">relay.py + OR-nodes</text>
+          <text x="638" y="472" fill="var(--muted)" font-size="12">15-turn drift sim</text>
+        </g>
+
+        <g class="hit" data-insp="s4" data-key="c5">
+          <rect class="frame" x="830" y="394" width="194" height="86" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <text x="842" y="418" fill="var(--amber)" font-size="12" font-weight="700">Child 5: Sane EIM-1</text>
+          <text x="842" y="438" fill="var(--fg)" font-size="12">Daughter A/B Test</text>
+          <text x="842" y="456" fill="var(--muted)" font-size="12">Clean TRACELOCK vs</text>
+          <text x="842" y="472" fill="var(--muted)" font-size="12">Raw drifting board</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="inspector" id="insp-s4">
+      <span class="insp-badge b-verified">BUILT &amp; FROZEN &middot; AGENT 1/7</span>
+      <div class="insp-body">
+        <strong>Agent 1/7 (Antigravity Parent Session):</strong> Exported verbatim Turns 1&#8211;8 (zero paraphrasing, zero credential leaks) into canonical 4-section <code>TRACELOCK ... R1</code> on Google Drive (<code>Shared AI Context</code>, ID <code>archived privately</code>) so the next Main Chat starts completely clean.
+        <div class="insp-meta">Click any node in the 4-layer graph to inspect its exact role, model, artifact, and Verified vs. Running status.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 5: HONEST STATUS & KILL RULES                     -->
+  <!-- ========================================================= -->
+  <section class="section" id="sec-5">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title"><span class="sec-num">05</span>Honest Status, H-Net Discipline &amp; Hard Kill Rules</h2>
+        <p class="sec-sub">Strict epistemic separation: zero hype, zero fake training runs, and explicit falsifiers before scaling anything.</p>
+      </div>
+    </div>
+
+    <div class="status-grid">
+      <div class="status-col col-verified">
+        <div class="col-head" style="color:var(--green);">&#9679; Built &amp; Verified Today</div>
+        <ul class="status-list">
+          <li><strong><code>cognitive-harness</code> v2.2 (<code>a6e7a8e</code>)</strong><span>Live interactive site (dineshdivi.dev/cognitive-harness/), <code>relay.py</code>, <code>observer.py</code>, 8 portable skills, 11/11 unit tests passing.</span></li>
+          <li><strong>1&rarr;5 <code>gpt-6.3-astra (high)</code> Audit</strong><span>1,876-line primary-source report, 0 model substitutions, 6,144 in-memory forks verified, 1.11&times;10<sup>&minus;16</sup> recurrence/replay equivalence.</span></li>
+          <li><strong>Codex <code>getxapi 0.2.0-codex-vision</code></strong><span>Fixed dead Node path, 80 live tools, native X image blocks (<code>fetch_x_images</code>), HTTP 429 retry, verified on <code>HaR7-_iWYAEXW-k.jpg</code>.</span></li>
+          <li><strong>TRACELOCK R1 + Local PyTorch</strong><span>Canonical R1 frozen on Google Drive (read-back verified); <code>torch 2.2.1+cpu</code> verified for $0 local training.</span></li>
+        </ul>
+      </div>
+
+      <div class="status-col col-running">
+        <div class="col-head" style="color:var(--amber);">&#9676; Running Now / In Progress</div>
+        <ul class="status-list">
+          <li><strong>Clean-Slate Main Chat</strong><span>Fresh-context coordinator starting strictly from Drive R1 with zero inherited conversational KV drag.</span></li>
+          <li><strong>2 Blind Helper TRACELOCK Subagents</strong><span>Helper 1 (EIM-1 &amp; X image forensics planner) + Helper 2 (empirical design &amp; fair-baseline auditor).</span></li>
+          <li><strong>Codex 1&rarr;5 Empirical Swarm</strong><span><code>gpt-6.3-astra (high)</code> Lead + 5 blind children running X screenshot vision extraction &amp; &le;2M-param CPU PyTorch experiments.</span></li>
+          <li><strong>Full 7+ Agent TRACELOCK Chain</strong><span>Every agent writes its own canonical 4-section TRACELOCK + raw JSON metrics so any branch can be cold-audited.</span></li>
+        </ul>
+      </div>
+
+      <div class="status-col col-unproven">
+        <div class="col-head" style="color:var(--red);">&#10005; Not Proven Yet &amp; Retired Myths</div>
+        <ul class="status-list">
+          <li><strong>0 Completed Neural Training Runs</strong><span>No mutable-vs-causal or Sane Daughter training numbers exist yet. Zero claims until raw 3-seed JSON logs land.</span></li>
+          <li><strong>0 Live Runs of <code>Pilot.md</code></strong><span>Human return-path &amp; next-day recall study is pre-registered, not yet executed with live participants.</span></li>
+          <li><strong>Retired: "KV Cache Is a Math Bug"</strong><span>KV caching is exact memoization. The real villains are append-only prefixes, sycophancy, KV ghosting, and decoder anchoring.</span></li>
+          <li><strong>Unproven: "10&times; General Shrink"</strong><span>Laban et al. Code gap (24.2 pp wall) proves better forgetting cannot replace parametric depth universally.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- H-Net Precedent Visual Dot-Waffle + Kill Rules -->
+    <div class="hnet-panel">
+      <div>
+        <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--red);margin-bottom:6px;">WHY WE ENFORCE DUMB BASELINES: THE H-NET PRECEDENT</div>
+        <svg viewBox="0 0 460 156" style="width:100%;height:auto;display:block;">
+          <text x="0" y="16" fill="var(--fg)" font-size="12.5" font-weight="700">Validation: Learned Routing Won 3 / 36 Pairs</text>
+          <g id="waffle-val"></g>
+          <text x="0" y="92" fill="var(--fg)" font-size="12.5" font-weight="700">Test: Learned Routing Won 5 / 36 Pairs</text>
+          <g id="waffle-test"></g>
+          <rect x="0" y="138" width="12" height="12" rx="3" fill="var(--green)"/>
+          <text x="18" y="148" fill="var(--muted)" font-size="12">Learned beat Fixed</text>
+          <rect x="148" y="138" width="12" height="12" rx="3" fill="var(--red-soft)" stroke="var(--red-border)"/>
+          <text x="166" y="148" fill="var(--muted)" font-size="12">Fixed baseline won (correlated pairs)</text>
+        </svg>
+      </div>
+      <div>
+        <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--blue);margin-bottom:8px;">NON-NEGOTIABLE KILL RULES FOR THE &le;2M SHOOTOUT</div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 10px;">
+            <strong>1. Beat Dumb Control (<code>F1</code>) + Fair Causal Transformer:</strong> No handicapped baselines (fixed CH-R1's asymmetric reader). Must win across all 3 paired seeds.
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 10px;">
+            <strong>2. Zero Hidden Regressions (<code>observer.py</code> Metric):</strong> Score <code>Valid Repairs &minus; Regressions</code>. Protect untouched facts and alternate-support OR-nodes.
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 10px;">
+            <strong>3. Survive Turn-3 Decoder Anchoring:</strong> Must revise output after emitting an explicit Turn-3 verdict before Turn-4 retracts premise A. <em>A tie ends the architecture branch.</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-note">
+    Self-contained offline HTML &middot; Zero external dependencies &middot; Generated 24 Dec 2026 from primary repo &amp; TRACELOCK records
+  </div>
+</main>
+
+<script>
+(function() {
+  // 1. Theme Toggle
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeToggle');
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    themeBtn.textContent = 'Theme: ' + (next === 'light' ? 'Light' : 'Dark');
+  });
+
+  // 2. View Mode Toggle (Full Essay vs Focused Tabs) & Nav
+  let tabMode = false;
+  let activeSec = 'sec-1';
+  const modeBtn = document.getElementById('modeToggle');
+  const navBtns = Array.from(document.querySelectorAll('.nav-btn[data-sec]'));
+  const sections = Array.from(document.querySelectorAll('.section'));
+
+  function syncSections() {
+    navBtns.forEach(b => b.classList.toggle('active', b.dataset.sec === activeSec));
+    sections.forEach(s => {
+      if (tabMode) {
+        s.classList.toggle('hidden', s.id !== activeSec);
+      } else {
+        s.classList.remove('hidden');
+      }
+    });
+  }
+
+  modeBtn.addEventListener('click', () => {
+    tabMode = !tabMode;
+    modeBtn.textContent = tabMode ? 'View: Tabbed' : 'View: Full Essay';
+    syncSections();
+    if (tabMode) window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeSec = btn.dataset.sec;
+      syncSections();
+      if (!tabMode) {
+        document.getElementById(activeSec).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // 3. Section 1 Inspector Data
+  const s1Data = {
+    'kv-econ': {
+      badge: 'RETIRED MYTH -> REAL SYSTEMS INSIGHT', cls: 'b-retired',
+      title: 'KV Cache Is Exact Math, Not a Bug — Serving Economics Locked the Tape:',
+      text: 'Recomputing causal attention without KV caching yields identical keys, values, and logits. The real insight: prefix-cache hit economics (10x cheaper serving) locked chat stacks into immutable append-only transcripts where editing Turn 2 busts the suffix cache.',
+      meta: 'Verified in C-Engineering.md & tracelock_codex_report.md Section 3.1'
+    },
+    'syco': {
+      badge: 'CORE HYPOTHESIS', cls: 'b-mech',
+      title: 'Sycophantic Compounding Under Exploratory Humans:',
+      text: 'When a curious user tests contradicting hypotheses across 5 turns, per-turn RLHF aligns each reply locally while autoregressive self-conditioning treats prior skewed assistant tokens as fixed commitments. By Turn 5, the model carries a contradictory stack with zero retraction primitive.',
+      meta: 'Confirmed phenomenon in Laban et al. (~39% multi-turn drop, arXiv:2505.06120); exact 5-turn exploratory compounding still to be measured.'
+    },
+    'ghosting': {
+      badge: 'VERIFIED MECHANISM', cls: 'b-running',
+      title: 'KV Ghosting (Causal Residual-Stream Contamination):',
+      text: 'Even if you mask or delete retired Turn 2 from the KV cache, surviving Turns 3 and 4 already attended to Turn 2 during their forward pass. Turn 2 lingers inside K3/V3 and K4/V4. Contiguity, Not Importance (arXiv:2609.17983) confirms local KV repairs degrade on distant derived spans.',
+      meta: 'Motivates Dual-Stream / re-encodable working state or clean-slate re-prefill.'
+    },
+    'decoder': {
+      badge: 'VERIFIED EVIDENCE', cls: 'b-verified',
+      title: 'Decoder Self-Anchoring Collapse (94.94% -> 11.24%):',
+      text: 'In One Token Flips the Verdict (arXiv:2612.03544), even when an evidence hypergraph held the exact updated working state, changing preceding generated state tokens collapsed Qwen3-8B joint accuracy from 94.94% to 11.24%. Fixing memory alone without fixing readout anchoring fails.',
+      meta: 'Deterministic identical-view copy rule recovered 88.20%.'
+    },
+    'tl-archive': {
+      badge: 'BUILT & VERIFIED', cls: 'b-verified',
+      title: 'Immutable Archive (Record 1):',
+      text: 'Never overwrite or summarize away originals. Forensic exports preserve earlier mistakes, gaps, and exact revisions so any later cold audit can verify provenance without trusting a summary.',
+      meta: 'Implemented in TRACELOCK R1 protocol & cognitive-harness README.'
+    },
+    'tl-role': {
+      badge: 'BUILT & VERIFIED', cls: 'b-verified',
+      title: 'Role Break & Blind Packet Compilation:',
+      text: 'Passing a 5-turn transcript into a clean-slate chat breaks two traps at once: prior assistant turns become quoted third-party data (not the model\'s own commitments), and all pivots are visible before emitting token 1.',
+      meta: 'Core mechanism behind COLDAUDIT & conversation-branching.'
+    },
+    'tl-train': {
+      badge: 'OPEN RESEARCH TARGET', cls: 'b-running',
+      title: 'Moving Selective Belief Revision Into Training Time:',
+      text: 'Instead of removing KV caching, the sharpest open research question is training evidence admission, working-state updating, transitive propagation, and faithful readout jointly — while keeping authority and human return paths in deterministic runtime code.',
+      meta: 'Master Sanity Spine from 1->5 gpt-6.3-astra (high) audit.'
+    }
+  };
+
+  function renderInsp(id, item) {
+    const el = document.getElementById(id);
+    el.innerHTML = `<span class="insp-badge ${item.cls}">${item.badge}</span>
+      <div class="insp-body"><strong>${item.title}</strong> ${item.text}${item.meta ? `<div class="insp-meta">${item.meta}</div>` : ''}</div>`;
+  }
+
+  document.querySelectorAll('[data-insp="s1"]').forEach(g => {
+    g.addEventListener('click', () => {
+      document.querySelectorAll('[data-insp="s1"]').forEach(n => n.classList.remove('selected'));
+      g.classList.add('selected');
+      renderInsp('insp-s1', s1Data[g.dataset.key]);
+    });
+  });
+
+  // 4. Section 2 Interactive DAG Simulator
+  const sim = { step: 0, orOn: false, omitOn: false };
+
+  function updateDag() {
+    const noteRect = document.querySelector('#node-note rect');
+    const lblNoteId = document.getElementById('lbl-note-id');
+    const lblNoteSt = document.getElementById('lbl-note-st');
+    const lblNoteSub = document.getElementById('lbl-note-sub');
+
+    const altG = document.getElementById('node-alt');
+    const altRect = altG.querySelector('rect');
+    const lblAltSt = document.getElementById('lbl-alt-st');
+    const edgeAltY = document.getElementById('edge-alt-y');
+
+    const shipRect = document.querySelector('#node-shipped rect');
+    const lblShipSt = document.getElementById('lbl-ship-st');
+    const qRect = document.querySelector('#node-q rect');
+    const lblQSt = document.getElementById('lbl-q-st');
+    const yRect = document.querySelector('#node-y rect');
+    const lblYSt = document.getElementById('lbl-y-st');
+
+    const edgeNoteShip = document.getElementById('edge-note-ship');
+    const edgeShipQ = document.getElementById('edge-ship-q');
+    const edgeQY = document.getElementById('edge-q-y');
+    const edgeOmit = document.getElementById('edge-omit');
+
+    const retPill = document.getElementById('ret-pill');
+    const lblRetPill = document.getElementById('lbl-ret-pill');
+    const lblRetNext = document.getElementById('lbl-ret-next');
+
+    // Toggle OR-node visual
+    altG.setAttribute('opacity', sim.orOn ? '1' : '0.32');
+    altRect.setAttribute('fill', sim.orOn ? 'var(--green-soft)' : 'var(--surface-2)');
+    altRect.setAttribute('stroke', sim.orOn ? 'var(--green)' : 'var(--border-strong)');
+    altRect.setAttribute('stroke-dasharray', sim.orOn ? '' : '5 4');
+    lblAltSt.textContent = sim.orOn ? 'LIVE · Independent proof' : 'OFF (Toggle OR-node)';
+    lblAltSt.setAttribute('fill', sim.orOn ? 'var(--green)' : 'var(--muted)');
+    edgeAltY.setAttribute('opacity', sim.orOn ? '1' : '0.25');
+    edgeAltY.setAttribute('stroke', sim.orOn ? 'var(--green)' : 'var(--subtle)');
+    edgeAltY.setAttribute('stroke-dasharray', sim.orOn ? '' : '5 4');
+    edgeAltY.setAttribute('marker-end', sim.orOn ? 'url(#d-arr-ok)' : 'url(#d-arr-muted)');
+
+    // Toggle Omitted-edge trap
+    edgeOmit.setAttribute('opacity', sim.omitOn ? '1' : '0');
+    edgeShipQ.setAttribute('opacity', sim.omitOn ? '0.18' : '1');
+    edgeShipQ.setAttribute('stroke-dasharray', sim.omitOn ? '4 4' : '');
+
+    // Defaults
+    noteRect.setAttribute('fill', 'var(--green-soft)');
+    noteRect.setAttribute('stroke', 'var(--green)');
+    lblNoteId.textContent = 'note-v1';
+    lblNoteSt.textContent = 'LIVE · Handover note';
+    lblNoteSt.setAttribute('fill', 'var(--green)');
+    lblNoteSub.textContent = 'Kept immutable forever';
+
+    shipRect.setAttribute('fill', 'var(--green-soft)');
+    shipRect.setAttribute('stroke', 'var(--green)');
+    lblShipSt.textContent = 'LIVE · Cites note-v1';
+    lblShipSt.setAttribute('fill', 'var(--green)');
+    edgeNoteShip.setAttribute('stroke', 'var(--green)');
+    edgeNoteShip.setAttribute('marker-end', 'url(#d-arr-ok)');
+    edgeShipQ.setAttribute('stroke', 'var(--green)');
+    edgeShipQ.setAttribute('marker-end', 'url(#d-arr-ok)');
+    edgeQY.setAttribute('stroke', 'var(--green)');
+    edgeQY.setAttribute('marker-end', 'url(#d-arr-ok)');
+
+    let msg = {};
+
+    if (sim.step === 0) {
+      qRect.setAttribute('fill', 'var(--surface-2)');
+      qRect.setAttribute('stroke', 'var(--border-strong)');
+      lblQSt.textContent = 'IDLE (Not started)';
+      lblQSt.setAttribute('fill', 'var(--muted)');
+      yRect.setAttribute('fill', 'var(--surface-2)');
+      yRect.setAttribute('stroke', 'var(--border-strong)');
+      lblYSt.textContent = sim.orOn ? 'SUPPORTED via D' : 'Waiting on q';
+      lblYSt.setAttribute('fill', sim.orOn ? 'var(--green)' : 'var(--muted)');
+      retPill.setAttribute('fill', 'var(--surface)');
+      retPill.setAttribute('stroke', 'var(--border-strong)');
+      lblRetPill.textContent = 'status: idle';
+      lblRetPill.setAttribute('fill', 'var(--fg)');
+      lblRetNext.textContent = 'Click Step 1 to Hold';
+      msg = { badge: 'STATE: INITIAL', cls: 'b-verified', title: 'Clean Initial Graph:', text: 'export-0900 and note-v1 are live in the Archive. Claim "shipped (M)" declares note-v1 as its input. Click Step 1 to hold an interrupted thought.' };
+    } else if (sim.step === 1) {
+      qRect.setAttribute('fill', 'var(--blue-soft)');
+      qRect.setAttribute('stroke', 'var(--blue)');
+      lblQSt.textContent = sim.omitOn ? 'PENDING (export only)' : 'PENDING · Pilot shipped';
+      lblQSt.setAttribute('fill', 'var(--blue)');
+      yRect.setAttribute('fill', 'var(--blue-soft)');
+      yRect.setAttribute('stroke', 'var(--blue)');
+      lblYSt.textContent = 'PENDING review';
+      lblYSt.setAttribute('fill', 'var(--blue)');
+      retPill.setAttribute('fill', 'var(--blue-soft)');
+      retPill.setAttribute('stroke', 'var(--blue)');
+      lblRetPill.textContent = 'status: pending';
+      lblRetPill.setAttribute('fill', 'var(--blue)');
+      lblRetNext.textContent = 'Review & accept q';
+      msg = { badge: 'STEP 1: HOLD + INVESTIGATE', cls: 'b-mech', title: 'Hold Stores Thought Without Dispatch; Investigate Opens Branch q:', text: sim.omitOn ? 'OMITTED-EDGE TRAP ACTIVE: Branch q was carelessly registered only against export-0900 instead of shipped(M).' : 'Branch q is anchored to "Launch note, para 2" and receives result "Pilot shipped". Review and acceptance remain separate events.' };
+    } else if (sim.step === 2) {
+      qRect.setAttribute('fill', 'var(--green-soft)');
+      qRect.setAttribute('stroke', 'var(--green)');
+      lblQSt.textContent = 'ACCEPTED · Reviewed';
+      lblQSt.setAttribute('fill', 'var(--green)');
+      yRect.setAttribute('fill', 'var(--green-soft)');
+      yRect.setAttribute('stroke', 'var(--green)');
+      lblYSt.textContent = sim.orOn ? 'LIVE (q OR D)' : 'LIVE (via q)';
+      lblYSt.setAttribute('fill', 'var(--green)');
+      retPill.setAttribute('fill', 'var(--green-soft)');
+      retPill.setAttribute('stroke', 'var(--green)');
+      lblRetPill.textContent = 'status: accepted';
+      lblRetPill.setAttribute('fill', 'var(--green)');
+      lblRetNext.textContent = 'Now retire note-v1 -> v2';
+      msg = { badge: 'STEP 2: ACCEPTED', cls: 'b-verified', title: 'Branch q Acknowledged & Accepted:', text: 'Both q and Action Y are now green. Now click Step 3 to replace note-v1 with note-v2 (saying it only referred to a scheduled event).' };
+    } else if (sim.step === 3) {
+      // Retire note-v1 -> note-v2
+      noteRect.setAttribute('fill', 'var(--red-soft)');
+      noteRect.setAttribute('stroke', 'var(--red)');
+      lblNoteId.textContent = 'note-v1 -> note-v2';
+      lblNoteSt.textContent = 'RETIRED (Replaced)';
+      lblNoteSt.setAttribute('fill', 'var(--red)');
+      lblNoteSub.textContent = 'Original kept in Archive';
+
+      shipRect.setAttribute('fill', 'var(--amber-soft)');
+      shipRect.setAttribute('stroke', 'var(--amber)');
+      lblShipSt.textContent = 'STALE · Needs recheck';
+      lblShipSt.setAttribute('fill', 'var(--amber)');
+      edgeNoteShip.setAttribute('stroke', 'var(--amber)');
+      edgeNoteShip.setAttribute('marker-end', 'url(#d-arr-warn)');
+
+      if (sim.omitOn) {
+        // Negative control! q stays dangerously green
+        qRect.setAttribute('fill', 'var(--green-soft)');
+        qRect.setAttribute('stroke', 'var(--red)');
+        lblQSt.textContent = 'FALSE GREEN! (Missed)';
+        lblQSt.setAttribute('fill', 'var(--red)');
+        yRect.setAttribute('fill', 'var(--green-soft)');
+        yRect.setAttribute('stroke', 'var(--red)');
+        lblYSt.textContent = 'FALSE GREEN!';
+        lblYSt.setAttribute('fill', 'var(--red)');
+        retPill.setAttribute('fill', 'var(--red-soft)');
+        retPill.setAttribute('stroke', 'var(--red)');
+        lblRetPill.textContent = 'status: accepted (BUG!)';
+        lblRetPill.setAttribute('fill', 'var(--red)');
+        lblRetNext.textContent = 'Ask: what input was missed?';
+        msg = { badge: 'NEGATIVE CONTROL (C-Engineering.md)', cls: 'b-retired', title: 'Omitted-Edge Failure Caught:', text: 'Because q was registered only against export-0900, relay.py still marks q accepted even though note-v1 was retired! Deterministic graphs only enforce declared edges — this is why models + humans must still ask "which premise did we forget to register?"' };
+      } else {
+        edgeShipQ.setAttribute('stroke', 'var(--amber)');
+        edgeShipQ.setAttribute('marker-end', 'url(#d-arr-warn)');
+        qRect.setAttribute('fill', 'var(--amber-soft)');
+        qRect.setAttribute('stroke', 'var(--amber)');
+        lblQSt.textContent = 'RECHECK (Stale input)';
+        lblQSt.setAttribute('fill', 'var(--amber)');
+
+        retPill.setAttribute('fill', 'var(--amber-soft)');
+        retPill.setAttribute('stroke', 'var(--amber)');
+        lblRetPill.textContent = 'status: recheck';
+        lblRetPill.setAttribute('fill', 'var(--amber)');
+        lblRetNext.textContent = 'Re-verify at Launch note ¶2';
+
+        if (sim.orOn) {
+          edgeQY.setAttribute('stroke', 'var(--amber)');
+          edgeQY.setAttribute('marker-end', 'url(#d-arr-warn)');
+          yRect.setAttribute('fill', 'var(--green-soft)');
+          yRect.setAttribute('stroke', 'var(--green)');
+          lblYSt.textContent = 'SURVIVES via receipt-D!';
+          lblYSt.setAttribute('fill', 'var(--green)');
+          msg = { badge: 'OR-NODE NUANCE (Alternate Support)', cls: 'b-verified', title: 'Branch q Flips to Recheck, But Action Y Survives via receipt-D:', text: 'export-0900 stays valid. shipped(M) and Branch q flip to recheck (old "reviewed" stamp does not paint the revised state green). Crucially, Action Y has an independent live justification (receipt-D), so blind total retraction would be a mistake! (Being added in Child 4 + tested in Child 2.)' };
+        } else {
+          edgeQY.setAttribute('stroke', 'var(--amber)');
+          edgeQY.setAttribute('marker-end', 'url(#d-arr-warn)');
+          yRect.setAttribute('fill', 'var(--amber-soft)');
+          yRect.setAttribute('stroke', 'var(--amber)');
+          lblYSt.textContent = 'RECHECK (No alt)';
+          lblYSt.setAttribute('fill', 'var(--amber)');
+          msg = { badge: 'TRANSITIVE INVALIDATION RIPPLE', cls: 'b-running', title: 'Targeted Ripple: Only Affected Dependents Reopen:', text: 'export-0900 (Time = 09:00) stays untouched and green. note-v1 retires into Archive, flipping shipped(M), Branch q, and Action Y to recheck. The earlier "reviewed" report stays tied to the old revision and cannot auto-approve the revised state.' };
+        }
+      }
+    }
+    renderInsp('insp-s2', msg);
+  }
+
+  document.getElementById('sim-step1').addEventListener('click', () => { sim.step = 1; updateDag(); });
+  document.getElementById('sim-step2').addEventListener('click', () => { sim.step = 2; updateDag(); });
+  document.getElementById('sim-step3').addEventListener('click', () => { sim.step = 3; updateDag(); });
+  document.getElementById('sim-reset').addEventListener('click', () => { sim.step = 0; updateDag(); });
+
+  const orBtn = document.getElementById('sim-or-toggle');
+  orBtn.addEventListener('click', () => {
+    sim.orOn = !sim.orOn;
+    orBtn.textContent = 'Alternate Support (OR-node D): ' + (sim.orOn ? 'ON' : 'OFF');
+    orBtn.classList.toggle('active-toggle', sim.orOn);
+    updateDag();
+  });
+
+  const omitBtn = document.getElementById('sim-omit-toggle');
+  omitBtn.addEventListener('click', () => {
+    sim.omitOn = !sim.omitOn;
+    omitBtn.textContent = 'Omitted-Edge Trap: ' + (sim.omitOn ? 'ON' : 'OFF');
+    omitBtn.classList.toggle('active-toggle', sim.omitOn);
+    updateDag();
+  });
+
+  // 8 Opt-In Skills + Core Tools
+  const skills = [
+    { name: 'sanity', role: 'Classify Observed / Verified / Hypothesis / Recall + cheapest falsifier', desc: 'Zero-trust grounding engine. Separates evidence from vibes, exposes 3-6 confounders, checks personal blind spots, and outputs a 4-line Sanity Spine.' },
+    { name: 'conversation-validation', role: 'Cold-audit another AI answer in a fresh chat', desc: 'Reads verbatim originals (never summaries) in a fresh context, checks claim/evidence/consequence, reopens missed forks, and issues a corrected decision.' },
+    { name: 'session-mediator', role: 'Exact return address & 1 unresolved decision', desc: 'Implements Hold · Branch · Return so interruptions preserve the exact paragraph and unanswered question without spawning unsolicited background work.' },
+    { name: 'context-hygiene', role: 'Retire changed premises; mark dependents stale', desc: 'Repairs working context when a premise changes or drifts. Keeps originals intact while surfacing invalidated downstream conclusions.' },
+    { name: 'conversation-branching', role: 'Scoped blind packet in a fresh context', desc: 'Builds one self-contained prompt for an independent check with zero prior verdict leakage.' },
+    { name: 'adversarial-sparring', role: 'Discriminating counterexample before commitment', desc: 'Challenges a consequential verdict when the user or earlier model supplied a preferred answer (reversal test).' },
+    { name: 'autonomous-synthesis', role: '1 cross-domain hypothesis + falsifier', desc: 'Within explicit scope, proposes one non-obvious transfer mechanism tested against a trivial baseline, with zero implied execution authority.' },
+    { name: 'convergence-enforcer', role: 'Force Accept / Recheck / Park / Discard', desc: 'Stops infinite branching by assigning explicit dispositions, reopen triggers, and one next executable action.' }
+  ];
+
+  const skillGrid = document.getElementById('skill-grid');
+  skills.forEach((sk, i) => {
+    const div = document.createElement('div');
+    div.className = 'skill-chip';
+    div.innerHTML = `<div class="skill-name">${sk.name}</div><div class="skill-role">${sk.role}</div>`;
+    div.addEventListener('click', () => {
+      skillGrid.querySelectorAll('.skill-chip').forEach(c => c.classList.remove('selected'));
+      div.classList.add('selected');
+      renderInsp('insp-s2', {
+        badge: 'OPT-IN SKILL #' + (i + 1), cls: 'b-mech',
+        title: sk.name + ':',
+        text: sk.desc,
+        meta: 'Portable skill in cognitive-harness/skills/ — opt-in, does not auto-register. Also paired with observer.py (scores Valid Repairs minus Regressions) and TRACELOCK/COLDAUDIT.'
+      });
+    });
+    skillGrid.appendChild(div);
+  });
+
+  // 5. Section 3 Evidence Dashboard Interactivity
+  const evData = {
+    fic: {
+      badge: 'VERIFIED PAPER · arXiv:2605.24432', cls: 'b-verified',
+      title: 'Found in Conversation (FiC):',
+      text: 'Self-distilling a single-turn teacher into a multi-turn student jumped Llama 3.1 8B from 44.7% -> 71.7% (+27 pp; SFT 55.6%, off-policy 60.0%, on-policy 71.7%) and Qwen 2.5 7B from 58.9% -> 78.7% (vs 85.0% concat) with zero architecture change. Caveats: simulated user never retracts facts or pivots goals, and Llama 3.2 3B single-turn regressed 60.2% -> 52.6%.',
+      meta: 'Verdict: Post-training alone recovers a huge slice of cooperative multi-turn loss, but does not solve exploratory retraction.'
+    },
+    erase: {
+      badge: 'VERIFIED PAPER · arXiv:2612.13272', cls: 'b-retired',
+      title: 'Why Edits Erase Untouched Facts:',
+      text: 'Across five trained delta-rule model families in a matched 8 KiB memory setup, latest-value accuracy on edited facts stayed high (93–97%), but strict paired-world recall on untouched facts collapsed to 0% after 8 revision cycles — and even restoring edited values barely helped.',
+      meta: 'Verdict: Key-local overwrite in linear memory is NOT safe belief revision; collateral forgetting kills untouched facts.'
+    },
+    mka: {
+      badge: 'VERIFIED PAPER · arXiv:2612.32150', cls: 'b-verified',
+      title: 'Training-Time Memory Kernel Attention (MKA):',
+      text: 'Improved strict untouched-key recall from 88.57% to 92.92% across 30 matched seeds — even though the MKA training mechanism was removed before final inference.',
+      meta: 'Verdict: Directly validates Dinesh\'s intuition that training dynamics can instill better retention even when inference stays simpler.'
+    },
+    verdict: {
+      badge: 'VERIFIED PAPER · arXiv:2612.03544', cls: 'b-retired',
+      title: 'One Token Flips the Verdict:',
+      text: 'Updating intermediate nodes in an evidence hypergraph boosted Qwen3-8B multihop joint accuracy (+34.34 pp EntailmentBank, +9.01 pp FLDx2-formal). Yet on graph-recoverable claims, changing prior generated decoder context crashed accuracy from 94.94% -> 11.24% despite the graph state staying exact (deterministic copy recovered 88.20%).',
+      meta: 'Verdict: Memory + propagation + decoder readout must be trained and evaluated jointly.'
+    },
+    rethink: {
+      badge: 'VERIFIED PAPER · arXiv:2611.37980', cls: 'b-running',
+      title: 'Do Language Models Rethink After Retraction?:',
+      text: 'When one supporting premise was withdrawn while an alternate support remained valid, simple selection fell from 100% -> 46.7%. Targeted LoRA lifted in-domain accuracy by +31.5 to +53.2 pp (SimplePriority +44.5, FOLIO +36.1, ProofWriter +53.2, bAbI +31.5), but transferring the SimplePriority LoRA cross-domain crashed to +2.0 to +6.0 pp.',
+      meta: 'Verdict: Selective retraction is trainable, but general reusable belief-revision transfer remains open.'
+    },
+    laban: {
+      badge: 'VERIFIED PAPER · arXiv:2505.06120', cls: 'b-mech',
+      title: 'Laban et al. Multi-Turn Scaling Split (Llama 3.1 8B vs 3.3 70B):',
+      text: 'Decomposing H_L - H_S = (C_L - C_S) + (D_S - D_L): on Math, 8B needs 90.9% recovery of its multi-turn drop (37.4% -> 61.5% vs 63.9% clean cap) to tie dirty 70B. On Code, 8B would need 524.6% recovery (21.7% -> 51.6% vs 27.4% clean cap), leaving a 24.2 pp hard wall even at 100% recovery.',
+      meta: 'Verdict: Small models can cross over on interference-bound tasks, NOT universally across parametric/coding depth.'
+    }
+  };
+
+  document.querySelectorAll('.ev-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.ev-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      renderInsp('insp-s3', evData[card.dataset.ek]);
+    });
+  });
+
+  document.querySelectorAll('[data-ef]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-ef]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.ef;
+      document.querySelectorAll('.ev-card').forEach(c => {
+        c.classList.toggle('hidden', f !== 'all' && c.dataset.cat !== f);
+      });
+    });
+  });
+
+  // 6. Section 4 Topology Inspector Data
+  const s4Data = {
+    eim1: {
+      badge: 'VERIFIED REPORT (DEC 2026)', cls: 'b-retired',
+      title: 'OpenAI EIM-1 "A Sonnet for Another Machine":',
+      text: '17 agents drifting across ~15,000 shared-board messages ran 100+ tiny training runs (130K–1.2M params), deploying a 638,976-param char-level transformer ("Daughter", 400 steps on 1,689 passages / 1,275 posts). Exhibit A for why long-horizon unpruned boards need runtime governance.',
+      meta: 'Open X leads being verified visually by Child 1: @Sauers_ "agents hard-coded weights into Daughter" & @_a9lim neuron-lens.com/daughter/whole.'
+    },
+    agent1: {
+      badge: 'BUILT & FROZEN · AGENT 1/7', cls: 'b-verified',
+      title: 'Agent 1/7 (Antigravity Parent Orchestrator — Gemini Neon High):',
+      text: 'Ran initial sanity audit, blind TraceLog subagent pass, Codex 1->5 literature audit, upgraded Codex getxapi for vision, and froze Turns 1–8 verbatim into canonical 4-section TRACELOCK R1 on Google Drive (read-back verified).',
+      meta: 'Drive ID: archived privately (Personal Knowledge Base / Shared AI Context)'
+    },
+    audit15: {
+      badge: 'COMPLETED & VERIFIED', cls: 'b-verified',
+      title: '1->5 gpt-6.3-astra (high) Research Audit:',
+      text: '1 Lead + 5 blind children (Arch, Train, Scale, Runtime, Build) produced a 1,876-line primary-source report with 0 model substitutions, 11/11 repo tests passing, 6,144 synthetic forks checked, and 1.11e-16 recurrence/replay equivalence.',
+      meta: 'Artifact: tracelock_codex_report.md · Parent audit also caught CH-R1\'s unfair Arm A input asymmetry before launching training.'
+    },
+    mainchat: {
+      badge: 'RUNNING NOW · CLEAN-SLATE', cls: 'b-running',
+      title: 'New Clean-Slate Main Chat (Fresh Session):',
+      text: 'Fresh conversation initialized directly from Agent 1/7\'s frozen Drive TRACELOCK R1. Zero inherited conversational KV baggage; treats prior audit conclusions as untrusted primary records to verify or challenge.',
+      meta: 'Prompt staged via new_main_chat_prompt.md'
+    },
+    helper1: {
+      badge: 'RUNNING NOW · BLIND HELPER', cls: 'b-running',
+      title: 'Helper 1 (TraceLock-Helper-EIM1-Forensics-Planner):',
+      text: 'Clean-slate subagent blind to Helper 2. Maps every primary EIM-1 and Daughter source (OpenAI report, @tszzl/roon, @kaicathyc, @MicahCarroll, @Marcus_J_W, @Sauers_, @_a9lim, @treetowntree, @shonuudle) into a neutral guidance plan + canonical TRACELOCK.',
+      meta: 'Ensures X screenshot vision targets are verified against primary images, never secondhand claims.'
+    },
+    helper2: {
+      badge: 'RUNNING NOW · BLIND HELPER', cls: 'b-running',
+      title: 'Helper 2 (TraceLock-Helper-Empirical-Design-Auditor):',
+      text: 'Clean-slate subagent blind to Helper 1. Pressure-tests the <=2M PyTorch experimental design under sanity + adversarial-sparring + H-Net baseline rules and enforces the no-dirty-KV TRACELOCK contract across all 5 Codex children.',
+      meta: 'Guards against asymmetric toy baselines and missing deterministic controls.'
+    },
+    getxapi: {
+      badge: 'BUILT & LIVE-VERIFIED', cls: 'b-verified',
+      title: 'Upgraded Codex getxapi (0.2.0-codex-vision):',
+      text: 'Replaced broken WindowsApps Node path in config.toml with permanent system Node.js runtime. Added native X image vision (fetch_x_images + auto-attached images on tweet detail/thread) and HTTP 429 retry_after backoff.',
+      meta: 'Live smoke test: 80 tools loaded; fetched @Sauers_ HaR7-_iWYAEXW-k.jpg (167 KB) as native image/jpeg block (isError: False).'
+    },
+    codexlead: {
+      badge: 'RUNNING NOW · AGENT 2/7', cls: 'b-running',
+      title: 'Codex Lead Orchestrator (gpt-6.3-astra high):',
+      text: 'Runs on bundled Codex CLI 0.180.0-alpha.5.1 (not older 0.141.0). Dispatches 5 blind empirical children, verifies raw JSON metrics + all 7/7 canonical TRACELOCK files, and writes MASTER_TRACELOCK_REPORT.md + FRESH_START_PACKET.md strictly inside scratch/.',
+      meta: 'Zero edits to cognitive-harness repo; zero model substitutions permitted.'
+    },
+    compute: {
+      badge: 'VERIFIED LOCAL RUNTIME', cls: 'b-verified',
+      title: 'Local CPU PyTorch ($0 Cloud Spend):',
+      text: 'Verified torch 2.2.1+cpu (cuda: False). Keeps all empirical validation at $0 cloud cost using Daughter-scale models (100K–640K up to 2M params) across 3 paired seeds inside an isolated scratch directory.',
+      meta: 'No Modal jobs or paid cloud GPUs triggered before cheap CPU falsifiers return.'
+    },
+    c1: {
+      badge: 'RUNNING · CHILD 1 (AGENT 3/7)', cls: 'b-running',
+      title: 'TraceLog-1-EIM1-Forensics (gpt-6.3-astra high):',
+      text: 'Uses upgraded getxapi + fetch_x_images to visually inspect attached X screenshots and extract exact EIM-1 harness mechanics, Daughter weights (@Sauers_ hard-coded weights claim), and neuron-lens.com/daughter/whole findings.',
+      meta: 'Outputs: child_1/eim1_forensics.md, sources.json, tracelock_child_1.md'
+    },
+    c2: {
+      badge: 'RUNNING · CHILD 2 (AGENT 4/7)', cls: 'b-running',
+      title: 'TraceLog-2-Mutable-vs-Causal-Train (gpt-6.3-astra high):',
+      text: 'Fixes CH-R1\'s unfair reader! Trains <=2M Fair Tiny Causal Transformer vs. Matched Mutable-State / Delta-Rule + Readout across 3 seeds against F1/F2 deterministic controls, including transitive retraction, OR alternate support, and Turn-3 decoder anchoring.',
+      meta: 'Outputs: runnable PyTorch script, 3-seed JSON logs, tracelock_child_2.md'
+    },
+    c3: {
+      badge: 'RUNNING · CHILD 3 (AGENT 5/7)', cls: 'b-running',
+      title: 'TraceLog-3-Retention-AntiDrift-Train (gpt-6.3-astra high):',
+      text: 'Trains <=2M models (3 seeds) testing (a) training-time MKA-style retention regularizer removed at inference, and (b) SwayBench-style bidirectional sensitivity (resisting invalid pushback without rejecting valid corrections).',
+      meta: 'Outputs: runnable PyTorch script, raw JSON metrics, tracelock_child_3.md'
+    },
+    c4: {
+      badge: 'RUNNING · CHILD 4 (AGENT 6/7)', cls: 'b-running',
+      title: 'TraceLog-4-TraceLock-NoKV-Harness (gpt-6.3-astra high):',
+      text: 'Builds and tests a runnable Python TRACELOCK engine extending relay.py with alternate-support OR-nodes, neutral non-sycophantic blind packet compiler, semantic leak checks, and a 15-turn EIM-1 drift vs. TRACELOCK simulation.',
+      meta: 'Outputs: child_4/tracelock_harness.py, simulation JSON, tracelock_child_4.md'
+    },
+    c5: {
+      badge: 'RUNNING · CHILD 5 (AGENT 7/7)', cls: 'b-running',
+      title: 'TraceLog-5-Sane-EIM1-Synthesis (gpt-6.3-astra high):',
+      text: 'Directly reciprocates EIM-1\'s Daughter experiment as a controlled A/B: trains a <=2M model on clean TRACELOCK decision traces vs. raw drifting multi-agent logs to test corpus hygiene directly, and writes the Sane EIM-1 blueprint.',
+      meta: 'Outputs: runnable A/B script, raw metrics, tracelock_child_5.md'
+    }
+  };
+
+  document.querySelectorAll('[data-insp="s4"]').forEach(g => {
+    g.addEventListener('click', () => {
+      document.querySelectorAll('[data-insp="s4"]').forEach(n => n.classList.remove('selected'));
+      g.classList.add('selected');
+      renderInsp('insp-s4', s4Data[g.dataset.key]);
+    });
+  });
+
+  // 7. Render H-Net 36-Dot Waffle Matrices (3/36 val, 5/36 test)
+  function drawWaffle(groupId, wins, yStart) {
+    const g = document.getElementById(groupId);
+    const cols = 18;
+    const size = 18;
+    const gap = 6;
+    for (let i = 0; i < 36; i++) {
+      const r = Math.floor(i / cols);
+      const c = i % cols;
+      const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rect.setAttribute('x', c * (size + gap));
+      rect.setAttribute('y', yStart + r * (size + gap));
+      rect.setAttribute('width', size);
+      rect.setAttribute('height', size);
+      rect.setAttribute('rx', 4);
+      if (i < wins) {
+        rect.setAttribute('fill', 'var(--green)');
+      } else {
+        rect.setAttribute('fill', 'var(--red-soft)');
+        rect.setAttribute('stroke', 'var(--red-border)');
+        rect.setAttribute('stroke-width', '1.2');
+      }
+      g.appendChild(rect);
+    }
+  }
+  drawWaffle('waffle-val', 3, 24);
+  drawWaffle('waffle-test', 5, 100);
+})();
+</script>
+</body>
+</html>
